@@ -7,7 +7,7 @@ Android 4.1以降
 
 
 ## 1. AdGeneration(VAMP) SDKのインストール
-https://github.com/AdGeneration/sdk/
+https://github.com/AdGeneration/VAMP-Android-SDK/releases
 
 VAMP-[Version].jarをAndroid Studioのプロジェクトツールウィンドウ（Projectビュー）のlibsディレクトリにコピー&ペーストしてください。
 
