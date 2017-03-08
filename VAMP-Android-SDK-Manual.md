@@ -313,8 +313,8 @@ Google Advertising IDを利用するにはEclipse上でのGoogle Play Services�
 
 ## 6. proguardの設定
 
-SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加して下さい。  
-難読化後の表示確認も必ず行って下さい。
+SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加してください。  
+難読化後の表示確認も必ず行ってください。
 
 #### AdGeneration(VAMP)
 
