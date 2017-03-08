@@ -14,8 +14,10 @@ VAMP-[Version].jarをAndroid Studioのプロジェクトツールウィンドウ
 
 ## 2. 接続先アドネットワークSDKのインストール
 
-接続先アドネットワークSDKについては、弊社担当者より提供致します。
-以下の手順でAndroid Studioに追加をしてください。
+接続先アドネットワークSDKについては、下記ページよりダウンロード可能です。  
+https://github.com/AdGeneration/VAMP-Android-SDK/releases
+
+以下の手順でAndroid Studioに追加してください。
 
 ### UnityAds
 
