@@ -42,7 +42,7 @@ public static void setTestMode(boolean testMode)
 
 各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、UnityAds）
 
-デフォルトはfalse。RTB案件は配信されません。
+デフォルト（設定していない場合）はfalse。RTB案件は配信されません。
 ***
 
 #### VAMP.isTestMode
@@ -60,7 +60,7 @@ public static void setDebugMode(boolean debugMode)
 
 各アドネットワークのデバッグモードと連動します。（対象:AppVador、AppLovin、UnityAds）
 
-デフォルトはfalse。
+デフォルト（設定していない場合）はfalse。
 ***
 
 #### VAMP.isDebugMode
