@@ -355,7 +355,9 @@ vamp.setTestMode(true);
 ```
 
 ### 8. デバッグモード
-AppLovin、UnityAdsのみ連携して動作します。
+デバッグモードをONにすることで、logcatでデバッグレベルのログを確認することが可能になります。  
+同時に、アドネットワーク各社のSDKデバッグモードも連携してONにすることができます。  
+連携対象はAppLovin、UnityAdsです。
 
 ```
 vamp.setDebugMode(true);
