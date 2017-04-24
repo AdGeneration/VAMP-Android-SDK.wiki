@@ -42,6 +42,8 @@ public static void setTestMode(boolean testMode)
 
 各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、UnityAds）
 
+在庫切れにはなりませんが、UnityAdsのみフリクエンシーキャップが掛かります。
+
 デフォルト（設定していない場合）はfalse。RTB案件は配信されません。
 ***
 
