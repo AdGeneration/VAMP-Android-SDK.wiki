@@ -19,6 +19,18 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 
 以下の手順でAndroid Studioに追加してください。
 
+### AppLovin
+
+applovin-sdk-[Version].jarをlibsフォルダに置く。
+
+### AppVador
+
+AppVadorSDK-[Version].jarをlibsフォルダに置く。
+
+### maio
+
+maio.jarをlibsフォルダに置く。  
+
 ### UnityAds
 
 メニューより"File" > "New" > "New Module" を選択し、
@@ -44,17 +56,9 @@ dependencies {
 
 ```
 
-### maio
-
-maio.jarをlibsフォルダに置く。  
-
-### AppLovin
-
-applovin-sdk-[Version].jarをlibsフォルダに置く。
-
 ### RTB
 
-adgplayer-[Version].jarをlibsフォルダに置く。
+ADGPlayer-[Version].jarをlibsフォルダに置く。
 
 
 ## 3. AndroidManifest.xmlの設定
@@ -70,9 +74,26 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 ### 接続先アドネットワーク
 
-#### UnityAds
+#### AppLovin
 
-新たに追加するpermissionはありません。
+```
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+```
+
+```
+<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" />
+<activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
+```
+
+#### AppVador
+
+```
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
+```
+
+```
+<activity android:name="com.appvador.ads.reward.RewardAdActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
+```
 
 #### maio
 
@@ -92,16 +113,9 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 </activity>
 ```
 
-#### AppLovin
+#### UnityAds
 
-```
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-```
-
-```
-<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" />
-<activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
-```
+新たに追加するpermissionはありません。
 
 #### RTB
 
@@ -110,7 +124,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 ```
 
 ```
-<activity android:name="com.appvador.ads.reward.RewardAdActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
+<activity android:name="jp.supership.adgplayer.ADGPlayerActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
 ```
 
 ## 4. VAMPクラスの実装
