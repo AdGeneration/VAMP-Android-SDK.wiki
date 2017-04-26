@@ -118,7 +118,7 @@ public static VAMP getVampInstance(Activity activity, String placementId)
 
 #### VAMP.setMediationTimeout
 ~~~java
-public static VAMP setMediationTimeout(int timeout)
+public static void setMediationTimeout(int timeout)
 ~~~
 アドネットワーク側の広告取得を待つタイムアウト時間を設定する。  
 秒単位で指定する。最小5秒、最大60秒。デフォルトは15秒。  
