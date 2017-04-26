@@ -29,7 +29,7 @@ AppVadorSDK-[Version].jarをlibsフォルダに置く。
 
 ### maio
 
-maio.jarをlibsフォルダに置く。  
+maio-[Version].jarをlibsフォルダに置く。  
 
 ### UnityAds
 
@@ -270,16 +270,16 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 #### 連携先アドネットワーク
 
-##### UnityAds
-
-```
--keep class com.unity3d.ads.android.** {*;}
-```
-
 ##### maio
 
 ```
 -keep class jp.maio.sdk.android.** {*;}
+```
+
+##### UnityAds
+
+```
+-keep class com.unity3d.ads.android.** {*;}
 ```
 
 ##### RTB
