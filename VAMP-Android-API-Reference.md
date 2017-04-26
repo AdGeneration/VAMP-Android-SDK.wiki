@@ -13,6 +13,7 @@ Version： v1.1.0
         - [VAMP.SupportedOSVersion](#vampsupportedosversion)
         - [VAMP.initializeAdnwSDK](#vampinitializeadnwsdk)
         - [VAMP.getVampInstance](#vampgetvampinstance)
+        - [VAMP.setMediationTimeout](#vampsetmediationtimeout)
         - [setVAMPListener](#setvamplistener)
         - [load](#load)
         - [isReady](#isready)
@@ -113,6 +114,14 @@ duration:秒単位で指定する。最小4秒、最大60秒。デフォルト�
 public static VAMP getVampInstance(Activity activity, String placementId)
 ~~~
 指定した広告枠IDのVAMPインスタンスを取得する。
+***
+
+#### VAMP.setMediationTimeout
+~~~java
+public static VAMP setMediationTimeout(int timeout)
+~~~
+アドネットワーク側の広告取得を待つタイムアウト時間を設定する。  
+秒単位で指定する。最小5秒、最大60秒。デフォルトは15秒。  
 ***
 
 #### setVAMPListener
