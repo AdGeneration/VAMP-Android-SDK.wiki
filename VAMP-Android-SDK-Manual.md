@@ -270,6 +270,18 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 #### 連携先アドネットワーク
 
+##### AppLovin
+
+```
+-keep class com.applovin.** {*;}
+```
+
+##### AppVador
+
+```
+-keep class com.appvador.** {*;}
+```
+
 ##### maio
 
 ```
@@ -282,10 +294,10 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -keep class com.unity3d.ads.android.** {*;}
 ```
 
-##### RTB
+##### ADGPlayer(RTB)
 
 ```
--keep class com.appvador.** {*;}
+-keep class jp.supership.adgplayer.** {*;}
 ```
 
 ### 7. テストモード
