@@ -81,7 +81,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 ```
 
 ```
-<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" />
+<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" android:configChanges="orientation|screenSize" />
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
 ```
 
