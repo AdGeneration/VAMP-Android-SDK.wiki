@@ -135,9 +135,9 @@ public void setVAMPListener(VAMPListener listener)
 ~~~java
 public void load()
 ~~~
-再生する動画を準備する。
-
-※各アドネットワークに在庫の確認、動画ファイルやエンドカード素材のダウンロードなど
+再生する動画を準備する。  
+※各アドネットワークに在庫の確認、動画ファイルやエンドカード素材のダウンロードなど  
+※load実行中にも関わらず、loadを重複して実行しても無視されます
 ***
 
 #### isReady
@@ -159,9 +159,8 @@ public boolean show()
 public void clearLoaded()
 ~~~
 準備済みの広告をクリアし、再度loadを実行することが可能になります。  
-load実行中にも関わらず、loadを重複して実行しても無視されます。  
 clearLoadedを実行した後、再度loadをしなければshowはできません。  
-onFail()、onClose()、onExpired()を受け取ると、loadが可能になります。
+※onFail()、onClose()、onExpired()を受け取ると、loadが可能になります。
 ***
 
 ## VAMPListener
