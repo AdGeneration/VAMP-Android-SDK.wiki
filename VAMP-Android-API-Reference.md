@@ -158,9 +158,10 @@ public boolean show()
 ~~~java
 public void clearLoaded()
 ~~~
-準備済みの広告をクリアし、再度loadが可能になります。  
+準備済みの広告をクリアし、再度loadを実行することが可能になります。  
+load実行中にも関わらず、loadを重複して実行しても無視されます。  
 clearLoadedを実行した後、再度loadをしなければshowはできません。  
-onFail()、onClose()、onExpired()を受け取ると、再度loadが可能になります。
+onFail()、onClose()、onExpired()を受け取ると、loadが可能になります。
 ***
 
 ## VAMPListener
