@@ -68,7 +68,7 @@ dependencies {
             'de.greenrobot:eventbus:2.2.1',
             'io.reactivex:rxjava:1.2.0',
             'io.reactivex:rxandroid:1.2.1')
-    compile 'com.github.vungle:vungle-android-sdk:5.1.0'
+    compile 'com.github.vungle:vungle-android-sdk:[Version]'
 }
 ```
 
