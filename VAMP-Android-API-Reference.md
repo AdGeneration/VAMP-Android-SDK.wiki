@@ -203,6 +203,7 @@ void onFail(String placementId, VAMPError error);
 #### VAMP.VAMPError
 |コード|内容|
 |---|---|
+|NOT_SUPPORTED_OS_VERSION|サポート対象外のOSバージョンです|
 |UNKNOWN|不明なエラー（起動元アプリと接続できなくなった場合など）|
 |SERVER_ERROR|サーバー間通信エラー|
 |NO_ADNETWORK|配信可能なアドネットワークがない|
