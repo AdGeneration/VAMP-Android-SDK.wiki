@@ -136,14 +136,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 #### Vungle
 added on 2017-07-28 v1.2.1  
-```
-<activity android:name="com.vungle.publisher.VideoFullScreenAdActivity"
-  android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-  android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
-<activity android:name="com.vungle.publisher.MraidFullScreenAdActivity"
-  android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
-  android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
-```
+新たに追加するpermissionはありません。
 
 #### RTB
 
