@@ -214,6 +214,7 @@ void onFail(String placementId, VAMPError error);
 |NO_ADSTOCK|広告在庫が無い。またはアドネットワーク側エラー。|
 |ADNETWORK_ERROR|アドネットワーク側のエラー|
 |SETTING_ERROR|設定エラー（パーミッション不足、GooglePlayServiceライブラリ不足など）|
+|NOT_SUPPORTED_OS_VERSION|未対応のOSバージョンなので広告が表示できない|
 
 #### onExpired
 ~~~java
