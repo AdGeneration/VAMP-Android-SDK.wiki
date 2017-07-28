@@ -321,6 +321,36 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -keep class com.unity3d.ads.android.** {*;}
 ```
 
+##### Vungle
+
+```
+-keep class jp.supership.vamp.extra.** { *; }
+-dontwarn com.vungle.**
+-dontnote com.vungle.**
+-keep class com.vungle.** { *; }
+-keep class javax.inject.*
+-dontwarn de.greenrobot.event.util.**
+-dontwarn rx.internal.util.unsafe.**
+-keepclassmembers class rx.internal.util.unsafe.*ArrayQueue*Field* {
+   long producerIndex;
+   long consumerIndex;
+}
+-keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueProducerNodeRef {
+   rx.internal.util.atomic.LinkedQueueNode producerNode;
+}
+-keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueConsumerNodeRef {
+   rx.internal.util.atomic.LinkedQueueNode consumerNode;
+}
+-keep class rx.schedulers.Schedulers { public static *; }
+-keep class rx.schedulers.ImmediateScheduler { public *; }
+-keep class rx.schedulers.TestScheduler { public *; }
+-keep class rx.schedulers.Schedulers { public static ** test(); }
+-dontwarn com.moat.**
+-keep class com.moat.** {
+   public protected private *;
+}
+```
+
 ##### ADGPlayer(RTB)
 
 ```
