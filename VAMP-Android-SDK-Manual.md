@@ -74,7 +74,7 @@ build.gradle(app-level)に以下を追記する。
 ```
 dependencies {
     ・・・(省略)・・・
-    compile 'com.github.vungle:vungle-android-sdk:5.1.0'
+    compile 'com.github.vungle:vungle-android-sdk:[Version]'
 }
 ```
 
