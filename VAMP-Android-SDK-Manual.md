@@ -60,16 +60,21 @@ dependencies {
 added on 2017-07-28 v1.2.1
 
 VAMP-Vungle-Extra-[Version].jarをlibsフォルダに置く。  
-build.gradleに以下を追記する。
+build.gradle(project-level)に以下のmaven URLを追記する。
+```
+allprojects {
+    repositories {
+        maven {
+            url 'https://jitpack.io'
+        }
+    }
+}
+```
+build.gradle(app-level)に以下を追記する。
 ```
 dependencies {
     ・・・(省略)・・・
-    compile('javax.inject:javax.inject:1',
-            'com.google.dagger:dagger:2.7',
-            'de.greenrobot:eventbus:2.2.1',
-            'io.reactivex:rxjava:1.2.0',
-            'io.reactivex:rxandroid:1.2.1')
-    compile 'com.github.vungle:vungle-android-sdk:[Version]'
+    compile 'com.github.vungle:vungle-android-sdk:5.1.0'
 }
 ```
 
