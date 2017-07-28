@@ -56,7 +56,7 @@ dependencies {
 
 ```
 
-### Vungle
+### Vungle added on 2017-07-28 v1.2.1
 
 VAMP-Vungle-Extra-[Version].jarをlibsフォルダに置く。  
 build.gradleに以下を追記する。
@@ -133,7 +133,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 新たに追加するpermissionはありません。
 
-#### Vungle
+#### Vungle added on 2017-07-28 v1.2.1
 
 ```
 <activity android:name="com.vungle.publisher.VideoFullScreenAdActivity"
@@ -321,7 +321,7 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -keep class com.unity3d.ads.android.** {*;}
 ```
 
-##### Vungle
+##### Vungle added on 2017-07-28 v1.2.1
 
 ```
 -keep class jp.supership.vamp.extra.** { *; }
