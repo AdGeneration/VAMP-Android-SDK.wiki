@@ -19,6 +19,16 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 
 以下の手順でAndroid Studioに追加してください。
 
+### AdMob
+build.gradle(app-level)に以下を追記する。
+```
+dependencies {
+    ・・・(省略)・・・
+    compile 'com.google.android.gms:play-services-base:+'
+    compile 'com.google.android.gms:play-services-ads:+'
+}
+```
+
 ### AppLovin
 
 applovin-sdk-[Version].jarをlibsフォルダに置く。
@@ -95,6 +105,10 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 ```
 
 ### 接続先アドネットワーク
+
+#### AdMob
+
+新たに追加するpermissionはありません。
 
 #### AppLovin
 
@@ -295,6 +309,13 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 ```
 
 #### 連携先アドネットワーク
+
+##### AdMob
+
+```
+-keep public class com.google.android.gms.ads.** { public *; }
+-keep public class com.google.ads.** { public *; }
+```
 
 ##### AppLovin
 
