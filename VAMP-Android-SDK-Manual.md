@@ -19,7 +19,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 
 以下の手順でAndroid Studioに追加してください。
 
-### AdMob
+#### AdMob
 build.gradle(app-level)に以下を追記する。
 ```
 dependencies {
@@ -29,19 +29,19 @@ dependencies {
 }
 ```
 
-### AppLovin
+#### AppLovin
 
 applovin-sdk-[Version].jarをlibsフォルダに置く。
 
-### AppVador
+#### AppVador
 
 AppVadorSDK-[Version].jarをlibsフォルダに置く。
 
-### maio
+#### maio
 
 maio-[Version].jarをlibsフォルダに置く。  
 
-### UnityAds
+#### UnityAds
 
 メニューより"File" > "New" > "New Module" を選択し、
 New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
@@ -66,7 +66,7 @@ dependencies {
 
 ```
 
-### Vungle
+#### Vungle
 added on 2017-07-28 v1.2.1
 
 VAMP-Vungle-Extra-[Version].jarをlibsフォルダに置く。  
@@ -88,7 +88,7 @@ dependencies {
 }
 ```
 
-### RTB
+#### RTB
 
 ADGPlayer-[Version].jarをlibsフォルダに置く。
 
@@ -302,46 +302,46 @@ Google Advertising IDを利用するにはEclipse上でのGoogle Play Services�
 SDKを導入したアプリを難読化する際は以下の設定値をproguardの設定ファイルに追加してください。  
 難読化後の表示確認も必ず行ってください。
 
-#### AdGeneration(VAMP)
+### AdGeneration(VAMP)
 
 ```
 -keepclasseswithmembers class jp.supership.vamp.** { *; }
 ```
 
-#### 連携先アドネットワーク
+### 連携先アドネットワーク
 
-##### AdMob
+#### AdMob
 
 ```
 -keep public class com.google.android.gms.ads.** { public *; }
 -keep public class com.google.ads.** { public *; }
 ```
 
-##### AppLovin
+#### AppLovin
 
 ```
 -keep class com.applovin.** {*;}
 ```
 
-##### AppVador
+#### AppVador
 
 ```
 -keep class com.appvador.** {*;}
 ```
 
-##### maio
+#### maio
 
 ```
 -keep class jp.maio.sdk.android.** {*;}
 ```
 
-##### UnityAds
+#### UnityAds
 
 ```
 -keep class com.unity3d.ads.android.** {*;}
 ```
 
-##### Vungle
+#### Vungle
 added on 2017-07-28 v1.2.1
 
 ```
@@ -372,13 +372,13 @@ added on 2017-07-28 v1.2.1
 }
 ```
 
-##### ADGPlayer(RTB)
+#### ADGPlayer(RTB)
 
 ```
 -keep class jp.supership.adgplayer.** {*;}
 ```
 
-### 7. テストモード
+## 7. テストモード
 
 テストモードをONにすることで、テスト広告による表示確認が可能です。  
 RTB案件は配信されません。  
@@ -388,7 +388,7 @@ AppLovin、maio、UnityAdsが対象です。
 VAMP.setTestMode(true);
 ```
 
-### 8. デバッグモード
+## 8. デバッグモード
 デバッグモードをONにすることで、logcatでデバッグレベルのログを確認することが可能になります。  
 同時に、アドネットワーク各社のSDKデバッグモードも連携してONにすることができます。  
 連携対象はAppLovin、UnityAdsです。
@@ -397,4 +397,4 @@ VAMP.setTestMode(true);
 VAMP.setDebugMode(true);
 ```
 
-### 9. 注意事項
+## 9. 注意事項
