@@ -33,10 +33,6 @@ dependencies {
 
 applovin-sdk-[Version].jarをlibsフォルダに置く。
 
-#### AppVador
-
-AppVadorSDK-[Version].jarをlibsフォルダに置く。
-
 #### maio
 
 maio-[Version].jarをlibsフォルダに置く。  
@@ -90,7 +86,28 @@ dependencies {
 
 #### RTB
 
-ADGPlayer-[Version].jarをlibsフォルダに置く。
+メニューより"File" > "New" > "New Module" を選択し、
+New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
+
+File nameから、ADGPlayer-[Version].aarを選択し、Finishを押してください。
+
+次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
+
+
+左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
+"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
+
+先ほど追加した"ADGPlayer-[Version]"のモジュールを選択し、OKボタンを押します。
+
+build.gradleに以下が追加されます。
+
+```
+dependencies {
+    ・・・(省略)・・・
+    compile project(':ADGPlayer-[Version]')
+}
+
+```
 
 
 ## 3. AndroidManifest.xmlの設定
@@ -119,16 +136,6 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 ```
 <activity android:name="com.applovin.adview.AppLovinInterstitialActivity" android:configChanges="orientation|screenSize" />
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
-```
-
-#### AppVador
-
-```
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
-```
-
-```
-<activity android:name="com.appvador.ads.reward.RewardAdActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
 ```
 
 #### maio
@@ -161,10 +168,6 @@ added on 2017-07-28 v1.2.1
 
 ```
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
-```
-
-```
-<activity android:name="jp.supership.adgplayer.ADGPlayerActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
 ```
 
 ## 4. VAMPクラスの実装
@@ -321,12 +324,6 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 ```
 -keep class com.applovin.** {*;}
-```
-
-#### AppVador
-
-```
--keep class com.appvador.** {*;}
 ```
 
 #### maio

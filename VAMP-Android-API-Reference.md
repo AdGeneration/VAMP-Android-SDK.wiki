@@ -1,4 +1,4 @@
-Version： v1.2.1
+Version： v1.2.3
 
 対応OS： Android4.1以降
 
@@ -11,9 +11,11 @@ Version： v1.2.1
         - [VAMP.isDebugMode](#vampisdebugmode)
         - [VAMP.SDKVersion](#vampsdkversion)
         - [VAMP.SupportedOSVersion](#vampsupportedosversion)
+        - [VAMP.isSupportedOSVersion](#vampissupportedosversion)
         - [VAMP.initializeAdnwSDK](#vampinitializeadnwsdk)
         - [VAMP.getVampInstance](#vampgetvampinstance)
         - [VAMP.setMediationTimeout](#vampsetmediationtimeout)
+        - [VAMP.getCountryCode](#vampgetcountrycode)
         - [setVAMPListener](#setvamplistener)
         - [load](#load)
         - [isReady](#isready)
@@ -41,7 +43,7 @@ public static void setTestMode(boolean testMode)
 
 ストアに申請する際は**コメントアウト**か**false**に設定してください。
 
-各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、UnityAds）
+各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、UnityAds、AdMob）
 
 在庫切れにはなりませんが、UnityAdsのみフリクエンシーキャップが掛かります。
 
@@ -61,7 +63,7 @@ public static void setDebugMode(boolean debugMode)
 ~~~
 ログを詳細に出力するデバッグモードを設定します。
 
-各アドネットワークのデバッグモードと連動します。（対象:AppVador、AppLovin、UnityAds）
+各アドネットワークのデバッグモードと連動します。（対象:AppLovin、UnityAds、RTB）
 
 デフォルト（設定していない場合）はfalse。
 ***
@@ -85,6 +87,14 @@ VAMPのSDKバージョン取得。例v1.0など
 public static int SupportedOSVersion();
 ~~~
 動画リワードが再生可能なOSの最低バージョンをAPIレベルで返却。
+***
+
+#### VAMP.isSupportedOSVersion
+~~~java
+public static boolean isSupportedOSVersion()
+~~~
+サポート対象OSか確認できます。  
+※ add on v1.2.3  
 ***
 
 #### VAMP.initializeAdnwSDK
@@ -123,6 +133,15 @@ public static void setMediationTimeout(int timeout)
 ~~~
 アドネットワーク側の広告取得を待つタイムアウト時間を設定する。  
 秒単位で指定する。最小5秒、最大60秒。デフォルトは15秒。  
+***
+
+#### VAMP.getCountryCode
+~~~java
+public static void getCountryCode(Activity activity, VAMPGetCountryCodeListener listener)
+~~~
+２文字の国コード（JP、USなど）を取得する。  
+IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却。  
+※ add on v1.2.3  
 ***
 
 #### setVAMPListener
@@ -181,10 +200,6 @@ void onComplete(String placementId, String adnwName);
 ※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。
 
 アドネットワークによって発生タイミングが異なります。
-
-動画再生が完了したタイミングで発生：maio、AppVador
-
-エンドカードを閉じた際に発生：AppLovin、UnityAds
 ***
 
 #### onClose
