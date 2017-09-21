@@ -33,6 +33,15 @@ dependencies {
 
 applovin-sdk-[Version].jarをlibsフォルダに置く。
 
+#### FAN
+build.gradle(app-level)に以下を追記する。
+```
+dependencies {
+    ・・・(省略)・・・
+    compile 'com.facebook.android:audience-network-sdk:[Version]’
+}
+```
+
 #### maio
 
 maio-[Version].jarをlibsフォルダに置く。  
@@ -137,6 +146,10 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 <activity android:name="com.applovin.adview.AppLovinInterstitialActivity" android:configChanges="orientation|screenSize" />
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
 ```
+
+#### FAN
+
+新たに追加するpermissionはありません。
 
 #### maio
 
@@ -324,6 +337,12 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 ```
 -keep class com.applovin.** {*;}
+```
+
+#### FAN
+
+```
+-keep class com.facebook.ads.** { *; }
 ```
 
 #### maio
