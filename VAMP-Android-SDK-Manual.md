@@ -46,6 +46,62 @@ dependencies {
 
 maio-[Version].jarをlibsフォルダに置く。  
 
+#### nend
+
+build.gradle(app-level)に以下を追記する。
+```
+dependencies {
+    ・・・(省略)・・・
+    compile 'com.android.support:cardview-v7:[Version]'
+    compile 'com.android.support:percent:[Version]'
+}
+```
+メニューより"File" > "New" > "New Module" を選択し、
+New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
+
+File nameから、nendSDK-[Version].aarを選択し、Finishを押してください。
+
+次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
+
+
+左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
+"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
+
+先ほど追加した”nendSDK”のモジュールを選択し、OKボタンを押します。
+
+build.gradleに以下が追加されます。
+
+```
+dependencies {
+    ・・・(省略)・・・
+    compile project(':nendSDK')
+}
+
+```
+
+#### Tapjoy
+build.gradle(project-level)に以下のmaven URLを追記する。
+```
+allprojects {
+    repositories {
+    ・・・(省略)・・・
+        maven {
+            name "Tapjoy's maven repo"
+            url "https://tapjoy.bintray.com/maven"
+        }
+    }
+}
+
+```
+build.gradle(app-level)に以下を追記する。
+```
+dependencies {
+    ・・・(省略)・・・
+    compile 'com.tapjoy:tapjoy-android-sdk:[Version]@aar'
+}
+
+```
+
 #### UnityAds
 
 メニューより"File" > "New" > "New Module" を選択し、
@@ -79,6 +135,7 @@ build.gradle(project-level)に以下のmaven URLを追記する。
 ```
 allprojects {
     repositories {
+    ・・・(省略)・・・
         maven {
             url 'https://jitpack.io'
         }
@@ -168,6 +225,19 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
   </intent-filter>
 </activity>
 ```
+
+#### nend
+
+デバッグモードを利用する時
+```
+<meta-data
+    android:name="NendDebuggable"
+    android:value="true" />
+```
+
+#### Tapjoy
+
+新たに追加するpermissionはありません。
 
 #### UnityAds
 
@@ -336,7 +406,7 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 #### AppLovin
 
 ```
--keep class com.applovin.** {*;}
+-keep class com.applovin.** { *; }
 ```
 
 #### FAN
@@ -348,13 +418,43 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 #### maio
 
 ```
--keep class jp.maio.sdk.android.** {*;}
+-keep class jp.maio.sdk.android.** { *; }
+```
+
+#### nend
+
+```
+-keep class net.nend.android.** { *; }
+-dontwarn net.nend.android.**
+```
+
+#### Tapjoy
+
+```
+-keep class com.tapjoy.** { *; }
+-keep class com.moat.** { *; }
+-keepattributes JavascriptInterface
+-keep class * extends java.util.ListResourceBundle {
+   protected Object[][] getContents();
+}
+-keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
+   public static final *** NULL;
+}
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class * {
+   @com.google.android.gms.common.annotation.KeepName *;
+}
+-keepnames class * implements android.os.Parcelable {
+   public static final ** CREATOR;
+}
+-keep class com.google.android.gms.ads.identifier.** { *; }
+-dontwarn com.tapjoy.**
 ```
 
 #### UnityAds
 
 ```
--keep class com.unity3d.ads.android.** {*;}
+-keep class com.unity3d.ads.android.** { *; }
 ```
 
 #### Vungle
@@ -386,6 +486,8 @@ added on 2017-07-28 v1.2.1
 -keep class com.moat.** {
    public protected private *;
 }
+-dontwarn okio.**
+-dontwarn retrofit2.Platform$Java8
 ```
 
 #### ADGPlayer(RTB)
@@ -399,7 +501,7 @@ added on 2017-07-28 v1.2.1
 テストモードをONにすることで、テスト広告による表示確認が可能です。  
 RTB案件は配信されません。  
 （アプリをリリースするときは必ず本コードは削除してください）
-AppLovin、maio、UnityAdsが対象です。
+AppLovin、maio、nend、UnityAdsが対象です。
 ```
 VAMP.setTestMode(true);
 ```
@@ -407,7 +509,7 @@ VAMP.setTestMode(true);
 ## 8. デバッグモード
 デバッグモードをONにすることで、logcatでデバッグレベルのログを確認することが可能になります。  
 同時に、アドネットワーク各社のSDKデバッグモードも連携してONにすることができます。  
-連携対象はAppLovin、UnityAdsです。
+連携対象はAppLovin、nend、Tapjoy、UnityAdsです。
 
 ```
 VAMP.setDebugMode(true);
