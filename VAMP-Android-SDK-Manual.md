@@ -501,7 +501,6 @@ added on 2017-07-28 v1.2.1
 テストモードをONにすることで、テスト広告による表示確認が可能です。  
 RTB案件は配信されません。  
 （アプリをリリースするときは必ず本コードは削除してください）
-AppLovin、maio、nend、UnityAdsが対象です。
 ```
 VAMP.setTestMode(true);
 ```
@@ -509,7 +508,6 @@ VAMP.setTestMode(true);
 ## 8. デバッグモード
 デバッグモードをONにすることで、logcatでデバッグレベルのログを確認することが可能になります。  
 同時に、アドネットワーク各社のSDKデバッグモードも連携してONにすることができます。  
-連携対象はAppLovin、nend、Tapjoy、UnityAdsです。
 
 ```
 VAMP.setDebugMode(true);

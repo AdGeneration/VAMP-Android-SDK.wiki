@@ -1,4 +1,4 @@
-Version： v1.2.3
+Version： v1.3.0
 
 対応OS： Android4.1以降
 
@@ -43,7 +43,7 @@ public static void setTestMode(boolean testMode)
 
 ストアに申請する際は**コメントアウト**か**false**に設定してください。
 
-各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、UnityAds、AdMob）
+各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、nend、UnityAds）
 
 在庫切れにはなりませんが、UnityAdsのみフリクエンシーキャップが掛かります。
 
@@ -63,7 +63,7 @@ public static void setDebugMode(boolean debugMode)
 ~~~
 ログを詳細に出力するデバッグモードを設定します。
 
-各アドネットワークのデバッグモードと連動します。（対象:AppLovin、UnityAds、RTB）
+各アドネットワークのデバッグモードと連動します。（対象:AppLovin、nend、Tapjoy、UnityAds）
 
 デフォルト（設定していない場合）はfalse。
 ***
