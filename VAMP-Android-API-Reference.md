@@ -215,21 +215,9 @@ void onClose(String placementId, String adnwName);
 ~~~java
 void onFail(String placementId, VAMPError error);
 ~~~
-広告が表示できない。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）
-#### VAMP.VAMPError
-|コード|内容|
-|---|---|
-|NOT_SUPPORTED_OS_VERSION|サポート対象外のOSバージョンです|
-|UNKNOWN|不明なエラー（起動元アプリと接続できなくなった場合など）|
-|SERVER_ERROR|サーバー間通信エラー|
-|NO_ADNETWORK|配信可能なアドネットワークがない|
-|NEED_CONNECTION|通信不通|
-|MEDIATION_TIMEOUT|タイムアウト|
-|USER_CANCEL|ユーザ都合の途中終了|
-|NO_ADSTOCK|広告在庫が無い。またはアドネットワーク側エラー。|
-|ADNETWORK_ERROR|アドネットワーク側のエラー|
-|SETTING_ERROR|設定エラー（パーミッション不足、GooglePlayServiceライブラリ不足など）|
-|NOT_SUPPORTED_OS_VERSION|未対応のOSバージョンなので広告が表示できない|
+広告が表示できない。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）  
+[[エラーコード一覧|VAMP-Android-API-Errors]]  
+***
 
 #### onExpired
 ~~~java
