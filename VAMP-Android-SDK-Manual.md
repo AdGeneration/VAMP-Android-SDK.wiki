@@ -9,8 +9,29 @@ Android 4.1以降
 ## 1. AdGeneration(VAMP) SDKのインストール
 https://github.com/AdGeneration/VAMP-Android-SDK/releases
 
-VAMP-[Version].jarをAndroid Studioのプロジェクトツールウィンドウ（Projectビュー）のlibsディレクトリにコピー&ペーストしてください。
+メニューより"File" > "New" > "New Module" を選択し、
+New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
 
+File nameから、VAMP-[Version].aarを選択し、Finishを押してください。
+
+次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
+
+左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
+"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
+
+先ほど追加した"VAMP-[Version]"のモジュールを選択し、OKボタンを押します。
+
+build.gradleに以下が追加されます。
+
+```
+dependencies {
+    ・・・(省略)・・・
+    compile project(':VAMP-[Version]')
+}
+
+```
+
+*revised 2017-11-09 v2.0*
 
 ## 2. 接続先アドネットワークSDKのインストール
 
@@ -21,6 +42,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 
 #### AdMob
 build.gradle(app-level)に以下を追記する。
+
 ```
 dependencies {
     ・・・(省略)・・・
@@ -35,6 +57,7 @@ applovin-sdk-[Version].jarをlibsフォルダに置く。
 
 #### FAN
 build.gradle(app-level)に以下を追記する。
+
 ```
 dependencies {
     ・・・(省略)・・・
@@ -49,6 +72,7 @@ maio-[Version].jarをlibsフォルダに置く。
 #### nend
 
 build.gradle(app-level)に以下を追記する。
+
 ```
 dependencies {
     ・・・(省略)・・・
@@ -81,6 +105,7 @@ dependencies {
 
 #### Tapjoy
 build.gradle(project-level)に以下のmaven URLを追記する。
+
 ```
 allprojects {
     repositories {
@@ -94,6 +119,7 @@ allprojects {
 
 ```
 build.gradle(app-level)に以下を追記する。
+
 ```
 dependencies {
     ・・・(省略)・・・
@@ -132,6 +158,7 @@ added on 2017-07-28 v1.2.1
 
 VAMP-Vungle-Extra-[Version].jarをlibsフォルダに置く。  
 build.gradle(project-level)に以下のmaven URLを追記する。
+
 ```
 allprojects {
     repositories {
@@ -143,6 +170,7 @@ allprojects {
 }
 ```
 build.gradle(app-level)に以下を追記する。
+
 ```
 dependencies {
     ・・・(省略)・・・
@@ -150,30 +178,11 @@ dependencies {
 }
 ```
 
-#### RTB
+#### ~~RTB (ADGPlayer)~~
 
-メニューより"File" > "New" > "New Module" を選択し、
-New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
+※ VAMP v2.0からADGPlayerは不要となりました。プロジェクトにADGPlayerを追加済みの場合は削除してください。
 
-File nameから、ADGPlayer-[Version].aarを選択し、Finishを押してください。
-
-次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
-
-
-左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
-"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
-
-先ほど追加した"ADGPlayer-[Version]"のモジュールを選択し、OKボタンを押します。
-
-build.gradleに以下が追加されます。
-
-```
-dependencies {
-    ・・・(省略)・・・
-    compile project(':ADGPlayer-[Version]')
-}
-
-```
+*revised 2017-11-09 v2.0*
 
 
 ## 3. AndroidManifest.xmlの設定
@@ -185,7 +194,10 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 ```
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
 ```
+
+revised on 2017-11-09 v2.0
 
 ### 接続先アドネットワーク
 
@@ -200,9 +212,13 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 ```
 
 ```
-<activity android:name="com.applovin.adview.AppLovinInterstitialActivity" android:configChanges="orientation|screenSize" />
-<activity android:name="com.applovin.adview.AppLovinConfirmationActivity" />
+<activity android:name="com.applovin.adview.AppLovinInterstitialActivity"
+	android:configChanges="orientation|screenSize" />
+<activity android:name="com.applovin.adview.AppLovinConfirmationActivity"
+	android:configChanges="orientation|screenSize" />
 ```
+
+*revised 2017-11-09 v2.0*
 
 #### FAN
 
@@ -246,12 +262,6 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 #### Vungle
 added on 2017-07-28 v1.2.1  
 新たに追加するpermissionはありません。
-
-#### RTB
-
-```
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
-```
 
 ## 4. VAMPクラスの実装
 
@@ -488,12 +498,6 @@ added on 2017-07-28 v1.2.1
 }
 -dontwarn okio.**
 -dontwarn retrofit2.Platform$Java8
-```
-
-#### ADGPlayer(RTB)
-
-```
--keep class jp.supership.adgplayer.** {*;}
 ```
 
 ## 7. テストモード
