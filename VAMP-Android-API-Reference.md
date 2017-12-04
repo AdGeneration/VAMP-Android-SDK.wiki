@@ -1,6 +1,6 @@
-Version： v1.3.0
+Version： v2.0.0
 
-対応OS： Android4.1以降
+対応OS： Android4.3以降
 
 # API Reference
 - VAMP Class
@@ -205,6 +205,11 @@ void onComplete(String placementId, String adnwName);
 ※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。
 
 アドネットワークによって発生タイミングが異なります。
+
+通常は動画再生が完了したタイミングで発生しますが、
+
+エンドカードを閉じた時に発生するのはAppLovin、UnityAds、Vungleです。
+
 ***
 
 #### onClose
