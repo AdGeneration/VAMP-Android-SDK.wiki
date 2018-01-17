@@ -41,15 +41,30 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 以下の手順でAndroid Studioに追加してください。
 
 #### AdMob
+build.gradle(project-level)に以下を追記する。
+
+```
+allprojects {
+    repositories {
+        ・・・(省略)・・・
+        maven {
+            url "https://maven.google.com"
+        }
+    }
+}
+```
+
 build.gradle(app-level)に以下を追記する。
 
 ```
 dependencies {
     ・・・(省略)・・・
-    compile 'com.google.android.gms:play-services-base:+'
-    compile 'com.google.android.gms:play-services-ads:+'
+    compile 'com.google.android.gms:play-services-base:[Version]'
+    compile 'com.google.android.gms:play-services-ads:[Version]'
 }
 ```
+
+*revised 2018-01-17 v2.0.3*
 
 #### AppLovin
 
@@ -76,10 +91,14 @@ build.gradle(app-level)に以下を追記する。
 ```
 dependencies {
     ・・・(省略)・・・
+    compile 'com.android.support:support-core-utils:[Version]'
+    compile 'com.android.support:recyclerview-v7:[Version]'
     compile 'com.android.support:cardview-v7:[Version]'
     compile 'com.android.support:percent:[Version]'
 }
 ```
+*revised 2017-12-19 v2.0.2*
+
 メニューより"File" > "New" > "New Module" を選択し、
 New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
 
@@ -409,9 +428,11 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 #### AdMob
 
 ```
--keep public class com.google.android.gms.ads.** { public *; }
--keep public class com.google.ads.** { public *; }
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.android.gms.**
 ```
+
+*revised 2018-01-17 v2.0.3*
 
 #### AppLovin
 
