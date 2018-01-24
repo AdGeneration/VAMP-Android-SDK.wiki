@@ -1,4 +1,4 @@
-Version： v2.0.0
+Version： v2.0.3
 
 対応OS： Android4.3以降
 
@@ -146,7 +146,9 @@ public static void getCountryCode(Activity activity, VAMPGetCountryCodeListener 
 ~~~
 ２文字の国コード（JP、USなど）を取得する。  
 IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却。  
-※ add on v1.2.3  
+[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)
+
+※ add on v1.2.3
 ***
 
 #### setVAMPListener
