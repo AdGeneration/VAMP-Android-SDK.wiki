@@ -31,7 +31,7 @@ dependencies {
 
 ```
 
-*revised 2017-11-09 v2.0*
+*revised on 2017-11-09 v2.0*
 
 ## 2. 接続先アドネットワークSDKのインストール
 
@@ -64,7 +64,7 @@ dependencies {
 }
 ```
 
-*revised 2018-01-17 v2.0.3*
+*revised on 2018-01-17 v2.0.3*
 
 #### AppLovin
 
@@ -91,13 +91,12 @@ build.gradle(app-level)に以下を追記する。
 ```
 dependencies {
     ・・・(省略)・・・
-    compile 'com.android.support:support-core-utils:[Version]'
     compile 'com.android.support:recyclerview-v7:[Version]'
     compile 'com.android.support:cardview-v7:[Version]'
-    compile 'com.android.support:percent:[Version]'
+    compile 'com.android.support.constraint:constraint-layout:[Version]'
 }
 ```
-*revised 2017-12-19 v2.0.2*
+*revised on 2018-02-23 v2.0.4*
 
 メニューより"File" > "New" > "New Module" を選択し、
 New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
@@ -201,7 +200,7 @@ dependencies {
 
 ※ VAMP v2.0からADGPlayerは不要となりました。プロジェクトにADGPlayerを追加済みの場合は削除してください。
 
-*revised 2017-11-09 v2.0*
+*revised on 2017-11-09 v2.0*
 
 
 ## 3. AndroidManifest.xmlの設定
@@ -216,7 +215,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
 ```
 
-revised on 2017-11-09 v2.0
+*revised on 2017-11-09 v2.0*
 
 ### 接続先アドネットワーク
 
@@ -237,7 +236,7 @@ revised on 2017-11-09 v2.0
 	android:configChanges="orientation|screenSize" />
 ```
 
-*revised 2017-11-09 v2.0*
+*revised on 2017-11-09 v2.0*
 
 #### FAN
 
@@ -279,7 +278,6 @@ revised on 2017-11-09 v2.0
 新たに追加するpermissionはありません。
 
 #### Vungle
-added on 2017-07-28 v1.2.1  
 新たに追加するpermissionはありません。
 
 ## 4. VAMPクラスの実装
@@ -432,7 +430,7 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -dontwarn com.google.android.gms.**
 ```
 
-*revised 2018-01-17 v2.0.3*
+*revised on 2018-01-17 v2.0.3*
 
 #### AppLovin
 
@@ -489,7 +487,6 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 ```
 
 #### Vungle
-added on 2017-07-28 v1.2.1
 
 ```
 -keep class jp.supership.vamp.extra.** { *; }
