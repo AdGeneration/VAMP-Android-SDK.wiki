@@ -144,14 +144,14 @@ VAMP.setTargeting(new VAMPTargeting()
 .setGender(VAMPTargeting.Gender.FEMALE)
 .setBirthday(new GregorianCalendar(1980, 2, 20).getTime()));
 ~~~
-
+  
 ##### VAMPTargeting.setGender
 ~~~java
 public VAMPTargeting setGender(Gender gender)
 ~~~
 ユーザーの性別。  
 MALE：男性、FEMALE：女性、UNKNOWN：不明
-
+  
 ##### VAMPTargeting.setBirthday
 ~~~java
 public VAMPTargeting setBirthday(Date birthday)
