@@ -111,10 +111,10 @@ duration:秒単位で指定する。最小4秒、最大60秒。デフォルト�
 #### VAMP.VAMPInitializeState
 |コード|内容|
 |---|---|
-|AUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替える（Wi-Fi:ALL、キャリア回線:WEIGHT）|
+|AUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替える<br>（Wi-Fi:ALL、キャリア回線:WEIGHT）|
 |WEIGHT|配信比率が高いものをひとつ初期化する|
 |ALL|全アドネットワークを初期化する|
-|WIFIONLY|Wi-Fi接続時のみ全アドネットワークを初期化する。added on 2017-07-28 v1.2.1|
+|WIFIONLY|Wi-Fi接続時のみ全アドネットワークを初期化する。<br>added on 2017-07-28 v1.2.1|
 ※デフォルトはAUTO。
 ***
 　　
