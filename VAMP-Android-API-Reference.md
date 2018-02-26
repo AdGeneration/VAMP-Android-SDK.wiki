@@ -1,4 +1,4 @@
-Version： v2.0.3
+Version： v2.0.4
 
 対応OS： Android4.3以降
 
@@ -15,6 +15,9 @@ Version： v2.0.3
         - [VAMP.initializeAdnwSDK](#vampinitializeadnwsdk)
         - [VAMP.getVampInstance](#vampgetvampinstance)
         - [VAMP.setMediationTimeout](#vampsetmediationtimeout)
+        - [VAMP.Targeting](#vamptargeting)
+        - [VAMPTargeting.setGender](#vamptargetingsetgender)
+        - [VAMPTargeting.setBirthday](#vamptargetingsetbirthday)
         - [VAMP.getCountryCode](#vampgetcountrycode)
         - [setVAMPListener](#setvamplistener)
         - [load](#load)
@@ -28,9 +31,9 @@ Version： v2.0.3
         - [onClose](#onclose)
         - [onFail](#onfail)
         - [onExpired](#onexpired)
-- Advanced Listner
-    - [onLoadStart](#onloadstart)
-    - [onLoadResult](#onloadresult)
+    - Advanced Listner
+        - [onLoadStart](#onloadstart)
+        - [onLoadResult](#onloadresult)
 
 ## VAMP class
 
@@ -39,14 +42,10 @@ Version： v2.0.3
 ~~~java
 public static void setTestMode(boolean testMode)
 ~~~
-収益が発生しないテスト広告が配信されるようになります。
-
-ストアに申請する際は**コメントアウト**か**false**に設定してください。
-
-各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、nend、UnityAds）
-
-在庫切れにはなりませんが、UnityAdsのみフリクエンシーキャップが掛かります。
-
+収益が発生しないテスト広告が配信されるようになります。  
+ストアに申請する際は**コメントアウト**か**false**に設定してください。  
+各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、nend、UnityAds）  
+在庫切れにはなりませんが、UnityAdsのみフリクエンシーキャップが掛かります。  
 デフォルト（設定していない場合）はfalse。RTB案件は配信されません。
 ***
 
@@ -61,10 +60,8 @@ public static boolean isTestMode();
 ~~~java
 public static void setDebugMode(boolean debugMode)
 ~~~
-ログを詳細に出力するデバッグモードを設定します。
-
-各アドネットワークのデバッグモードと連動します。（対象:AppLovin、nend、Tapjoy、UnityAds）
-
+ログを詳細に出力するデバッグモードを設定します。  
+各アドネットワークのデバッグモードと連動します。（対象:AppLovin、nend、Tapjoy、UnityAds）  
 デフォルト（設定していない場合）はfalse。
 ***
 
@@ -93,8 +90,8 @@ public static int SupportedOSVersion();
 ~~~java
 public static boolean isSupportedOSVersion()
 ~~~
-サポート対象OSか確認できます。  
-※ add on v1.2.3  
+サポート対象OSか確認できます。
+※ add on v1.2.3
 ***
 
 #### VAMP.initializeAdnwSDK
@@ -105,14 +102,10 @@ public static void initializeAdnwSDK(Activity activity, String placementId);
 public static void initializeAdnwSDK(Activity activity, String placementId
 　　, VAMPInitializeState state, int duration);
 ~~~
-アプリ起動時にアドネットワークのSDKを初期化する。
-
-duration:秒単位で指定する。最小4秒、最大60秒。デフォルトは10秒。
-
-（対象:AppLovin、maio、UnityAds、Vungle、Tapjoy）
-
-1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。
-
+アプリ起動時にアドネットワークのSDKを初期化する。  
+duration:秒単位で指定する。最小4秒、最大60秒。デフォルトは10秒。  
+（対象:AppLovin、maio、UnityAds、Vungle、Tapjoy）  
+1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。  　　
 1アプリにつき1回だけ実行してください。
 
 #### VAMP.VAMPInitializeState
@@ -124,7 +117,7 @@ duration:秒単位で指定する。最小4秒、最大60秒。デフォルト�
 |WIFIONLY|Wi-Fi接続時のみ全アドネットワークを初期化する。added on 2017-07-28 v1.2.1|
 ※デフォルトはAUTO。
 ***
-
+　　
 #### VAMP.getVampInstance
 ~~~java
 public static VAMP getVampInstance(Activity activity, String placementId)
@@ -137,7 +130,33 @@ public static VAMP getVampInstance(Activity activity, String placementId)
 public static void setMediationTimeout(int timeout)
 ~~~
 アドネットワーク側の広告取得を待つタイムアウト時間を設定する。  
-秒単位で指定する。最小5秒、最大60秒。デフォルトは15秒。  
+秒単位で指定する。最小5秒、最大60秒。デフォルトは15秒。
+***
+
+#### VAMP.Targeting
+~~~java
+public static void setTargeting(VAMPTargeting targeting)
+~~~
+アドネットワークSDKのユーザー属性ターゲティングに設定する機能。  
+対応アドネットワーク：AdMob、nend
+~~~java
+VAMP.setTargeting(new VAMPTargeting()
+.setGender(VAMPTargeting.Gender.FEMALE)
+.setBirthday(new GregorianCalendar(1980, 2, 20).getTime()));
+~~~
+
+##### VAMPTargeting.setGender
+~~~java
+public VAMPTargeting setGender(Gender gender)
+~~~
+ユーザーの性別。  
+MALE：男性、FEMALE：女性、UNKNOWN：不明
+
+##### VAMPTargeting.setBirthday
+~~~java
+public VAMPTargeting setBirthday(Date birthday)
+~~~
+ユーザーの誕生日。
 ***
 
 #### VAMP.getCountryCode
@@ -146,9 +165,8 @@ public static void getCountryCode(Activity activity, VAMPGetCountryCodeListener 
 ~~~
 ２文字の国コード（JP、USなど）を取得する。  
 IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却。  
-[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)
-
-※ add on v1.2.3
+[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)  
+※add on v1.2.3
 ***
 
 #### setVAMPListener
@@ -189,37 +207,31 @@ public void clearLoaded()
 clearLoadedを実行した後、再度loadをしなければshowはできません。  
 ※onFail()、onClose()、onExpired()を受け取ると、loadが可能になります。
 ***
-
+　　
 ## VAMPListener
 #### onReceive
 ~~~java
-void onReceive(String placementId, String adnwName);  
+void onReceive(String placementId, String adnwName);
 ~~~
 広告表示が可能になると通知される（優先順位よりスピード優位）。
 ***
 
 #### onComplete
 ~~~java
-void onComplete(String placementId, String adnwName);  
+void onComplete(String placementId, String adnwName);
 ~~~
-動画再生が完了すると通知される。インセンティブを付与する判定基準となります。
-
-※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。
-
-アドネットワークによって発生タイミングが異なります。
-
-通常は動画再生が完了したタイミングで発生しますが、
-
+動画再生が完了すると通知される。インセンティブを付与する判定基準となります。  
+※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。  
+アドネットワークによって発生タイミングが異なります。  
+通常は動画再生が完了したタイミングで発生しますが、  
 エンドカードを閉じた時に発生するのはAppLovin、UnityAds、Vungleです。
-
 ***
 
 #### onClose
 ~~~java
-void onClose(String placementId, String adnwName);  
+void onClose(String placementId, String adnwName);
 ~~~
-動画プレーヤー、エンドカードが閉じられる。
-
+動画プレーヤー、エンドカードが閉じられる。  
 ※ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること
 ***
 
@@ -228,23 +240,21 @@ void onClose(String placementId, String adnwName);
 void onFail(String placementId, VAMPError error);
 ~~~
 広告が表示できない。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）  
-[[エラーコード一覧|VAMP-Android-API-Errors]]  
+[[エラーコード一覧|VAMP-Android-API-Errors]]
 ***
 
 #### onExpired
 ~~~java
-void onExpired(String placementId);  
+void onExpired(String placementId);
 ~~~
-load完了してから１時間経過すると、RTBが広告表示できても無効扱いになってしまい収益が発生しません。
-
+load完了してから１時間経過すると、RTBが広告表示できても無効扱いになってしまい収益が発生しません。  
 この通知を受け取ったらloadからやり直してください。
 ***
-
+  
 ## Advanced Listner
-
 #### onLoadStart
 ~~~java
-void onLoadStart(String placementId, String adnwName);  
+void onLoadStart(String placementId, String adnwName);
 ~~~
 アドネットワークごとの広告取得が開始されたときに通知する。
 ***
@@ -255,4 +265,5 @@ void onLoadResult(String placementId, boolean success
 　　　　, String adnwName, String message);
 ~~~
 アドネットワークごとの広告取得結果を通知する。（success,failedどちらも通知）  
- この通知をもとにshowしないようご注意ください。showする判定は、onReceiveを受け取ったタイミングで判断ください。
+この通知をもとにshowしないようご注意ください。  
+showする判定は、onReceiveを受け取ったタイミングで判断ください。
