@@ -138,7 +138,7 @@ public static void setMediationTimeout(int timeout)
 public static void setTargeting(VAMPTargeting targeting)
 ~~~
 アドネットワークSDKのユーザー属性ターゲティングに設定する機能。  
-対応アドネットワーク：AdMob、nend
+対応アドネットワーク：AdMob、nend（v4.0.3以降）
 ~~~java
 VAMP.setTargeting(new VAMPTargeting()
 .setGender(VAMPTargeting.Gender.FEMALE)
