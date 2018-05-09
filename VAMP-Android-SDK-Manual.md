@@ -3,7 +3,7 @@
 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
 ### 対応バージョン
-Android 4.1以降
+Android 4.3以降
 
 
 ## 1. AdGeneration(VAMP) SDKのインストール
@@ -61,10 +61,7 @@ dependencies {
     ・・・(省略)・・・
     compile 'com.google.android.gms:play-services-base:[Version]'
     compile 'com.google.android.gms:play-services-ads:[Version]'
-}
 ```
-
-*revised on 2018-01-17 v2.0.3*
 
 #### AppLovin
 
@@ -301,8 +298,8 @@ public class VAMPAdActivity extends BaseActivity {
         setTitle(R.string.vamp_ad);
 
         vamp = VAMP.getVampInstance(this, VAMP_AD_ID);
-        vamp.setVAMPListener(new AdListener());     // VAMPListenerをセット
-        vamp.setAdvancedListner(new AdvListener()); // AdvancedListnerをセット
+        vamp.setVAMPListener(new AdListener());      // VAMPListenerをセット
+        vamp.setAdvancedListener(new AdvListener()); // AdvancedListenerをセット
 
         // load button
         Button load = (Button) findViewById(R.id.button_load);
@@ -310,13 +307,8 @@ public class VAMPAdActivity extends BaseActivity {
             @Override
             public void onClick(View v) {
                 addLog("click load button.");
-                if (!vamp.isReady()) {
-                    // 再生する動画を準備する
-                    vamp.load();
-                } else {
-                    addLog("already loaded.");
-                    showButton.setEnabled(true);
-                }
+                // 広告取得
+                vamp.load();
             }
         });
 
@@ -330,8 +322,10 @@ public class VAMPAdActivity extends BaseActivity {
                 if (vamp.isReady()) {
                     showButton.setEnabled(false);
                     // 動画の準備が完了していた場合
-                    // 動画を再生する
+                    // 広告表示
                     vamp.show();
+                } else {
+                    addLog("not ready to show.");
                 }
             }
         });
@@ -351,18 +345,30 @@ public class VAMPAdActivity extends BaseActivity {
     private class AdListener implements VAMPListener {
         @Override
         public void onReceive(String placementId, String adnwName) {
-            // 動画表示の準備完了
+            // 広告表示の準備完了
             addLog("onReceive(" + adnwName + ")");
             showButton.setEnabled(true);
         }
 
         @Override
         public void onFail(String placementId, VAMPError error) {
-            // 動画準備or表示失敗
-            addLog("onFail() " + error);
-            showButton.setEnabled(false);
+            // 広告準備 or 表示失敗
+            // このメソッドは廃止予定です.
+            // 代わりにonFailedToLoadおよびonFailedToShowメソッドを使用してください
         }
-
+        
+        @Override
+        public void onFailedToLoad(VAMPError error, String placementId) {
+            // 広告準備に失敗
+            addLog("onFailedToLoad() " + error);
+        }
+        
+        @Override
+        public void onFailedToShow(VAMPError error, String placementId) {
+            // 動画の表示に失敗
+            addLog("onFailedToShow() " + error);
+        }
+        
         @Override
         public void onComplete(String placementId, String adnwName) {
             // 動画再生正常終了（インセンティブ付与可能）
@@ -405,7 +411,7 @@ public class VAMPAdActivity extends BaseActivity {
 ## 5. Google Play Serivicesの設定
 
 Google Advertising IDを利用することにより収益の向上が見込まれます。  
-Google Advertising IDを利用するにはEclipse上でのGoogle Play Servicesの導入が必須となります。
+Google Advertising IDを利用するにはAndroidStudio上でのGoogle Play Servicesの導入が必須となります。
 
 導入方法は下記リンク先をご参照ください。  
 [Google Play Serivicesの設定](https://developers.google.com/android/guides/setup#add_google_play_services_to_your_project)
@@ -522,7 +528,7 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 テストモードをONにすることで、テスト広告による表示確認が可能です。  
 RTB案件は配信されません。  
-（アプリをリリースするときは必ず本コードは削除してください）
+（リリースするときは必ず削除するか、コメントアウトしてください）
 ```
 VAMP.setTestMode(true);
 ```
@@ -530,7 +536,7 @@ VAMP.setTestMode(true);
 ## 8. デバッグモード
 デバッグモードをONにすることで、logcatでデバッグレベルのログを確認することが可能になります。  
 同時に、アドネットワーク各社のSDKデバッグモードも連携してONにすることができます。  
-
+（リリースするときは必ず削除するか、コメントアウトしてください）
 ```
 VAMP.setDebugMode(true);
 ```

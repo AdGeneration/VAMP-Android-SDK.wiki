@@ -1,4 +1,4 @@
-Version： v2.0.4
+Version： v3.0.0
 
 対応OS： Android4.3以降
 
@@ -20,18 +20,22 @@ Version： v2.0.4
         - [VAMPTargeting.setBirthday](#vamptargetingsetbirthday)
         - [VAMP.getCountryCode](#vampgetcountrycode)
         - [setVAMPListener](#setvamplistener)
+        - [setAdvancedListener](#setadvancedlistener)
         - [load](#load)
+        - [preload](#preload)
         - [isReady](#isready)
         - [show](#show)
-        - [clearLoaded](#clearloaded)
+        - [clearLoaded (deprecated)](#clearloadeddeprecated)
 - VAMP Interface
     - Callback Methods
-        - [onReceive](#onreceive)
         - [onComplete](#oncomplete)
         - [onClose](#onclose)
-        - [onFail](#onfail)
+        - [onFail (deprecated)](#onfaildeprecated)
+        - [onFailedToLoad](#onfailedtoload)
+        - [onFailedToShow](#onfailedtoshow)
         - [onExpired](#onexpired)
-    - Advanced Listner
+        - [onReceive](#onreceive)
+    - Advanced Listener
         - [onLoadStart](#onloadstart)
         - [onLoadResult](#onloadresult)
 
@@ -44,8 +48,8 @@ public static void setTestMode(boolean testMode)
 ~~~
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**false**に設定してください。  
-各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、nend、UnityAds）  
-在庫切れにはなりませんが、UnityAdsのみフリクエンシーキャップが掛かります。  
+各アドネットワークのテストモードと連動します。  
+対象: AdMob、AppLovin、maio、nend、UnityAds  
 デフォルト（設定していない場合）はfalse。RTB案件は配信されません。
 ***
 
@@ -54,6 +58,7 @@ public static void setTestMode(boolean testMode)
 public static boolean isTestMode();
 ~~~
 テストモードに設定されているか確認できます。
+対象: AdMob,、AppLovin、nend（manifestに記載が必要）、UnityAds、Tapjoy
 ***
 
 #### VAMP.setDebugMode
@@ -61,7 +66,8 @@ public static boolean isTestMode();
 public static void setDebugMode(boolean debugMode)
 ~~~
 ログを詳細に出力するデバッグモードを設定します。  
-各アドネットワークのデバッグモードと連動します。（対象:AppLovin、nend、Tapjoy、UnityAds）  
+各アドネットワークのデバッグモードと連動します。  
+対象: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds  
 デフォルト（設定していない場合）はfalse。
 ***
 
@@ -69,7 +75,7 @@ public static void setDebugMode(boolean debugMode)
 ~~~java
 public static boolean isDebugMode()
 ~~~
-デバッグモードが設定されているか確認できます。
+デバッグモードが設定されているか確認。
 ***
 
 #### VAMP.SDKVersion
@@ -105,7 +111,7 @@ public static void initializeAdnwSDK(Activity activity, String placementId
 アプリ起動時にアドネットワークのSDKを初期化する。  
 duration:秒単位で指定する。最小4秒、最大60秒。デフォルトは10秒。  
 （対象:AppLovin、maio、UnityAds、Vungle、Tapjoy）  
-1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。  　　
+1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。  
 1アプリにつき1回だけ実行してください。
 
 #### VAMP.VAMPInitializeState
@@ -129,8 +135,8 @@ public static VAMP getVampInstance(Activity activity, String placementId)
 ~~~java
 public static void setMediationTimeout(int timeout)
 ~~~
-アドネットワーク側の広告取得を待つタイムアウト時間を設定する。  
-秒単位で指定する。最小5秒、最大60秒。デフォルトは15秒。
+アドネットワーク側の広告取得が完了するまで何秒待つか？タイムアウト時間を設定する。  
+秒単位で指定する。デフォルト15秒（5秒〜60秒の範囲で設定可能）。
 ***
 
 #### VAMP.Targeting
@@ -151,21 +157,20 @@ VAMP.setTargeting(new VAMPTargeting()
 public VAMPTargeting setGender(Gender gender)
 ~~~
 ユーザーの性別。  
-MALE：男性、FEMALE：女性、UNKNOWN：不明
-  
+MALE：男性、FEMALE：女性、UNKNOWN：不明  
   
 ##### VAMPTargeting.setBirthday
 ~~~java
 public VAMPTargeting setBirthday(Date birthday)
 ~~~
-ユーザーの誕生日。
+ユーザーの生年月日を設定。  
 ***
 
 #### VAMP.getCountryCode
 ~~~java
 public static void getCountryCode(Activity activity, VAMPGetCountryCodeListener listener)
 ~~~
-２文字の国コード（JP、USなど）を取得する。  
+２文字の国コード（JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)）を取得する。  
 IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却。  
 [UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)  
 ※add on v1.2.3
@@ -175,23 +180,42 @@ IPから国を判別できなかった、リクエストがタイムアウトし
 ~~~java
 public void setVAMPListener(VAMPListener listener)
 ~~~
-リスナーをセットする。
+VAMPListenerをセットする。
+***
+
+#### setAdvancedListener
+~~~java
+public void setAdvancedListener(AdvancedListener listener)
+~~~
+AdvancedListenerをセットする。
 ***
 
 #### load
 ~~~java
 public void load()
 ~~~
-再生する動画を準備する。  
+広告取得開始  
 ※各アドネットワークに在庫の確認、動画ファイルやエンドカード素材のダウンロードなど  
-※load実行中にも関わらず、loadを重複して実行しても無視されます
+※load実行中にも関わらず、重複実行しても無視されます
+***
+
+#### preload
+~~~java
+public void preload()
+~~~
+新規追加 v3.0〜   
+事前に広告を取得  
+広告を取得するのに時間がかかるため（動画ファイル、プレイアブルのダウンロード）、  
+事前に在庫を確保しておき、ユーザーに待ち時間無く広告を表示するための機能。  
+※loadとの違いとして、preloadを実行した結果（onLoadResult、onFailedToLoadなど）はリスナーで受け取ることはできません。
 ***
 
 #### isReady
 ~~~java
 public boolean isReady()
 ~~~
-showで広告を表示する前に、load済みかどうかを確認するためのメソッド。
+広告表示する準備が完了しているか確認する。  
+showで広告を表示する直前に、loadが完了（onReceive通知）している状態を確認。
 ***
 
 #### show
@@ -201,30 +225,24 @@ public boolean show()
 広告を表示します。※動画が再生されます。
 ***
 
-#### clearLoaded
+#### clearLoaded(deprecated)
 ~~~java
 public void clearLoaded()
 ~~~
 準備済みの広告をクリアし、再度loadを実行することが可能になります。  
-clearLoadedを実行した後、再度loadをしなければshowはできません。  
-※onFail()、onClose()、onExpired()を受け取ると、loadが可能になります。
+~~clearLoadedを実行した後、再度loadをしなければshowはできません。~~  
+※~~onFail()、onClose()、onExpired()を受け取ると、loadが可能になります。~~  
+※ v3.0以降では、クリアせずに再load可能になったので廃止（deprecated）。
 ***
 　　
 ## VAMPListener
-#### onReceive
-~~~java
-void onReceive(String placementId, String adnwName);
-~~~
-広告表示が可能になると通知される（優先順位よりスピード優位）。
-***
-
 #### onComplete
 ~~~java
 void onComplete(String placementId, String adnwName);
 ~~~
-動画再生が完了すると通知される。インセンティブを付与する判定基準となります。  
+インセンティブ付与OK。  
 ※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。  
-アドネットワークによって発生タイミングが異なります。  
+※アドネットワークによって発生タイミングが異なります。  
 通常は動画再生が完了したタイミングで発生しますが、  
 エンドカードを閉じた時に発生するのはAppLovin、UnityAds、Vungleです。
 ***
@@ -233,15 +251,33 @@ void onComplete(String placementId, String adnwName);
 ~~~java
 void onClose(String placementId, String adnwName);
 ~~~
-動画プレーヤー、エンドカードが閉じられる。  
-※ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること
+広告（動画プレーヤー、またはエンドカード）が閉じられる。  
+※ユーザキャンセルも含むので、インセンティブ付与はonCompleteで判定すること
 ***
 
-#### onFail
+#### onFail(deprecated)
 ~~~java
 void onFail(String placementId, VAMPError error);
 ~~~
-広告が表示できない。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）  
+広告表示失敗。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）  
+v3.0でonFailedToLoadとonFailedToShowに変更されたので廃止予定。
+***
+
+#### onFailedToLoad
+~~~java
+void onFailedToLoad(String placementId, VAMPError error);
+~~~
+広告取得失敗。  
+広告取得時のタイムアウトや、全てのアドネットワークの在庫が無い(フリクエンシーキャップ含む)など。   
+[[エラーコード一覧|VAMP-Android-API-Errors]]
+***
+
+#### onFailedToShow
+~~~java
+void onFailedToShow(String placementId, VAMPError error);
+~~~
+広告表示失敗。  
+視聴完了する前にユーザーがキャンセルするなど。  
 [[エラーコード一覧|VAMP-Android-API-Errors]]
 ***
 
@@ -249,11 +285,20 @@ void onFail(String placementId, VAMPError error);
 ~~~java
 void onExpired(String placementId);
 ~~~
-load完了してから１時間経過すると、RTBが広告表示できても無効扱いになってしまい収益が発生しません。  
+load完了してから１時間経過すると、RTBが広告表示できても無効扱いになり、収益が発生しません。  
 この通知を受け取ったらloadからやり直してください。
 ***
   
-## Advanced Listner
+  #### onReceive
+  ~~~java
+  void onReceive(String placementId, String adnwName);
+  ~~~
+  広告表示が可能になると通知。  
+  onReceiveは収益性より配信準備が早いものが優先されるので、  
+  収益性を重視する場合はonLoadResultのsuccessで表示判定してください。
+  ***
+  
+## Advanced Listener
 #### onLoadStart
 ~~~java
 void onLoadStart(String placementId, String adnwName);
@@ -267,5 +312,6 @@ void onLoadResult(String placementId, boolean success
 　　　　, String adnwName, String message);
 ~~~
 アドネットワークごとの広告取得結果を通知する。（success,failedどちらも通知）  
-この通知をもとにshowしないようご注意ください。  
-showする判定は、onReceiveを受け取ったタイミングで判断ください。
+~~この通知をもとにshowしないようご注意ください。~~  
+~~showする判定は、onReceiveを受け取ったタイミングで判断ください。~~  
+※v3.0以降はonLoadResultのsuccessで表示判断可能
