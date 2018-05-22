@@ -1,4 +1,4 @@
-Version： v3.0.0
+Version： v3.0.1
 
 対応OS： Android4.3以降
 
@@ -9,6 +9,7 @@ Version： v3.0.0
         - [VAMP.isTestMode](#vampistestmode)
         - [VAMP.setDebugMode](#vampsetdebugmode)
         - [VAMP.isDebugMode](#vampisdebugmode)
+        - [VAMP.isEUAccess](#vampiseuaccess)
         - [VAMP.SDKVersion](#vampsdkversion)
         - [VAMP.SupportedOSVersion](#vampsupportedosversion)
         - [VAMP.isSupportedOSVersion](#vampissupportedosversion)
@@ -49,7 +50,7 @@ public static void setTestMode(boolean testMode)
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**false**に設定してください。  
 各アドネットワークのテストモードと連動します。  
-対象: AdMob、AppLovin、maio、nend、UnityAds  
+対象: AdMob,、AppLovin、maio、nend（manifestに記載が必要）、UnityAds
 デフォルト（設定していない場合）はfalse。RTB案件は配信されません。
 ***
 
@@ -58,7 +59,6 @@ public static void setTestMode(boolean testMode)
 public static boolean isTestMode();
 ~~~
 テストモードに設定されているか確認できます。
-対象: AdMob,、AppLovin、nend（manifestに記載が必要）、UnityAds、Tapjoy
 ***
 
 #### VAMP.setDebugMode
@@ -76,6 +76,16 @@ public static void setDebugMode(boolean debugMode)
 public static boolean isDebugMode()
 ~~~
 デバッグモードが設定されているか確認。
+***
+
+#### VAMP.isEUAccess
+~~~java
+public static void isEUAccess(VAMPPrivacySettings.UserConsentListener listener)
+~~~
+EU圏アクセス判定（trueならEU圏からのアクセス）。  
+IPを元に以下の国からのアクセスかを判定します。  
+ベルギーBE, ブルガリアBG, チェコCZ, デンマークDK,ドイツDE, エストニアEE, アイルランドIE, ギリシャGR, スペインES, フランスFR, クロアチアHR, イタリアIT, キプロスCY, ラトビアLV, リトアニアLT, ルクセンブルクLU, ハンガリーHU, マルタMT, オランダNL, オーストリアAT, ポーランドPL, ポルトガルPT, ルーマニアRO, スロベニアSI, スロバキアSK, フィンランドFI, スウェーデンSE, イギリスGB、アイスランドIS、リヒテンシュタインLI、ノルウエーNO、ギアナGF、ポリネシアPF、フランス領南方・南極地域TF、サン・マルタン（フランス領）MF、シント・マールテン（オランダ領）SX、イギリス領ヴァージン諸島VG、イギリス領インド洋地域IO  
+※IPから国が判別できなかった場合もtrueに判定されます。
 ***
 
 #### VAMP.SDKVersion

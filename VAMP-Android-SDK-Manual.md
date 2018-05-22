@@ -119,6 +119,9 @@ dependencies {
 ```
 
 #### Tapjoy
+以下のいずれかの方法で追加してください。
+
+##### [方法1] build.gradleに追記する
 build.gradle(project-level)に以下のmaven URLを追記する。
 
 ```
@@ -142,6 +145,12 @@ dependencies {
 }
 
 ```
+
+##### [方法2] jarファイルを追加する
+
+tapjoyconnectlibrary-[Version].jarをlibsフォルダに置く。 
+
+*revised on 2018-05-22 v3.0.1*
 
 #### UnityAds
 
@@ -168,10 +177,7 @@ dependencies {
 
 ```
 
-#### Vungle
-added on 2017-07-28 v1.2.1
-
-VAMP-Vungle-Extra-[Version].jarをlibsフォルダに置く。  
+#### Vungle  
 build.gradle(project-level)に以下のmaven URLを追記する。
 
 ```
@@ -184,14 +190,19 @@ allprojects {
     }
 }
 ```
+
 build.gradle(app-level)に以下を追記する。
 
 ```
 dependencies {
     ・・・(省略)・・・
     compile 'com.github.vungle:vungle-android-sdk:[Version]'
+    compile 'com.google.android.gms:play-services-basement:[Version]'
+    compile 'com.google.android.gms:play-services-location:[Version]'
 }
 ```
+
+*revised on 2018-05-22 v3.0.1*
 
 #### ~~RTB (ADGPlayer)~~
 
@@ -267,8 +278,28 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 ```
 
 #### Tapjoy
+jarファイルで追加した場合は以下を追記してください。build.gradleで追加した場合は不要です。
 
-新たに追加するpermissionはありません。
+```
+<activity
+	android:name="com.tapjoy.TJAdUnitActivity"
+	android:configChanges="orientation|keyboardHidden|screenSize"
+	android:hardwareAccelerated="true"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+<activity
+	android:name="com.tapjoy.mraid.view.ActionHandler"
+	android:configChanges="orientation|keyboardHidden|screenSize" />
+<activity
+	android:name="com.tapjoy.mraid.view.Browser"
+	android:configChanges="orientation|keyboardHidden|screenSize" />
+<activity
+	android:name="com.tapjoy.TJContentActivity"
+	android:configChanges="orientation|keyboardHidden|screenSize"
+	android:hardwareAccelerated="true"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+```
+
+*revised on 2018-05-22 v3.0.1*
 
 #### UnityAds
 
@@ -495,34 +526,27 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 #### Vungle
 
 ```
--keep class jp.supership.vamp.extra.** { *; }
--dontwarn com.vungle.**
--dontnote com.vungle.**
--keep class com.vungle.** { *; }
--keep class javax.inject.*
--dontwarn de.greenrobot.event.util.**
--dontwarn rx.internal.util.unsafe.**
--keepclassmembers class rx.internal.util.unsafe.*ArrayQueue*Field* {
-   long producerIndex;
-   long consumerIndex;
-}
--keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueProducerNodeRef {
-   rx.internal.util.atomic.LinkedQueueNode producerNode;
-}
--keepclassmembers class rx.internal.util.unsafe.BaseLinkedQueueConsumerNodeRef {
-   rx.internal.util.atomic.LinkedQueueNode consumerNode;
-}
--keep class rx.schedulers.Schedulers { public static *; }
--keep class rx.schedulers.ImmediateScheduler { public *; }
--keep class rx.schedulers.TestScheduler { public *; }
--keep class rx.schedulers.Schedulers { public static ** test(); }
+-keep class com.vungle.warren.** { *; }
+
+-dontwarn com.evernote.android.job.gcm.**
+-dontwarn com.evernote.android.job.GcmAvailableHelper
+
+-dontwarn com.google.android.gms.ads.identifier.**
+
+-keep public class com.evernote.android.job.v21.PlatformJobService
+-keep public class com.evernote.android.job.v14.PlatformAlarmService
+-keep public class com.evernote.android.job.v14.PlatformAlarmReceiver
+-keep public class com.evernote.android.job.JobBootReceiver
+-keep public class com.evernote.android.job.JobRescheduleService
+
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+-keep class com.google.android.gms.internal.** { *; }
+
+-keep class com.moat.** { *; }
 -dontwarn com.moat.**
--keep class com.moat.** {
-   public protected private *;
-}
--dontwarn okio.**
--dontwarn retrofit2.Platform$Java8
 ```
+
+*revised on 2018-05-22 v3.0.1*
 
 ## 7. テストモード
 
