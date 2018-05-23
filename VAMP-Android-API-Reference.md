@@ -279,7 +279,7 @@ void onFailedToLoad(String placementId, VAMPError error);
 ~~~
 広告取得失敗。  
 広告取得時のタイムアウトや、全てのアドネットワークの在庫が無い(フリクエンシーキャップ含む)。   
-EU圏からのアクセスの場合（NO_ADNETWORK）が発生します。2018-05-23現在 ※将来変更するかもしれません
+EU圏からのアクセスの場合（NO_ADNETWORK）が発生します。2018-05-23現在 ※将来変更するかもしれません  
 [[エラーコード一覧|VAMP-Android-API-Errors]]
 ***
 
