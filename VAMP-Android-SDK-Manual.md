@@ -41,7 +41,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 以下の手順でAndroid Studioに追加してください。
 
 #### AdMob
-build.gradle(project-level)に以下を追記する。
+build.gradle(project-level)に以下を追記します。
 
 ```
 allprojects {
@@ -54,7 +54,7 @@ allprojects {
 }
 ```
 
-build.gradle(app-level)に以下を追記する。
+build.gradle(app-level)に以下を追記します。
 
 ```
 dependencies {
@@ -65,10 +65,10 @@ dependencies {
 
 #### AppLovin
 
-applovin-sdk-[Version].jarをlibsフォルダに置く。
+applovin-sdk-[Version].jarをlibsフォルダに置きます。
 
 #### FAN
-build.gradle(app-level)に以下を追記する。
+build.gradle(app-level)に以下を追記します。
 
 ```
 dependencies {
@@ -79,11 +79,11 @@ dependencies {
 
 #### maio
 
-maio-[Version].jarをlibsフォルダに置く。  
+maio-[Version].jarをlibsフォルダに置きます。  
 
 #### nend
 
-build.gradle(app-level)に以下を追記する。
+build.gradle(app-level)に以下を追記します。
 
 ```
 dependencies {
@@ -121,8 +121,8 @@ dependencies {
 #### Tapjoy
 以下のいずれかの方法で追加してください。
 
-##### [方法1] build.gradleに追記する
-build.gradle(project-level)に以下のmaven URLを追記する。
+##### [方法1] build.gradleに追記
+build.gradle(project-level)に以下のmaven URLを追記します。
 
 ```
 allprojects {
@@ -136,7 +136,7 @@ allprojects {
 }
 
 ```
-build.gradle(app-level)に以下を追記する。
+build.gradle(app-level)に以下を追記します。
 
 ```
 dependencies {
@@ -146,9 +146,9 @@ dependencies {
 
 ```
 
-##### [方法2] jarファイルを追加する
+##### [方法2] jarファイルを追加
 
-tapjoyconnectlibrary-[Version].jarをlibsフォルダに置く。 
+tapjoyconnectlibrary-[Version].jarをlibsフォルダに置きます。
 
 *revised on 2018-05-22 v3.0.1*
 
@@ -178,7 +178,7 @@ dependencies {
 ```
 
 #### Vungle  
-build.gradle(project-level)に以下のmaven URLを追記する。
+build.gradle(project-level)に以下のmaven URLを追記します。
 
 ```
 allprojects {
@@ -191,7 +191,7 @@ allprojects {
 }
 ```
 
-build.gradle(app-level)に以下を追記する。
+build.gradle(app-level)に以下を追記します。
 
 ```
 dependencies {
@@ -387,19 +387,19 @@ public class VAMPAdActivity extends BaseActivity {
             // このメソッドは廃止予定です.
             // 代わりにonFailedToLoadおよびonFailedToShowメソッドを使用してください
         }
-        
+
         @Override
         public void onFailedToLoad(VAMPError error, String placementId) {
             // 広告準備に失敗
             addLog("onFailedToLoad() " + error);
         }
-        
+
         @Override
         public void onFailedToShow(VAMPError error, String placementId) {
             // 動画の表示に失敗
             addLog("onFailedToShow() " + error);
         }
-        
+
         @Override
         public void onComplete(String placementId, String adnwName) {
             // 動画再生正常終了（インセンティブ付与可能）
@@ -558,7 +558,7 @@ VAMP.setTestMode(true);
 ```
 
 ## 8. デバッグモード
-デバッグモードをONにすることで、logcatでデバッグレベルのログを確認することが可能になります。  
+デバッグモードをONにすることで、Logcatでデバッグレベルのログを確認することが可能になります。  
 同時に、アドネットワーク各社のSDKデバッグモードも連携してONにすることができます。  
 （リリースするときは必ず削除するか、コメントアウトしてください）
 ```
