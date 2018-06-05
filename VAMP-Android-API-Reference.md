@@ -16,7 +16,7 @@ Version： v3.0.1
         - [VAMP.initializeAdnwSDK](#vampinitializeadnwsdk)
         - [VAMP.getVampInstance](#vampgetvampinstance)
         - [VAMP.setMediationTimeout](#vampsetmediationtimeout)
-        - [VAMP.Targeting](#vamptargeting)
+        - [VAMP.setTargeting](#vampsettargeting)
         - [VAMPTargeting.setGender](#vamptargetingsetgender)
         - [VAMPTargeting.setBirthday](#vamptargetingsetbirthday)
         - [VAMP.getCountryCode](#vampgetcountrycode)
@@ -149,19 +149,20 @@ public static void setMediationTimeout(int timeout)
 秒単位で指定する。デフォルト15秒（5秒〜60秒の範囲で設定可能）。
 ***
 
-#### VAMP.Targeting
+#### VAMP.setTargeting
 ~~~java
 public static void setTargeting(VAMPTargeting targeting)
 ~~~
 アドネットワークSDKのユーザー属性ターゲティングに設定する機能。  
 対応アドネットワーク：AdMob、nend（v4.0.3以降）
+
 ~~~java
 VAMP.setTargeting(new VAMPTargeting()
-.setGender(VAMPTargeting.Gender.FEMALE)
-.setBirthday(new GregorianCalendar(1980, 2, 20).getTime()));
+    .setGender(VAMPTargeting.Gender.FEMALE)
+    .setBirthday(new GregorianCalendar(1980, Calendar.DECEMBER, 20).getTime()));
 ~~~
-  
-  
+
+
 ##### VAMPTargeting.setGender
 ~~~java
 public VAMPTargeting setGender(Gender gender)
