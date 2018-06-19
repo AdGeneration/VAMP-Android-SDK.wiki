@@ -79,7 +79,28 @@ dependencies {
 
 #### maio
 
-maio-[Version].jarをlibsフォルダに置きます。  
+メニューより"File" > "New" > "New Module" を選択し、
+New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
+
+File nameから、maio.aarを選択し、Finishを押してください。
+
+次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
+
+
+左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
+"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
+
+先ほど追加した”maio”のモジュールを選択し、OKボタンを押します。
+
+build.gradleに以下が追加されます。
+
+```
+dependencies {
+    ・・・(省略)・・・
+    compile project(':maio')
+}
+
+```
 
 #### nend
 
@@ -204,6 +225,38 @@ dependencies {
 
 *revised on 2018-05-22 v3.0.1*
 
+### Mintegral
+メニューより"File" > "New" > "New Module" を選択し、
+New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
+
+File nameから、mobvista_alphab.aarを選択し、Finishを押してください。
+
+次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
+
+
+左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
+"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
+
+先ほど追加した"mobvista_alphab"のモジュールを選択し、OKボタンを押します。
+
+同様にmobvista_common.aar、mobvista_reward.aar、 mobvista_videocommon.aar、mobvista_videojs.aar、 mobvista_playercommon.aar、 mobvista_mvjscommon.aar、mobvista_mvdownload.aarを追加します。
+
+build.gradleに以下が追加されます。
+
+```
+dependencies {
+    ・・・(省略)・・・
+    compile project(':mobvista_alphab')
+    compile project(':mobvista_common')
+    compile project(':mobvista_mvdownloads')
+    compile project(':mobvista_mvjscommon')
+    compile project(':mobvista_playercommon')
+    compile project(':mobvista_reward')
+    compile project(':mobvista_videocommon')
+    compile project(':mobvista_videojs')
+}
+```
+
 #### ~~RTB (ADGPlayer)~~
 
 ※ VAMP v2.0からADGPlayerは不要となりました。プロジェクトにADGPlayerを追加済みの場合は削除してください。
@@ -252,21 +305,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 #### maio
 
-```
-<activity
-  android:name="jp.maio.sdk.android.AdFullscreenActivity"
-  android:label="maiosdk"
-  android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
-  android:hardwareAccelerated="true"
-  android:theme="@android:style/Theme.NoTitleBar.Fullscreen" >
-  <intent-filter>
-    <data android:scheme="jp.maio.sdk.android"/>
-    <action android:name="android.intent.action.VIEW" />
-    <category android:name="android.intent.category.DEFAULT" />
-    <category android:name="android.intent.category.BROWSABLE" />
-  </intent-filter>
-</activity>
-```
+新たに追加するpermissionはありません。
 
 #### nend
 
@@ -308,6 +347,13 @@ jarファイルで追加した場合は以下を追記してください。build
 #### Vungle
 新たに追加するpermissionはありません。
 
+### Mintegral
+```
+<activity
+	android:name="com.mobvista.msdk.reward.player.MVRewardVideoActivity"
+	android:configChanges="orientation|keyboardHidden|screenSize"
+	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+```
 ## 4. VAMPクラスの実装
 
 ### 実装例
@@ -547,6 +593,20 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 ```
 
 *revised on 2018-05-22 v3.0.1*
+
+### Mintegral
+
+```
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.mobvista.** {*; }
+-keep interface com.mobvista.** {*; }
+-keep class android.support.v4.** { *; }
+-dontwarn com.mobvista.**
+-keep class **.R$* { public static final int mobvista*; }
+-keep class com.alphab.** {*; }
+-keep interface com.alphab.** {*; }
+```
 
 ## 7. テストモード
 

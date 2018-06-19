@@ -1,4 +1,4 @@
-Version： v3.0.2
+Version： v3.0.3
 
 対応OS： Android4.3以降
 
@@ -50,7 +50,7 @@ public static void setTestMode(boolean testMode)
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**false**に設定してください。  
 各アドネットワークのテストモードと連動します。  
-対象: AdMob,、AppLovin、maio、nend（manifestに記載が必要）、UnityAds
+対象: AdMob,、AppLovin、maio、nend（manifestに記載が必要）、UnityAds、Mintegral  
 デフォルト（設定していない場合）はfalse。RTB案件は配信されません。
 ***
 
@@ -67,7 +67,7 @@ public static void setDebugMode(boolean debugMode)
 ~~~
 ログを詳細に出力するデバッグモードを設定します。  
 各アドネットワークのデバッグモードと連動します。  
-対象: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds  
+対象: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds、Mintegral  
 デフォルト（設定していない場合）はfalse。
 ***
 
@@ -154,7 +154,7 @@ public static void setMediationTimeout(int timeout)
 public static void setTargeting(VAMPTargeting targeting)
 ~~~
 アドネットワークSDKのユーザー属性ターゲティングを設定します。  
-対応アドネットワーク：AdMob、nend（v4.0.3以降）
+対応アドネットワーク：AdMob、nend（v4.0.3以降）、Mintegral
 
 ~~~java
 VAMP.setTargeting(new VAMPTargeting()
@@ -255,7 +255,7 @@ void onComplete(String placementId, String adnwName);
 ※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。  
 ※アドネットワークによって発生タイミングが異なります。  
 通常は動画再生が完了したタイミングで発生しますが、  
-エンドカードを閉じた時に発生するのはAppLovin、UnityAds、Vungleです。
+エンドカードを閉じた時に発生するのはAppLovin、UnityAds、Vungle、Mintegralです。
 ***
 
 #### onClose
