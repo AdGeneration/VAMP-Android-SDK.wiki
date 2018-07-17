@@ -1,9 +1,9 @@
-Version： v3.0.3
+Version： v3.0.4
 
 対応OS： Android4.3以降
 
 # API Reference
-- VAMP Class
+- [VAMP Class](#vamp-class)
     - Methods
         - [VAMP.setTestMode](#vampsettestmode)
         - [VAMP.isTestMode](#vampistestmode)
@@ -17,8 +17,12 @@ Version： v3.0.3
         - [VAMP.getVampInstance](#vampgetvampinstance)
         - [VAMP.setMediationTimeout](#vampsetmediationtimeout)
         - [VAMP.setTargeting](#vampsettargeting)
-        - [VAMPTargeting.setGender](#vamptargetingsetgender)
-        - [VAMPTargeting.setBirthday](#vamptargetingsetbirthday)
+        - [VAMP.setFrequencyCap](#vampsetfrequencycap)
+        - [VAMP.clearFrequencyCap](#vampclearfrequencycap)
+        - [VAMP.resetFrequencyCap](#vampresetfrequencycap)
+        - [VAMP.resetFrequencyCapAll](#vampresetfrequencycapall)
+        - [VAMP.isFrequencyCapped](#vampisfrequencycapped)
+        - [VAMP.getFrequencyCappedStatus](#vampgetfrequencycappedstatus)
         - [VAMP.getCountryCode](#vampgetcountrycode)
         - [setVAMPListener](#setvamplistener)
         - [setAdvancedListener](#setadvancedlistener)
@@ -27,7 +31,11 @@ Version： v3.0.3
         - [isReady](#isready)
         - [show](#show)
         - [clearLoaded (deprecated)](#clearloadeddeprecated)
-- VAMP Interface
+    - Enumerations
+        - [VAMP.VAMPInitializeState](#vampvampinitializestate)
+- Enumerations
+    - [VAMPError](#vamperror)
+- [VAMPListener Interface](#vamplistener-interface)
     - Callback Methods
         - [onComplete](#oncomplete)
         - [onClose](#onclose)
@@ -36,12 +44,47 @@ Version： v3.0.3
         - [onFailedToShow](#onfailedtoshow)
         - [onExpired](#onexpired)
         - [onReceive](#onreceive)
-    - Advanced Listener
+- [AdvancedListener Interface](#advancedlistener-interface)
+    - Callback Methods
         - [onLoadStart](#onloadstart)
         - [onLoadResult](#onloadresult)
+- [VAMPGetCountryCodeListener Interface](#vampgetcountrycodelistener-interface)
+    - Methods
+        - [onCountryCode](#oncountrycode)
+- [VAMPTargeting Class](#vamptargeting-class)
+    -  Methods
+        - [setGender](#setgender)
+        - [getGender](#getgender)
+        - [setBirthday](#setbirthday)
+        - [getBirthday](#getbirthday)
+    - Enumerations
+        - [Gender](#gender)
+- [VAMPPrivacySettings Class](#vampprivacysettings-class)
+    - [UserConsentListener Interface](#userconsentlistener-interface)
+        - Callback Methods
+            - [onRequired](#onrequired)
+- [VAMPConfiguration Class](#vampconfiguration-class)
+    - Methods
+        - [VAMPConfiguration.getInstance](#vampconfigurationgetinstance)
+        - [isPlayerCancelable](#isplayercancelable)
+        - [setPlayerCancelable](#setplayercancelable)
+        - [getPlayerAlertTitleText](#getplayeralerttitletext)
+        - [setPlayerAlertTitleText](#setplayeralerttitletext)
+        - [getPlayerAlertBodyText](#getplayeralertbodytext)
+        - [setPlayerAlertBodyText](#setplayeralertbodytext)
+        - [getPlayerAlertCloseButtonText](#getplayeralertclosebuttontext)
+        - [setPlayerAlertCloseButtonText](#setplayeralertclosebuttontext)
+        - [getPlayerAlertContinueButtonText](#getplayeralertcontinuebuttontext)
+        - [setPlayerAlertContinueButtonText](#setplayeralertcontinuebuttontext)
+- [VAMPFrequencyCappedStatus Class](#vampfrequencycappedstatus-class)
+    - Methods
+        - [isCapped](#iscapped)
+        - [getImpressions](#getimpressions)
+        - [getImpressionLimit](#getimpressionlimit)
+        - [getTimeLimit](#gettimelimit)
+        - [getRemainingTime](#getremainingtime)
 
-## VAMP class
-
+## VAMP Class
 ### VAMP Methods
 #### VAMP.setTestMode
 ~~~java
@@ -50,8 +93,14 @@ public static void setTestMode(boolean testMode)
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**false**に設定してください。  
 各アドネットワークのテストモードと連動します。  
-対象: AdMob,、AppLovin、maio、nend（manifestに記載が必要）、UnityAds、Mintegral  
-デフォルト（設定していない場合）はfalse。RTB案件は配信されません。
+対象: AdMob,、AppLovin、maio、nend（manifestに記載が必要）、UnityAds、Mintegral、MoPub  
+デフォルト（設定していない場合）は**false**。RTB案件は配信されません。  
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|testMode|テストモードを有効にするかどうか|
+
 ***
 
 #### VAMP.isTestMode
@@ -59,6 +108,9 @@ public static void setTestMode(boolean testMode)
 public static boolean isTestMode();
 ~~~
 テストモードに設定されているか確認できます。
+
+##### 戻り値
+テストモードが有効なら**true**、そうでなければ**false**
 ***
 
 #### VAMP.setDebugMode
@@ -67,8 +119,13 @@ public static void setDebugMode(boolean debugMode)
 ~~~
 ログを詳細に出力するデバッグモードを設定します。  
 各アドネットワークのデバッグモードと連動します。  
-対象: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds、Mintegral  
+対象: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds、Mintegral、MoPub  
 デフォルト（設定していない場合）はfalse。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|debugMode|デバッグモードを有効にするかどうか|
 ***
 
 #### VAMP.isDebugMode
@@ -76,6 +133,9 @@ public static void setDebugMode(boolean debugMode)
 public static boolean isDebugMode()
 ~~~
 デバッグモードが設定されているか確認できます。
+
+##### 戻り値
+デバッグモードが有効なら**true**、そうでなければ**false**
 ***
 
 #### VAMP.isEUAccess
@@ -86,6 +146,11 @@ EU圏アクセス判定をします（trueならEU圏からのアクセス）。
 IPを元に以下の国からのアクセスかを判定します。  
 ベルギーBE, ブルガリアBG, チェコCZ, デンマークDK,ドイツDE, エストニアEE, アイルランドIE, ギリシャGR, スペインES, フランスFR, クロアチアHR, イタリアIT, キプロスCY, ラトビアLV, リトアニアLT, ルクセンブルクLU, ハンガリーHU, マルタMT, オランダNL, オーストリアAT, ポーランドPL, ポルトガルPT, ルーマニアRO, スロベニアSI, スロバキアSK, フィンランドFI, スウェーデンSE, イギリスGB、アイスランドIS、リヒテンシュタインLI、ノルウエーNO、ギアナGF、ポリネシアPF、フランス領南方・南極地域TF、サン・マルタン（フランス領）MF、シント・マールテン（オランダ領）SX、イギリス領ヴァージン諸島VG、イギリス領インド洋地域IO  
 ※IPから国が判別できなかった場合もtrueに判定されます。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|listener|[UserConsentListener](#userconsentlistener-interface)リスナー|
 ***
 
 #### VAMP.SDKVersion
@@ -93,6 +158,9 @@ IPを元に以下の国からのアクセスかを判定します。
 public static String SDKVersion();
 ~~~
 VAMPのSDKバージョンを取得します。例v1.0など
+
+##### 戻り値
+VAMPのSDKバージョン
 ***
 
 #### VAMP.SupportedOSVersion
@@ -100,6 +168,9 @@ VAMPのSDKバージョンを取得します。例v1.0など
 public static int SupportedOSVersion();
 ~~~
 動画リワードが再生可能なOSの最低バージョンをAPIレベルで返却します。
+
+##### 戻り値
+動画リワードが再生可能なOSの最低バージョン
 ***
 
 #### VAMP.isSupportedOSVersion
@@ -108,6 +179,9 @@ public static boolean isSupportedOSVersion()
 ~~~
 サポート対象OSか確認できます。
 ※ add on v1.2.3
+
+##### 戻り値
+サポート対象OSなら**true**、そうでなければ**false**
 ***
 
 #### VAMP.initializeAdnwSDK
@@ -120,33 +194,45 @@ public static void initializeAdnwSDK(Activity activity, String placementId
 ~~~
 アプリ起動時にアドネットワークのSDKを初期化します。  
 duration:秒単位で指定します。最小4秒、最大60秒。デフォルトは10秒。  
-（対象:AppLovin、maio、UnityAds、Vungle、Tapjoy）  
+（対象:AppLovin、maio、UnityAds、Vungle、Tapjoy、MoPub）  
 1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。  
 1アプリにつき1回だけ実行してください。
 
-#### VAMP.VAMPInitializeState
-|コード|内容|
+##### パラメーター
+|名前|内容|
 |---|---|
-|AUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替える<br>（Wi-Fi:ALL、キャリア回線:WEIGHT）|
-|WEIGHT|配信比率が高いものをひとつ初期化する|
-|ALL|全アドネットワークを初期化する|
-|WIFIONLY|Wi-Fi接続時のみ全アドネットワークを初期化する<br>added on 2017-07-28 v1.2.1|
-※デフォルトはAUTO。
+|activity|アクティビティ|
+|placementId|アドネットワークのSDKの初期化を行う広告枠ID|
+|state|[VAMPInitializeState](#vampvampinitializestate)|
+|duration|アドネットワークのSDKの初期化を行う時間(秒)。 最小4秒、最大60秒。デフォルトは10秒|
 ***
 　　
 #### VAMP.getVampInstance
 ~~~java
 public static VAMP getVampInstance(Activity activity, String placementId)
 ~~~
-指定した広告枠IDのVAMPインスタンスを取得します。
+指定した広告枠IDの[VAMP](#vamp-class)インスタンスを取得します。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|activity|アクティビティ|
+|placementId|広告枠ID|
+
+##### 戻り値
+指定した広告枠IDの[VAMP](#vamp-class)インスタンス
 ***
 
 #### VAMP.setMediationTimeout
 ~~~java
 public static void setMediationTimeout(int timeout)
 ~~~
-アドネットワーク側の広告取得をまつタイムアウト時間を設定します。  
-秒単位で指定します。デフォルト15秒（5秒〜60秒の範囲で設定可能）。
+アドネットワーク側の広告取得を待つタイムアウト時間を設定します。  
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|timeout|アドネットワーク側の広告取得を待つタイムアウト時間(秒)。デフォルト15秒（5秒〜60秒の範囲で設定可能）|
 ***
 
 #### VAMP.setTargeting
@@ -156,25 +242,106 @@ public static void setTargeting(VAMPTargeting targeting)
 アドネットワークSDKのユーザー属性ターゲティングを設定します。  
 対応アドネットワーク：AdMob、nend（v4.0.3以降）、Mintegral
 
+##### パラメーター
+|名前|内容|
+|---|---|
+|targeting|ユーザ属性ターゲティングを設定するための[VAMPTargeting](#vamptargeting-class)インスタンス|
+
+##### 使用例
 ~~~java
 VAMP.setTargeting(new VAMPTargeting()
     .setGender(VAMPTargeting.Gender.FEMALE)
     .setBirthday(new GregorianCalendar(1980, Calendar.DECEMBER, 20).getTime()));
 ~~~
+***
 
-
-##### VAMPTargeting.setGender
+#### VAMP.setFrequencyCap
 ~~~java
-public VAMPTargeting setGender(Gender gender)
+public static void setFrequencyCap(String placementId, int impressions, int minutes)
 ~~~
-ユーザーの性別を設定します。  
-MALE：男性、FEMALE：女性、UNKNOWN：不明  
+特定の広告枠IDに対してフリークエンシーキャップの設定をします。  
+impressionsで設定した回数視聴を行うとshowを呼んだ時に[onFailedToShow](#onfailedtoshow)でFREQUENCY_CAPPEDエラーが通知されます。  
+minutesは制限時間です。キャップ解除後最初の視聴からこの時間経過すると視聴回数がリセットされ、キャップにかかっていた場合はキャップが解除されます。  
+一度設定済みの場合には設定を上書きしません。  
+ここで設定した値はアプリ再起動後も保持され続けるため、値を書き換えたい場合は[clearFrequencyCap](#vampclearfrequencycap)を呼んでからsetFrequencyCapを呼んでください。  
 
-##### VAMPTargeting.setBirthday
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|フリークエンシーキャップを設定する広告枠ID|
+|impressions|視聴制限回数(1以上の値で設定可能) |
+|minutes|次に視聴回数がリセットされるまでの制限時間(分)。(1分〜1440分の間で設定可能)|
+
+***
+
+#### VAMP.clearFrequencyCap
 ~~~java
-public VAMPTargeting setBirthday(Date birthday)
+public static void clearFrequencyCap(String placementId)
 ~~~
-ユーザーの生年月日を設定します。  
+フリークエンシーキャップ機能が有効なとき、特定の広告枠IDの現在の視聴回数をリセットします。  
+[setFrequencyCap](#vampsetfrequencycap)でフリークエンシーキャップの設定をしており、キャップにかかった場合はこのメソッドを呼ぶことでキャップを解除できます。  
+値を書き換えたい場合はこのメソッドを呼んでから[setFrequencyCap](#vampsetfrequencycap)を呼んでください。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|視聴回数をリセットする広告枠ID|
+***
+
+#### VAMP.resetFrequencyCap
+~~~java
+public static void resetFrequencyCap(Context context, String placementId)
+~~~
+特定の広告枠IDのフリークエンシーキャップ機能を無効にします。  
+再度フリークエンシーキャップ機能を利用する場合は[setFrequencyCap](#vampsetfrequencycap)を呼んでください。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|context|Contextオブジェクト|
+|placementId|フリークエンシーキャップ機能を無効にする広告枠ID|
+***
+
+#### VAMP.resetFrequencyCapAll
+~~~java
+public static void resetFrequencyCapAll(Context context)
+~~~
+全ての広告枠IDのフリークエンシーキャップ機能を無効にします。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|Context|Contextオブジェクト|
+***
+
+#### VAMP.isFrequencyCapped
+~~~java
+public boolean isFrequencyCapped(String placementId)
+~~~
+フリークエンシーキャップ機能が有効なとき、特定の広告枠IDにおいて現在キャップにかかっている状態かどうか確認することができます。  
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|キャップにかかっているか確認する広告枠ID|
+
+##### 戻り値
+キャップにかかっているなら**true**、かかっていなければ**false**
+***
+
+#### VAMP.getFrequencyCappedStatus
+~~~java
+public static VAMPFrequencyCappedStatus getFrequencyCappedStatus(String placementId)
+~~~
+特定の広告枠IDの現在のフリークエンシーキャップの状態([VAMPFrequencyCappedStatus](#vampfrequencycappedstatus-class))を取得します。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|フリークエンシーキャップの状態を取得する広告枠ID|
+
+##### 戻り値
+[VAMPFrequencyCappedStatus](#vampfrequencycappedstatus-class)インスタンス
 ***
 
 #### VAMP.getCountryCode
@@ -185,20 +352,38 @@ public static void getCountryCode(Activity activity, VAMPGetCountryCodeListener 
 IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却します。  
 [UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)  
 ※add on v1.2.3
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|activity|アクティビティ|
+|listener|[VAMPGetCountryCodeListener](#vampgetcountrycodelistener-interface)リスナー|
 ***
 
 #### setVAMPListener
 ~~~java
 public void setVAMPListener(VAMPListener listener)
 ~~~
-VAMPListenerをセットします。
+[VAMPListener](#vamplistener-interface)をセットします。
+
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|listener|[VAMPListener](#vamplistener-interface)リスナー|
 ***
 
 #### setAdvancedListener
 ~~~java
 public void setAdvancedListener(AdvancedListener listener)
 ~~~
-AdvancedListenerをセットします。
+[AdvancedListener](#advancedlistener-interface)をセットします。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|listener|[AdvancedListener](#advancedlistener-interface)リスナー|
+
 ***
 
 #### load
@@ -218,7 +403,7 @@ public void preload()
 事前に広告を取得します。  
 広告を取得するのに時間がかかるため（動画ファイル、プレイアブルのダウンロード）、  
 事前に在庫を確保しておき、ユーザーに待ち時間無く広告を表示するための機能です。  
-※loadとの違いとして、preloadを実行した結果（onLoadResult、onFailedToLoadなど）はリスナーで受け取ることはできません。
+※[load](#load)との違いとして、preloadを実行した結果（[onLoadResult](#onloadresult)、[onFailedToLoad](#onfailedtoload)など）はリスナーで受け取ることはできません。
 ***
 
 #### isReady
@@ -226,7 +411,10 @@ public void preload()
 public boolean isReady()
 ~~~
 広告表示する準備が完了しているか確認します。  
-showで広告を表示する直前に、loadが完了（onReceive通知）している状態を確認します。
+showで広告を表示する直前に、[load](#load)が完了（[onReceive](#onreceive)通知）している状態を確認します。
+
+##### 戻り値
+広告を表示する準備が完了していれば**true**、そうでなければ**false**
 ***
 
 #### show
@@ -234,6 +422,9 @@ showで広告を表示する直前に、loadが完了（onReceive通知）して
 public boolean show()
 ~~~
 広告を表示します。※動画が再生されます。
+
+##### 戻り値
+広告の表示に成功すれば**true**、失敗すれば**false**
 ***
 
 #### clearLoaded(deprecated)
@@ -245,8 +436,24 @@ public void clearLoaded()
 ※~~onFail()、onClose()、onExpired()を受け取ると、loadが可能になります。~~  
 ※ v3.0以降では、クリアせずに再load可能になったので廃止（deprecated）。
 ***
-　　
-## VAMPListener
+### Enumerations
+#### VAMP.VAMPInitializeState
+|コード|内容|
+|---|---|
+|AUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替える<br>（Wi-Fi:ALL、キャリア回線:WEIGHT）|
+|WEIGHT|配信比率が高いものをひとつ初期化する|
+|ALL|全アドネットワークを初期化する|
+|WIFIONLY|Wi-Fi接続時のみ全アドネットワークを初期化する<br>added on 2017-07-28 v1.2.1|
+※デフォルトはAUTO。
+***
+
+## Enumerations
+#### VAMPError
+[[エラーコード一覧|VAMP-Android-API-Errors]]
+
+***
+## VAMPListener Interface
+### Callback Methods
 #### onComplete
 ~~~java
 void onComplete(String placementId, String adnwName);
@@ -256,6 +463,12 @@ void onComplete(String placementId, String adnwName);
 ※アドネットワークによって発生タイミングが異なります。  
 通常は動画再生が完了したタイミングで発生しますが、  
 エンドカードを閉じた時に発生するのはAppLovin、UnityAds、Vungle、Mintegralです。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|adnwName|アドネットワーク名|
 ***
 
 #### onClose
@@ -263,7 +476,13 @@ void onComplete(String placementId, String adnwName);
 void onClose(String placementId, String adnwName);
 ~~~
 広告（動画プレーヤー、またはエンドカード）が閉じられと通知します。  
-※ユーザキャンセルも含むので、インセンティブ付与はonCompleteで判定すること
+※ユーザキャンセルも含むので、インセンティブ付与は[onComplete](#oncomplete)で判定すること
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|adnwName|アドネットワーク名|
 ***
 
 #### onFail(deprecated)
@@ -271,7 +490,13 @@ void onClose(String placementId, String adnwName);
 void onFail(String placementId, VAMPError error);
 ~~~
 広告の表示に失敗すると通知されます。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）  
-v3.0でonFailedToLoadとonFailedToShowに変更されたので廃止予定。
+v3.0で[onFailedToLoad](#onfailedtoload)と[onFailedToShow](#onfailedtoshow)に変更されたので廃止予定。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|error|[VAMPError](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-API-Errors)|
 ***
 
 #### onFailedToLoad
@@ -281,7 +506,12 @@ void onFailedToLoad(String placementId, VAMPError error);
 広告の取得に失敗すると通知されます。  
 広告取得時のタイムアウトや、全てのアドネットワークの在庫が無い(フリクエンシーキャップ含む)。   
 EU圏からのアクセスの場合（NO_ADNETWORK）が発生します。2018-05-23現在 ※将来変更するかもしれません
-[[エラーコード一覧|VAMP-Android-API-Errors]]
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|error|[VAMPError](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-API-Errors)|
 ***
 
 #### onFailedToShow
@@ -290,7 +520,12 @@ void onFailedToShow(String placementId, VAMPError error);
 ~~~
 広告の表示に失敗すると通知されます。  
 視聴完了する前にユーザーがキャンセルするなど。  
-[[エラーコード一覧|VAMP-Android-API-Errors]]
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|error|[VAMPError](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-API-Errors)|
 ***
 
 #### onExpired
@@ -298,7 +533,14 @@ void onFailedToShow(String placementId, VAMPError error);
 void onExpired(String placementId);
 ~~~
 load完了してから１時間経過すると、RTBが広告表示できても無効扱いになり、収益が発生しません。  
-この通知を受け取ったらloadからやり直してください。
+この通知を受け取ったら[load](#load)からやり直してください。  
+通知を受け取ってから[isReady](#isready)を実行するとfalseが返却されます。  
+通知を受け取ってから[show](#show)を実行すると、[onFailedToShow](#onfailedtoshow)のNOT_LOADED_ADが返却されます。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
 ***
 
 #### onReceive
@@ -307,15 +549,28 @@ void onReceive(String placementId, String adnwName);
 ~~~
 広告表示が可能になると通知されます。  
 onReceiveは収益性より配信準備が早いものが優先されるので、  
-収益性を重視する場合はonLoadResultのsuccessで表示判定してください。
+収益性を重視する場合は[onLoadResult](#onloadresult)のsuccessで表示判定してください。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|adnwName|アドネットワーク名|
 ***
 
-## Advanced Listener
+## AdvancedListener Interface
+### Callback Methods
 #### onLoadStart
 ~~~java
 void onLoadStart(String placementId, String adnwName);
 ~~~
 アドネットワークごとの広告取得が開始されたときに通知されます。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|adnwName|アドネットワーク名|
 ***
 
 #### onLoadResult
@@ -327,3 +582,279 @@ void onLoadResult(String placementId, boolean success
 ~~この通知をもとにshowしないようご注意ください。~~  
 ~~showする判定は、onReceiveを受け取ったタイミングで判断ください。~~  
 ※v3.0以降はonLoadResultのsuccessで表示判断可能
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|success|loadに成功したかどうか|
+|adnwName|アドネットワーク名|
+|message|メッセージ|
+
+***
+
+## VAMPGetCountryCodeListener Interface
+
+### Methods
+
+#### onCountryCode
+~~~java
+void onCountryCode(String isoCode)
+~~~
+国コードを取得したときに通知します。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|isoCode|２文字の国コード（JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)）|
+***
+
+## VAMPTargeting Class
+
+### Methods
+
+***
+#### setGender
+~~~java
+public VAMPTargeting setGender(Gender gender)
+~~~
+ユーザーの性別を設定します。  
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|gender|設定する性別([Gender](#gender))|
+
+##### 戻り値
+[VAMPTargeting](#vamptargeting-class)インスタンス
+***
+
+#### setBirthday
+~~~java
+public VAMPTargeting setBirthday(Date birthday)
+~~~
+ユーザーの生年月日を設定します。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|birthday|設定する誕生日|
+
+##### 戻り値
+[VAMPTargeting](#vamptargeting-class)インスタンス
+
+***
+### Enumerations
+
+#### Gender
+|名前|内容|
+|---|---|
+|UNKNOWN|不明|
+|MALE|男性|
+|FEMALE|女性|
+***
+
+## VAMPPrivacySettings Class
+
+## UserConsentListener Interface
+
+### Callback Methods
+
+#### onRequired
+~~~java
+void onRequired(boolean isRequired)
+~~~
+EU圏からのアクセスかどうかを通知します
+##### パラメーター
+|名前|内容|
+|---|---|
+|isRequired|EU圏からのアクセスならば**true**、そうでなければ**false**|
+***
+
+## VAMPConfiguration Class
+
+### VAMPConfiguration Methods
+
+#### VAMPConfiguration.getInstance
+~~~java
+public static VAMPConfiguration getInstance()
+~~~
+[VAMPConfiguration](#vampconfiguration-class)インスタンスを取得します。
+
+##### 戻り値
+[VAMPConfiguration](#vampconfiguration-class)インスタンス
+***
+
+#### isPlayerCancelable
+~~~java
+public boolean isPlayerCancelable()
+~~~
+動画再生中にキャンセルが可能かを確認します。  
+※この機能は一部のアドネットワークのみ有効
+
+##### 戻り値
+動画再生中にキャンセルが可能なら**true**、そうでないなら**false**
+***
+
+#### setPlayerCancelable
+~~~java
+public void setPlayerCancelable(boolean playerCancelable)
+~~~
+動画再生中にキャンセルを可能にするかどうかを設定します。  
+※この機能は一部のアドネットワークのみ有効
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|playerCancelable|動画再生中にキャンセルを可能にするかどうか|
+***
+
+#### getPlayerAlertTitleText
+~~~java
+public String getPlayerAlertTitleText()
+~~~
+キャンセル機能が有効の時に表示するアラートダイアログのタイトルを返します。  
+※この機能は一部のアドネットワークのみ有効
+
+##### 戻り値
+キャンセル機能が有効の時に表示するアラートダイアログのタイトル
+***
+
+#### setPlayerAlertTitleText
+~~~java
+public void setPlayerAlertTitleText(String title)
+~~~
+キャンセル機能が有効の時に表示するアラートダイアログのタイトルを設定します。  
+※この機能は一部のアドネットワークのみ有効
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|title|キャンセル機能が有効の時に表示するアラートダイアログのタイトル|
+***
+
+#### getPlayerAlertBodyText
+~~~java
+public String getPlayerAlertBodyText()
+~~~
+キャンセル機能が有効の時に表示するアラートダイアログの本文を返します。  
+※この機能は一部のアドネットワークのみ有効
+
+##### 戻り値
+キャンセル機能が有効の時に表示するアラートダイアログの本文
+***
+
+#### setPlayerAlertBodyText
+~~~java
+public void setPlayerAlertBodyText(String body)
+~~~
+キャンセル機能が有効の時に表示するアラートダイアログの本文を設定します。  
+※この機能は一部のアドネットワークのみ有効
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|body|キャンセル機能が有効の時に表示するアラートダイアログの本文|
+***
+
+#### getPlayerAlertCloseButtonText
+~~~java
+public String getPlayerAlertCloseButtonText()
+~~~
+キャンセル機能が有効の時に表示する終了ボタンのテキストを返します。  
+※この機能は一部のアドネットワークのみ有効
+
+##### 戻り値
+キャンセル機能が有効の時に表示する終了ボタンのテキスト
+***
+
+#### setPlayerAlertCloseButtonText
+~~~java
+public void setPlayerAlertCloseButtonText(String buttonText)
+~~~
+キャンセル機能が有効の時に表示する終了ボタンのテキストを設定します。  
+※この機能は一部のアドネットワークのみ有効
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|buttonText|キャンセル機能が有効の時に表示する終了ボタンのテキスト|
+***
+
+#### getPlayerAlertContinueButtonText
+~~~java
+public String getPlayerAlertContinueButtonText()
+~~~
+キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを返します。  
+※この機能は一部のアドネットワークのみ有効
+
+##### 戻り値
+キャンセル機能が有効の時に表示する継続視聴ボタンのテキスト
+***
+
+#### setPlayerAlertContinueButtonText
+~~~java
+public void setPlayerAlertContinueButtonText(String buttonText)
+~~~
+キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを設定します。
+※この機能は一部のアドネットワークのみ有効
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|buttonText|キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキスト|
+***
+
+## VAMPFrequencyCappedStatus Class
+
+### VAMPFrequencyCappedStatus Methods
+
+#### isCapped
+~~~java
+public boolean isCapped()
+~~~
+キャップにかかっているかを取得します。
+
+##### 戻り値
+キャップにかかっていれば**true**、かかっていなければ**false**
+***
+
+#### getImpressions
+~~~java
+public int getImpressions()
+~~~
+フリークエンシーキャップ機能が有効である場合、現在の視聴回数を返します。
+
+##### 戻り値
+現在の視聴回数
+***
+
+#### getImpressionLimit
+~~~java
+public int getImpressionLimit()
+~~~
+現在設定されているフリークエンシーキャップ機能のキャップがかかるまでの視聴制限回数を返します。
+
+##### 戻り値
+設定されている視聴制限回数
+***
+
+#### getTimeLimit
+~~~java
+public int getTimeLimit()
+~~~
+現在設定されているフリークエンシーキャップ機能の視聴回数がリセットされるまでの時間を返します。
+
+##### 戻り値
+視聴回数がリセットされるまでの時間
+***
+
+#### getRemainingTime
+~~~java
+public int getRemainingTime()
+~~~
+フリークエンシーキャップ機能が有効である場合、次に視聴回数がリセットされるまでの残り時間を返します。
+
+##### 戻り値
+次に視聴回数がリセットされるまでの残り時間
+***

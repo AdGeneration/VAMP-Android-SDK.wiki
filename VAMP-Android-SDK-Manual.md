@@ -225,7 +225,7 @@ dependencies {
 
 *revised on 2018-05-22 v3.0.1*
 
-### Mintegral
+#### Mintegral
 メニューより"File" > "New" > "New Module" を選択し、
 New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
 
@@ -256,6 +256,33 @@ dependencies {
     compile project(':mobvista_videojs')
 }
 ```
+
+#### MoPub
+build.gradle(project-level)に以下のmaven URLを追記します。
+```
+allprojects {
+    repositories {
+    ・・・(省略)・・・
+        maven {
+            url "https://s3.amazonaws.com/moat-sdk-builds"
+        }
+    }
+}
+```
+
+build.gradle(app-level)に以下を追記します。
+
+```
+dependencies {
+    ・・・(省略)・・・
+    compile('com.mopub:mopub-sdk-rewardedvideo:5.2.0@aar') {
+         transitive = true
+         exclude module: 'libAvid-mopub' // To exclude AVID
+         exclude module: 'moat-mobile-app-kit' // To exclude Moat
+     }
+}
+```
+
 
 #### ~~RTB (ADGPlayer)~~
 
@@ -347,13 +374,28 @@ jarファイルで追加した場合は以下を追記してください。build
 #### Vungle
 新たに追加するpermissionはありません。
 
-### Mintegral
+#### Mintegral
 ```
 <activity
 	android:name="com.mobvista.msdk.reward.player.MVRewardVideoActivity"
 	android:configChanges="orientation|keyboardHidden|screenSize"
 	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
 ```
+
+#### MoPub
+```
+<activity
+	android:name="com.mopub.common.MoPubBrowser"
+	android:configChanges="keyboardHidden|orientation|screenSize"/>
+<activity
+	android:name="com.mopub.mobileads.RewardedMraidActivity"
+	android:configChanges="keyboardHidden|orientation|screenSize"/>
+<activity
+	android:name="com.mopub.mobileads.MraidVideoPlayerActivity
+	android:configChanges="keyboardHidden|orientation|screenSize"/>
+
+```
+
 ## 4. VAMPクラスの実装
 
 ### 実装例
@@ -594,7 +636,7 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 *revised on 2018-05-22 v3.0.1*
 
-### Mintegral
+#### Mintegral
 
 ```
 -keepattributes Signature
@@ -606,6 +648,48 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -keep class **.R$* { public static final int mobvista*; }
 -keep class com.alphab.** {*; }
 -keep interface com.alphab.** {*; }
+```
+
+#### MoPub
+
+```
+# Keep public classes and methods.
+-keepclassmembers class com.mopub.** { public *; }
+-keep public class com.mopub.**
+-keep public class android.webkit.JavascriptInterface {}
+
+# Explicitly keep any custom event classes in any package.
+-keep class * extends com.mopub.mobileads.CustomEventBanner {}
+-keep class * extends com.mopub.mobileads.CustomEventInterstitial {}
+-keep class * extends com.mopub.nativeads.CustomEventNative {}
+-keep class * extends com.mopub.nativeads.CustomEventRewardedAd {}
+
+# Keep methods that are accessed via reflection
+-keepclassmembers class ** { @com.mopub.common.util.ReflectionTarget *; }
+
+# Support for Android Advertiser ID.
+-keep class com.google.android.gms.common.GooglePlayServicesUtil {*;}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient {*;}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info {*;}
+
+# Support for Google Play Services
+# http://developer.android.com/google/play-services/setup.html
+-keep class * extends java.util.ListResourceBundle {
+    protected Object[][] getContents();
+}
+
+-keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
+    public static final *** NULL;
+}
+
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class * {
+    @com.google.android.gms.common.annotation.KeepName *;
+}
+
+-keepnames class * implements android.os.Parcelable {
+    public static final ** CREATOR;
+}
 ```
 
 ## 7. テストモード
@@ -626,3 +710,7 @@ VAMP.setDebugMode(true);
 ```
 
 ## 9. 注意事項
+
+## 10. FAQ
+その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。
+https://ad-generation.jp/support/help/faqs/rewardedvideoad#q9
