@@ -220,10 +220,11 @@ dependencies {
     compile 'com.github.vungle:vungle-android-sdk:[Version]'
     compile 'com.google.android.gms:play-services-basement:[Version]'
     compile 'com.google.android.gms:play-services-location:[Version]'
+    compile 'com.google.android.gms:play-services-ads-identifier:[Version]'
 }
 ```
 
-*revised on 2018-05-22 v3.0.1*
+*revised on 2018-08-06 v3.0.4*
 
 #### Mintegral
 メニューより"File" > "New" > "New Module" を選択し、
@@ -615,26 +616,29 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 ```
 -keep class com.vungle.warren.** { *; }
-
--dontwarn com.evernote.android.job.gcm.**
--dontwarn com.evernote.android.job.GcmAvailableHelper
-
--dontwarn com.google.android.gms.ads.identifier.**
-
--keep public class com.evernote.android.job.v21.PlatformJobService
--keep public class com.evernote.android.job.v14.PlatformAlarmService
--keep public class com.evernote.android.job.v14.PlatformAlarmReceiver
--keep public class com.evernote.android.job.JobBootReceiver
--keep public class com.evernote.android.job.JobRescheduleService
-
--dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
--keep class com.google.android.gms.internal.** { *; }
+-dontwarn com.vungle.warren.error.VungleError$ErrorCode
 
 -keep class com.moat.** { *; }
 -dontwarn com.moat.**
+
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+
+-dontwarn okio.**
+-dontwarn retrofit2.Platform$Java8
+
+-keepattributes Signature
+-keepattributes *Annotation*
+-dontwarn sun.misc.**
+-keep class com.google.gson.examples.android.model.** { *; }
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+
+-keep class com.google.android.gms.internal.** { *; }
+-dontwarn com.google.android.gms.ads.identifier.**
 ```
 
-*revised on 2018-05-22 v3.0.1*
+*revised on 2018-08-06 v3.0.4*
 
 #### Mintegral
 
@@ -713,4 +717,4 @@ VAMP.setDebugMode(true);
 
 ## 10. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。
-https://ad-generation.jp/support/help/faqs/rewardedvideoad#q9
+https://ad-generation.jp/support/help/faqs/rewardedvideoad
