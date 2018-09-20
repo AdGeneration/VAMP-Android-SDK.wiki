@@ -23,7 +23,7 @@ File nameから、VAMP-[Version].aarを選択し、Finishを押してくださ�
 
 build.gradleに以下が追加されます。
 
-```
+```gradle
 dependencies {
     ・・・(省略)・・・
     compile project(':VAMP-[Version]')
@@ -43,7 +43,7 @@ https://github.com/AdGeneration/VAMP-Android-SDK/releases
 #### AdMob
 build.gradle(project-level)に以下を追記します。
 
-```
+```gradle
 allprojects {
     repositories {
         ・・・(省略)・・・
@@ -56,7 +56,7 @@ allprojects {
 
 build.gradle(app-level)に以下を追記します。
 
-```
+```gradle
 dependencies {
     ・・・(省略)・・・
     compile 'com.google.android.gms:play-services-base:[Version]'
@@ -64,13 +64,18 @@ dependencies {
 ```
 
 #### AppLovin
+build.gradle(app-level)に以下を追記します。
 
-applovin-sdk-[Version].jarをlibsフォルダに置きます。
-
+```gradle
+dependencies {
+    ・・・(省略)・・・
+    compile 'com.applovin:applovin-sdk:[Version]'
+}
+```
 #### FAN
 build.gradle(app-level)に以下を追記します。
 
-```
+```gradle
 dependencies {
     ・・・(省略)・・・
     compile 'com.facebook.android:audience-network-sdk:[Version]’
@@ -78,74 +83,60 @@ dependencies {
 ```
 
 #### maio
+build.gradle(project-level)に以下のmaven URLを追記します。
 
-メニューより"File" > "New" > "New Module" を選択し、
-New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
-
-File nameから、maio.aarを選択し、Finishを押してください。
-
-次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
-
-
-左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
-"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
-
-先ほど追加した”maio”のモジュールを選択し、OKボタンを押します。
-
-build.gradleに以下が追加されます。
-
+```gradle
+allprojects {
+    repositories {
+        ・・・(省略)・・・
+        maven {
+            url "https://imobile-maio.github.io/maven"
+        }
+    }
+}
 ```
+
+build.gradle(app-level)に以下を追記します。
+
+```gradle
 dependencies {
     ・・・(省略)・・・
-    compile project(':maio')
+    compile 'com.maio:android-sdk:[Version]@aar'
 }
 
 ```
 
 #### nend
+build.gradle(project-level)に以下のmaven URLを追記します。
 
-build.gradle(app-level)に以下を追記します。
+```gradle
+allprojects {
+    repositories {
+        ・・・(省略)・・・
+        maven {
+            url "http://fan-adn.github.io/nendSDK-Android-lib/library"
+        }
+    }
+}
 
 ```
+build.gradle(app-level)に以下を追記します。
+
+```gradle
 dependencies {
     ・・・(省略)・・・
+    compile 'net.nend.android:nend-sdk:[Version]'
     compile 'com.android.support:recyclerview-v7:[Version]'
     compile 'com.android.support:cardview-v7:[Version]'
     compile 'com.android.support.constraint:constraint-layout:[Version]'
 }
 ```
-*revised on 2018-02-23 v2.0.4*
-
-メニューより"File" > "New" > "New Module" を選択し、
-New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
-
-File nameから、nendSDK-[Version].aarを選択し、Finishを押してください。
-
-次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
-
-
-左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
-"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
-
-先ほど追加した”nendSDK”のモジュールを選択し、OKボタンを押します。
-
-build.gradleに以下が追加されます。
-
-```
-dependencies {
-    ・・・(省略)・・・
-    compile project(':nendSDK')
-}
-
-```
+*revised on 2018-09-19 v3.0.5*
 
 #### Tapjoy
-以下のいずれかの方法で追加してください。
-
-##### [方法1] build.gradleに追記
 build.gradle(project-level)に以下のmaven URLを追記します。
 
-```
+```gradle
 allprojects {
     repositories {
     ・・・(省略)・・・
@@ -159,19 +150,13 @@ allprojects {
 ```
 build.gradle(app-level)に以下を追記します。
 
-```
+```gradle
 dependencies {
     ・・・(省略)・・・
     compile 'com.tapjoy:tapjoy-android-sdk:[Version]@aar'
 }
 
 ```
-
-##### [方法2] jarファイルを追加
-
-tapjoyconnectlibrary-[Version].jarをlibsフォルダに置きます。
-
-*revised on 2018-05-22 v3.0.1*
 
 #### UnityAds
 
@@ -190,7 +175,7 @@ File nameから、unity-ads.aarを選択し、Finishを押してください。
 
 build.gradleに以下が追加されます。
 
-```
+```gradle
 dependencies {
     ・・・(省略)・・・
     compile project(':unity-ads')
@@ -201,7 +186,7 @@ dependencies {
 #### Vungle  
 build.gradle(project-level)に以下のmaven URLを追記します。
 
-```
+```gradle
 allprojects {
     repositories {
     ・・・(省略)・・・
@@ -214,7 +199,7 @@ allprojects {
 
 build.gradle(app-level)に以下を追記します。
 
-```
+```gradle
 dependencies {
     ・・・(省略)・・・
     compile 'com.github.vungle:vungle-android-sdk:[Version]'
@@ -230,7 +215,7 @@ dependencies {
 メニューより"File" > "New" > "New Module" を選択し、
 New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
 
-File nameから、mobvista_alphab.aarを選択し、Finishを押してください。
+File nameから、mintegral_alphab.aarを選択し、Finishを押してください。
 
 次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
 
@@ -238,29 +223,29 @@ File nameから、mobvista_alphab.aarを選択し、Finishを押してくださ�
 左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
 "Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
 
-先ほど追加した"mobvista_alphab"のモジュールを選択し、OKボタンを押します。
+先ほど追加した"mintegral_alphab"のモジュールを選択し、OKボタンを押します。
 
-同様にmobvista_common.aar、mobvista_reward.aar、 mobvista_videocommon.aar、mobvista_videojs.aar、 mobvista_playercommon.aar、 mobvista_mvjscommon.aar、mobvista_mvdownload.aarを追加します。
+同様にmintegral_common.aar、mintegral_reward.aar、 mintegral_videocommon.aar、mintegral_videojs.aar、 mintegral_playercommon.aar、 mintegral_mtgjscommon.aar、mintegral_mtgdownloads.aarを追加します。
 
 build.gradleに以下が追加されます。
 
-```
+```gradle
 dependencies {
     ・・・(省略)・・・
-    compile project(':mobvista_alphab')
-    compile project(':mobvista_common')
-    compile project(':mobvista_mvdownloads')
-    compile project(':mobvista_mvjscommon')
-    compile project(':mobvista_playercommon')
-    compile project(':mobvista_reward')
-    compile project(':mobvista_videocommon')
-    compile project(':mobvista_videojs')
+    compile project(':mintegral_alphab')
+    compile project(':mintegral_common')
+    compile project(':mintegral_mtgdownloads')
+    compile project(':mintegral_mtgjscommon')
+    compile project(':mintegral_playercommon')
+    compile project(':mintegral_reward')
+    compile project(':mintegral_videocommon')
+    compile project(':mintegral_videojs')
 }
 ```
 
 #### MoPub
 build.gradle(project-level)に以下のmaven URLを追記します。
-```
+```gradle
 allprojects {
     repositories {
     ・・・(省略)・・・
@@ -273,10 +258,10 @@ allprojects {
 
 build.gradle(app-level)に以下を追記します。
 
-```
+```gradle
 dependencies {
     ・・・(省略)・・・
-    compile('com.mopub:mopub-sdk-rewardedvideo:5.2.0@aar') {
+    compile('com.mopub:mopub-sdk-rewardedvideo:[Version]@aar') {
          transitive = true
          exclude module: 'libAvid-mopub' // To exclude AVID
          exclude module: 'moat-mobile-app-kit' // To exclude Moat
@@ -298,7 +283,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 ### AdGeneration(VAMP)
 
-```
+```xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="18" />
@@ -314,11 +299,11 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 #### AppLovin
 
-```
+```xml
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 
-```
+```xml
 <activity android:name="com.applovin.adview.AppLovinInterstitialActivity"
 	android:configChanges="orientation|screenSize" />
 <activity android:name="com.applovin.adview.AppLovinConfirmationActivity"
@@ -338,35 +323,16 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 #### nend
 
 デバッグモードを利用する時
-```
+```xml
 <meta-data
     android:name="NendDebuggable"
     android:value="true" />
 ```
 
 #### Tapjoy
-jarファイルで追加した場合は以下を追記してください。build.gradleで追加した場合は不要です。
+新たに追加するpermissionはありません。
 
-```
-<activity
-	android:name="com.tapjoy.TJAdUnitActivity"
-	android:configChanges="orientation|keyboardHidden|screenSize"
-	android:hardwareAccelerated="true"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
-<activity
-	android:name="com.tapjoy.mraid.view.ActionHandler"
-	android:configChanges="orientation|keyboardHidden|screenSize" />
-<activity
-	android:name="com.tapjoy.mraid.view.Browser"
-	android:configChanges="orientation|keyboardHidden|screenSize" />
-<activity
-	android:name="com.tapjoy.TJContentActivity"
-	android:configChanges="orientation|keyboardHidden|screenSize"
-	android:hardwareAccelerated="true"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-```
-
-*revised on 2018-05-22 v3.0.1*
+*revised on 2018-09-19 v3.0.5*
 
 #### UnityAds
 
@@ -376,15 +342,28 @@ jarファイルで追加した場合は以下を追記してください。build
 新たに追加するpermissionはありません。
 
 #### Mintegral
-```
+```xml
 <activity
-	android:name="com.mobvista.msdk.reward.player.MVRewardVideoActivity"
-	android:configChanges="orientation|keyboardHidden|screenSize"
-	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+        android:name="com.mintegral.msdk.activity.MTGCommonActivity"
+        android:configChanges="keyboard|orientation"
+        android:screenOrientation="portrait"
+        android:exported="true"
+        android:theme="@android:style/Theme.Translucent.NoTitleBar"
+    >
+</activity>
+<activity
+        android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
+        android:configChanges="orientation|keyboardHidden|screenSize"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+<service android:name="com.mintegral.msdk.shell.MTGService" >
+        <intent-filter>
+                <action android:name="com.mintegral.msdk.download.action" />
+        </intent-filter>
+</service>
 ```
 
 #### MoPub
-```
+```xml
 <activity
 	android:name="com.mopub.common.MoPubBrowser"
 	android:configChanges="keyboardHidden|orientation|screenSize"/>
@@ -400,74 +379,41 @@ jarファイルで追加した場合は以下を追記してください。build
 ## 4. VAMPクラスの実装
 
 ### 実装例
-```
+```java
 import jp.supership.vamp.AdvancedListener;
 import jp.supership.vamp.VAMP;
 import jp.supership.vamp.VAMPError;
 import jp.supership.vamp.VAMPListener;
 
-public class VAMPAdActivity extends BaseActivity {
-    public static final String VAMP_AD_ID = "*****";    // 広告枠ID
-
+public class MainActivity extends AppCompatActivity {
+    private static final String VAMP_AD_ID = "*****";
+    private static final String TAG = "Sample";
     private VAMP vamp;
-    private Button showButton;
 
     @Override
-    protected void onCreateLayout(Bundle savedInstanceState) {
-        setContentView(R.layout.activity_vamp_ad);
-        setTitle(R.string.vamp_ad);
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
         vamp = VAMP.getVampInstance(this, VAMP_AD_ID);
         vamp.setVAMPListener(new AdListener());      // VAMPListenerをセット
         vamp.setAdvancedListener(new AdvListener()); // AdvancedListenerをセット
 
-        // load button
-        Button load = (Button) findViewById(R.id.button_load);
-        load.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                addLog("click load button.");
-                // 広告取得
-                vamp.load();
-            }
-        });
+        VAMP.setTestMode(true);  // テストモードを有効にする
+        VAMP.setDebugMode(true); // デバッグモードを有効にする
 
-        // show button
-        showButton = (Button) findViewById(R.id.button_show);
-        showButton.setEnabled(false);
-        showButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                addLog("click show button.");
-                if (vamp.isReady()) {
-                    showButton.setEnabled(false);
-                    // 動画の準備が完了していた場合
-                    // 広告表示
-                    vamp.show();
-                } else {
-                    addLog("not ready to show.");
-                }
-            }
-        });
-
-        // 設定されているid表示
-        TextView vamp_id = (TextView) findViewById(R.id.vamp_id);
-        if (VAMP_AD_ID != null && VAMP_AD_ID.length() > 0) {
-            vamp_id.setText("ID:" + VAMP_AD_ID);
-        } else {
-            vamp_id.setText("ID:設定なし");
-        }
-
-        // log
-        mLogView = (TextView) findViewById(R.id.logs);
+        // 広告取得
+        vamp.load();
     }
+
 
     private class AdListener implements VAMPListener {
         @Override
         public void onReceive(String placementId, String adnwName) {
             // 広告表示の準備完了
-            addLog("onReceive(" + adnwName + ")");
-            showButton.setEnabled(true);
+            Log.d(TAG, "onReceive(" + adnwName + ")");
+            // 広告表示
+            vamp.show();
         }
 
         @Override
@@ -480,34 +426,33 @@ public class VAMPAdActivity extends BaseActivity {
         @Override
         public void onFailedToLoad(VAMPError error, String placementId) {
             // 広告準備に失敗
-            addLog("onFailedToLoad() " + error);
+            Log.e(TAG, "onFailedToLoad() " + error);
         }
 
         @Override
         public void onFailedToShow(VAMPError error, String placementId) {
             // 動画の表示に失敗
-            addLog("onFailedToShow() " + error);
+            Log.e(TAG, "onFailedToShow() " + error);
         }
 
         @Override
         public void onComplete(String placementId, String adnwName) {
             // 動画再生正常終了（インセンティブ付与可能）
-            addLog("onComplete(" + adnwName + ")", Color.BLUE);
+            Log.d(TAG, "onComplete(" + adnwName + ")");
         }
 
         @Override
         public void onClose(String placementId, String adnwName) {
             // 動画プレーヤーやエンドカードが表示終了
             // ＜注意：ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること＞
-            addLog("onClose(" + adnwName + ")", Color.MAGENTA);
+            Log.d(TAG, "onClose(" + adnwName + ")");
         }
 
         @Override
         public void onExpired(String placementId) {
             // 有効期限オーバー
             // ＜注意：onReceiveを受けてからの有効期限が切れました。showするには再度loadを行う必要が有ります＞
-            addLog("onExpired()", Color.MAGENTA);
-            showButton.setEnabled(false);
+            Log.d(TAG, "onExpired()");
         }
     }
 
@@ -515,16 +460,17 @@ public class VAMPAdActivity extends BaseActivity {
         @Override
         public void onLoadStart(String placementId, String adnwName) {
             // 優先順位順にアドネットワークごとの広告取得を開始
-            addLog("onLoadStart(" + adnwName + ")");
+            Log.d(TAG, "onLoadStart(" + adnwName + ")");
         }
 
         @Override
         public void onLoadResult(String placementId, boolean success, String adnwName, String message) {
             // アドネットワークごとの広告取得結果
-            addLog("onLoadResult(" + adnwName + ") " + message);
+            Log.d(TAG, "onLoadResult(" + adnwName + ") " + message);
         }
     }
 }
+
 
 ```
 
@@ -643,15 +589,20 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 #### Mintegral
 
 ```
--keepattributes Signature
--keepattributes *Annotation*
--keep class com.mobvista.** {*; }
--keep interface com.mobvista.** {*; }
--keep class android.support.v4.** { *; }
--dontwarn com.mobvista.**
--keep class **.R$* { public static final int mobvista*; }
+-dontwarn com.mintegral.**
+
+-keeppackagenames com.mintegral.msdk
+
+-keep class com.mintegral.msdk.R$*{
+   *;
+}
+-keep class com.mintegral.msdk.**{
+   *;
+}
+
 -keep class com.alphab.** {*; }
 -keep interface com.alphab.** {*; }
+
 ```
 
 #### MoPub
@@ -701,7 +652,7 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 テストモードをONにすることで、テスト広告による表示確認が可能です。  
 RTB案件は配信されません。  
 （リリースするときは必ず削除するか、コメントアウトしてください）
-```
+```java
 VAMP.setTestMode(true);
 ```
 
@@ -709,12 +660,12 @@ VAMP.setTestMode(true);
 デバッグモードをONにすることで、Logcatでデバッグレベルのログを確認することが可能になります。  
 同時に、アドネットワーク各社のSDKデバッグモードも連携してONにすることができます。  
 （リリースするときは必ず削除するか、コメントアウトしてください）
-```
+```java
 VAMP.setDebugMode(true);
 ```
 
 ## 9. 注意事項
 
 ## 10. FAQ
-その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。
+その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
 https://ad-generation.jp/support/help/faqs/rewardedvideoad
