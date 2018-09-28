@@ -371,7 +371,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 	android:name="com.mopub.mobileads.RewardedMraidActivity"
 	android:configChanges="keyboardHidden|orientation|screenSize"/>
 <activity
-	android:name="com.mopub.mobileads.MraidVideoPlayerActivity
+	android:name="com.mopub.mobileads.MraidVideoPlayerActivity"
 	android:configChanges="keyboardHidden|orientation|screenSize"/>
 
 ```
