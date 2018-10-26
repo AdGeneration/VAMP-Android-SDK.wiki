@@ -349,6 +349,7 @@ public static void getCountryCode(Activity activity, VAMPGetCountryCodeListener 
 ~~~
 ２文字の国コード（JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)）を取得します。  
 IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却します。  
+一度取得した国コードは端末内で12時間キャッシュします。  
 [UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)  
 ※add on v1.2.3
 
