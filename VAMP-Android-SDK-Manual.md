@@ -3,7 +3,13 @@
 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
 ### 対応バージョン
-Android 4.3以降
+Android 4.4以降
+
+### 動作確認環境
+
+|             |ver.          |
+|:-----------:|:------------:|
+|AndroidStudio|3.1.4         |
 
 
 ## 1. AdGeneration(VAMP) SDKのインストール
@@ -26,7 +32,7 @@ build.gradleに以下が追加されます。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile project(':VAMP-[Version]')
+    implementation project(':VAMP-[Version]')
 }
 
 ```
@@ -59,8 +65,8 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile 'com.google.android.gms:play-services-base:[Version]'
-    compile 'com.google.android.gms:play-services-ads:[Version]'
+    implementation 'com.google.android.gms:play-services-base:[Version]'
+    implementation 'com.google.android.gms:play-services-ads:[Version]'
 ```
 
 #### AppLovin
@@ -69,7 +75,7 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile 'com.applovin:applovin-sdk:[Version]'
+    implementation 'com.applovin:applovin-sdk:[Version]'
 }
 ```
 #### FAN
@@ -78,7 +84,7 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile 'com.facebook.android:audience-network-sdk:[Version]’
+    implementation 'com.facebook.android:audience-network-sdk:[Version]’
 }
 ```
 
@@ -101,7 +107,7 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile 'com.maio:android-sdk:[Version]@aar'
+    implementation 'com.maio:android-sdk:[Version]@aar'
 }
 
 ```
@@ -125,10 +131,9 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile 'net.nend.android:nend-sdk:[Version]'
-    compile 'com.android.support:recyclerview-v7:[Version]'
-    compile 'com.android.support:cardview-v7:[Version]'
-    compile 'com.android.support.constraint:constraint-layout:[Version]'
+    implementation 'net.nend.android:nend-sdk:[Version]'
+    implementation 'com.android.support:recyclerview-v7:[Version]'
+    implementation 'com.android.support.constraint:constraint-layout:[Version]'
 }
 ```
 *revised on 2018-09-19 v3.0.5*
@@ -153,7 +158,7 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile 'com.tapjoy:tapjoy-android-sdk:[Version]@aar'
+    implementation 'com.tapjoy:tapjoy-android-sdk:[Version]@aar'
 }
 
 ```
@@ -178,7 +183,7 @@ build.gradleに以下が追加されます。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile project(':unity-ads')
+    implementation project(':unity-ads')
 }
 
 ```
@@ -202,10 +207,14 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile 'com.github.vungle:vungle-android-sdk:[Version]'
-    compile 'com.google.android.gms:play-services-basement:[Version]'
-    compile 'com.google.android.gms:play-services-location:[Version]'
-    compile 'com.google.android.gms:play-services-ads-identifier:[Version]'
+    implementation 'com.github.vungle:vungle-android-sdk:[Version]'
+
+    // Recommended Google Play Services
+    implementation 'com.google.android.gms:play-services-basement:[Version]'
+
+    // Optional Google Play Services
+    implementation 'com.google.android.gms:play-services-location:[Version]'
+    implementation 'com.google.android.gms:play-services-ads-identifier:[Version]'
 }
 ```
 
@@ -232,14 +241,14 @@ build.gradleに以下が追加されます。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile project(':mintegral_alphab')
-    compile project(':mintegral_common')
-    compile project(':mintegral_mtgdownloads')
-    compile project(':mintegral_mtgjscommon')
-    compile project(':mintegral_playercommon')
-    compile project(':mintegral_reward')
-    compile project(':mintegral_videocommon')
-    compile project(':mintegral_videojs')
+    implementation project(':mintegral_alphab')
+    implementation project(':mintegral_common')
+    implementation project(':mintegral_mtgdownloads')
+    implementation project(':mintegral_mtgjscommon')
+    implementation project(':mintegral_playercommon')
+    implementation project(':mintegral_reward')
+    implementation project(':mintegral_videocommon')
+    implementation project(':mintegral_videojs')
 }
 ```
 
@@ -261,11 +270,11 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    compile('com.mopub:mopub-sdk-rewardedvideo:[Version]@aar') {
+    implementation('com.mopub:mopub-sdk-rewardedvideo:[Version]@aar') {
          transitive = true
          exclude module: 'libAvid-mopub' // To exclude AVID
          exclude module: 'moat-mobile-app-kit' // To exclude Moat
-     }
+    }
 }
 ```
 
@@ -295,7 +304,17 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 #### AdMob
 
-新たに追加するpermissionはありません。
+```xml
+<meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="[ADMOB_APP_ID]"/>
+```
+[ADMOB_APP_ID]にAdMobのAppIDを指定してください。  
+この\<meta-data\>タグはAdMob 17.0.0から必須です。  
+この設定に失敗した場合は以下のメッセージがログに表示され、アプリはクラッシュします。  
+"The Google Mobile Ads SDK was initialized incorrectly."
+
+*revised on 2018-11-07 v3.0.6*
 
 #### AppLovin
 
@@ -344,23 +363,43 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 #### Mintegral
 ```xml
 <activity
-        android:name="com.mintegral.msdk.activity.MTGCommonActivity"
-        android:configChanges="keyboard|orientation"
-        android:screenOrientation="portrait"
-        android:exported="true"
-        android:theme="@android:style/Theme.Translucent.NoTitleBar"
+    android:name="com.mintegral.msdk.activity.MTGCommonActivity"
+    android:configChanges="keyboard|orientation"
+    android:screenOrientation="portrait"
+    android:exported="true"
+    android:theme="@android:style/Theme.Translucent.NoTitleBar"
     >
 </activity>
+<receiver android:name="com.mintegral.msdk.click.AppReceiver" >
+    <intent-filter>
+        <action android:name="android.intent.action.PACKAGE_ADDED" />
+        <data android:scheme="package" />
+    </intent-filter>
+</receiver>
 <activity
-        android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
-        android:configChanges="orientation|keyboardHidden|screenSize"
-        android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+    android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
+    android:configChanges="orientation|keyboardHidden|screenSize"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
 <service android:name="com.mintegral.msdk.shell.MTGService" >
-        <intent-filter>
-                <action android:name="com.mintegral.msdk.download.action" />
-        </intent-filter>
+    <intent-filter>
+        <action android:name="com.mintegral.msdk.download.action" />
+    </intent-filter>
 </service>
+
+<!--Required Permission-->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<!-- Required for the Mintegral SDK in China -->
+<uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+
+<!--Optional Permission-->
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 ```
+
+*revised on 2018-11-12 v3.0.6*
 
 #### MoPub
 ```xml
@@ -589,20 +628,14 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 #### Mintegral
 
 ```
+-keep class com.mintegral.msdk.**{ *; }
+-keep class com.mintegral.** {*; }
+-keep interface com.mintegral.** {*; }
+-keep class android.support.v4.** { *; }
 -dontwarn com.mintegral.**
-
--keeppackagenames com.mintegral.msdk
-
--keep class com.mintegral.msdk.R$*{
-   *;
-}
--keep class com.mintegral.msdk.**{
-   *;
-}
-
+-keep class **.R$* { public static final int mintegral*; }
 -keep class com.alphab.** {*; }
 -keep interface com.alphab.** {*; }
-
 ```
 
 #### MoPub
@@ -666,6 +699,9 @@ VAMP.setDebugMode(true);
 
 ## 9. 注意事項
 
-## 10. FAQ
+## 10. 既知の不具合
+- Mintegral SDKではtargetSdkVersionを28にするとAndroid 9においてクラッシュする不具合が確認されております。Mintegral SDKを使用する場合にはtargetSdkVersionを28以下でビルドすることを推奨します。
+
+## 11. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
 https://ad-generation.jp/support/help/faqs/rewardedvideoad

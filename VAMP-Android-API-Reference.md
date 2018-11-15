@@ -1,6 +1,6 @@
-Version： v3.0.5
+Version： v3.0.6
 
-対応OS： Android4.3以降
+対応OS： Android4.4以降
 
 # API Reference
 - [VAMP Class](#vamp-class)
@@ -13,7 +13,7 @@ Version： v3.0.5
         - [VAMP.SDKVersion](#vampsdkversion)
         - [VAMP.SupportedOSVersion](#vampsupportedosversion)
         - [VAMP.isSupportedOSVersion](#vampissupportedosversion)
-        - [VAMP.initializeAdnwSDK](#vampinitializeadnwsdk)
+        - [VAMP.initializeAdnwSDK (deprecated)](#vampinitializeadnwsdkdeprecated)
         - [VAMP.getVampInstance](#vampgetvampinstance)
         - [VAMP.setMediationTimeout](#vampsetmediationtimeout)
         - [VAMP.setTargeting](#vampsettargeting)
@@ -184,7 +184,7 @@ public static boolean isSupportedOSVersion()
 サポート対象OSなら**true**、そうでなければ**false**
 ***
 
-#### VAMP.initializeAdnwSDK
+#### VAMP.initializeAdnwSDK(deprecated)
 ~~~java
 public static void initializeAdnwSDK(Activity activity, String placementId);
 ~~~
@@ -193,9 +193,9 @@ public static void initializeAdnwSDK(Activity activity, String placementId
 　　, VAMPInitializeState state, int duration);
 ~~~
 アプリ起動時にアドネットワークのSDKを初期化します。  
-duration:秒単位で指定します。最小4秒、最大60秒。デフォルトは10秒。  
 （対象:AppLovin、maio、UnityAds、Vungle、Tapjoy、MoPub、nend）  
-1アプリに複数の広告枠を利用中の場合でも、1回のみ実行してください。
+1アプリに複数の広告枠を利用中の場合でも、1回のみ実行してください。  
+※ v3.0.6から非推奨です。事前に広告を読み込みたい場合は[preload](#preload)を実行してください。
 
 ##### パラメーター
 |名前|説明|
