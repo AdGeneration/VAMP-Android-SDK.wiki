@@ -698,6 +698,7 @@ VAMP.setDebugMode(true);
 ```
 
 ## 9. 注意事項
+- 通信状況や動画広告によってはロードに時間がかかる場合があります。特に各アドネットワークの初回のロードは時間がかかる傾向にありますのでご注意ください。
 
 ## 10. 既知の不具合
 - Mintegral SDKではtargetSdkVersionを28にするとAndroid 9においてクラッシュする不具合が確認されております。Mintegral SDKを使用する場合にはtargetSdkVersionを28以下でビルドすることを推奨します。

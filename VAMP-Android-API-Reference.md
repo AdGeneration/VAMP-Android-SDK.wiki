@@ -1,4 +1,4 @@
-Version： v3.0.6
+Version： v3.1.0
 
 対応OS： Android4.4以降
 
@@ -17,6 +17,9 @@ Version： v3.0.6
         - [VAMP.getVampInstance](#vampgetvampinstance)
         - [VAMP.setMediationTimeout](#vampsetmediationtimeout)
         - [VAMP.setTargeting](#vampsettargeting)
+        - [VAMP.setUserConsent](#vampsetuserconsent)
+        - [VAMP.setCoppaChildDirected](#vampsetcoppachilddirected)
+        - [VAMP.isCoppaChildDirected](#vampiscoppachilddirected)
         - [VAMP.setFrequencyCap](#vampsetfrequencycap)
         - [VAMP.clearFrequencyCap](#vampclearfrequencycap)
         - [VAMP.resetFrequencyCap](#vampresetfrequencycap)
@@ -63,6 +66,8 @@ Version： v3.0.6
     - [UserConsentListener Interface](#userconsentlistener-interface)
         - Callback Methods
             - [onRequired](#onrequired)
+        - Enumerations
+            - [ConsentStatus](#consentstatus)
 - [VAMPConfiguration Class](#vampconfiguration-class)
     - Methods
         - [VAMPConfiguration.getInstance](#vampconfigurationgetinstance)
@@ -93,7 +98,7 @@ public static void setTestMode(boolean testMode)
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**false**に設定してください。  
 各アドネットワークのテストモードと連動します。  
-対象: AdMob,、AppLovin、maio、nend（manifestに記載が必要）、UnityAds、Mintegral、MoPub  
+対象: AdMob,、AppLovin、maio、nend（manifestに記載が必要）、UnityAds、Mintegral、MoPub, FAN  
 デフォルト（設定していない場合）は**false**。RTB案件は配信されません。  
 
 ##### パラメーター
@@ -119,7 +124,7 @@ public static void setDebugMode(boolean debugMode)
 ~~~
 ログを詳細に出力するデバッグモードを設定します。  
 各アドネットワークのデバッグモードと連動します。  
-対象: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds、Mintegral、MoPub  
+対象: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds、Mintegral、MoPub, FAN  
 デフォルト（設定していない場合）はfalse。
 
 ##### パラメーター
@@ -254,6 +259,47 @@ VAMP.setTargeting(new VAMPTargeting()
 ~~~
 ***
 
+#### VAMP.setUserConsent
+~~~java
+public static void setUserConsent(VAMPPrivacySettings.ConsentStatus consentStatus)
+~~~
+
+ユーザの同意ステータスを設定します。
+
+#### パラメーター
+|名前|説明|
+|---|---|
+|consentStatus|同意ステータス([ConsentStatus](#consentstatus) 参照)|
+***
+
+#### VAMP.setCoppaChildDirected
+~~~java
+public static void setCoppaChildDirected(boolean childDirected)
+~~~
+
+COPPA対象ユーザであるかどうかを設定します。  
+(COPPAならば米国のユーザで13歳未満かどうか)  
+**true**に設定に設定した場合はadvertisingIdを送りません。  
+以下のアドネットワークの特定の年齢未満のアクセスかどうかを設定する機能と連動します。  
+(AdMob、FAN、AppLovin、Tapjoy)  
+  
+#### パラメーター
+|名前|説明|
+|---|---|
+|childDirected|特定の年齢未満のユーザかどうか|
+***
+
+#### VAMP.isCoppaChildDirected
+~~~java
+public static boolean isCoppaChildDirected()
+~~~
+
+[setCoppaChildDirected](#vampsetcoppachilddirected)で設定した値を取得します。  
+
+#### 戻り値
+[setCoppaChildDirected](#vampsetcoppachilddirected)で設定した値。
+
+***
 #### VAMP.setFrequencyCap
 ~~~java
 public static void setFrequencyCap(String placementId, int impressions, int minutes)
@@ -669,6 +715,17 @@ EU圏からのアクセスかどうかを通知します
 |名前|説明|
 |---|---|
 |isRequired|EU圏からのアクセスならば**true**、そうでなければ**false**|
+***
+
+### Enumerations
+
+#### ConsentStatus
+ユーザの同意ステータスを定義します
+|名前|説明|
+|---|---|
+|UNKNOWN|不明|
+|ACCEPTED|ユーザの同意がある場合|
+|DENIED|ユーザが拒否した場合|
 ***
 
 ## VAMPConfiguration Class
