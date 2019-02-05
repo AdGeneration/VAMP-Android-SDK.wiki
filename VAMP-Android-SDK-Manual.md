@@ -362,30 +362,6 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 #### Mintegral
 ```xml
-<activity
-    android:name="com.mintegral.msdk.activity.MTGCommonActivity"
-    android:configChanges="keyboard|orientation"
-    android:screenOrientation="portrait"
-    android:exported="true"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar"
-    >
-</activity>
-<receiver android:name="com.mintegral.msdk.click.AppReceiver" >
-    <intent-filter>
-        <action android:name="android.intent.action.PACKAGE_ADDED" />
-        <data android:scheme="package" />
-    </intent-filter>
-</receiver>
-<activity
-    android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
-    android:configChanges="orientation|keyboardHidden|screenSize"
-    android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
-<service android:name="com.mintegral.msdk.shell.MTGService" >
-    <intent-filter>
-        <action android:name="com.mintegral.msdk.download.action" />
-    </intent-filter>
-</service>
-
 <!--Required Permission-->
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
@@ -398,8 +374,50 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 ```
+```xml
+<activity
+	android:name="com.mintegral.msdk.activity.MTGCommonActivity"
+	android:configChanges="keyboard|orientation"
+	android:screenOrientation="portrait"
+	android:exported="true"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar"
+	>
+</activity>
+<receiver android:name="com.mintegral.msdk.click.AppReceiver" >
+	<intent-filter>
+		<action android:name="android.intent.action.PACKAGE_ADDED" />
+		<data android:scheme="package" />
+	</intent-filter>
+</receiver>
+<activity
+	android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
+	android:configChanges="orientation|keyboardHidden|screenSize"
+	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+<service android:name="com.mintegral.msdk.shell.MTGService" >
+	<intent-filter>
+		<action android:name="com.mintegral.msdk.download.action" />
+	</intent-filter>
+</service>
+<provider
+	android:name="com.mintegral.msdk.base.utils.MTGFileProvider"
+	android:authorities="${applicationId}.mtgFileProvider"
+	android:exported="false"
+	android:grantUriPermissions="true">
+	<meta-data
+		android:name="android.support.FILE_PROVIDER_PATHS"
+		android:resource="@xml/mtg_provider_paths"/>
+</provider>
+```
 
-*revised on 2018-11-12 v3.0.6*
+mtg_provider_paths.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+	<external-path name="external_files" path="."/>
+</paths>
+```
+
+*revised on 2019-02-05 v3.1.0*
 
 #### MoPub
 ```xml
@@ -628,6 +646,8 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 #### Mintegral
 
 ```
+#-keepattributes Signature
+#-keepattributes *Annotation*
 -keep class com.mintegral.msdk.**{ *; }
 -keep class com.mintegral.** {*; }
 -keep interface com.mintegral.** {*; }
@@ -636,8 +656,11 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -keep class **.R$* { public static final int mintegral*; }
 -keep class com.alphab.** {*; }
 -keep interface com.alphab.** {*; }
+-dontnote com.mintegral.**
+-keeppackagenames com.mintegral.msdk
 ```
 
+*revised on 2019-02-05 v3.1.0*
 #### MoPub
 
 ```
