@@ -1,4 +1,4 @@
-Version： v3.1.0
+Version： v3.1.1
 
 対応OS： Android4.4以降
 
