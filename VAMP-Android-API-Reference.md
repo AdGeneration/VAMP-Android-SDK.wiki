@@ -279,7 +279,7 @@ public static void setCoppaChildDirected(boolean childDirected)
 
 COPPA対象ユーザであるかどうかを設定します。  
 (COPPAならば米国のユーザで13歳未満かどうか)  
-**true**に設定に設定した場合はadvertisingIdを送りません。  
+**true**に設定した場合はadvertisingIdを送りません。  
 以下のアドネットワークの特定の年齢未満のアクセスかどうかを設定する機能と連動します。  
 (AdMob、FAN、AppLovin、Tapjoy)  
   
