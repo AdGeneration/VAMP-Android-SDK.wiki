@@ -220,6 +220,37 @@ dependencies {
 
 *revised on 2018-08-06 v3.0.4*
 
+#### Mintegral
+メニューより"File" > "New" > "New Module" を選択し、
+New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
+
+File nameから、mintegral_alphab.aarを選択し、Finishを押してください。
+
+次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
+
+
+左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
+"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
+
+先ほど追加した"mintegral_alphab"のモジュールを選択し、OKボタンを押します。
+
+同様にmintegral_common.aar、mintegral_reward.aar、 mintegral_videocommon.aar、mintegral_videojs.aar、 mintegral_playercommon.aar、 mintegral_mtgjscommon.aar、mintegral_mtgdownloads.aarを追加します。
+
+build.gradleに以下が追加されます。
+
+```gradle
+dependencies {
+    ・・・(省略)・・・
+    implementation project(':mintegral_alphab')
+    implementation project(':mintegral_common')
+    implementation project(':mintegral_mtgdownloads')
+    implementation project(':mintegral_mtgjscommon')
+    implementation project(':mintegral_playercommon')
+    implementation project(':mintegral_reward')
+    implementation project(':mintegral_videocommon')
+    implementation project(':mintegral_videojs')
+}
+```
 #### MoPub
 build.gradle(project-level)に以下のmaven URLを追記します。
 ```gradle
@@ -327,6 +358,65 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 #### Vungle
 新たに追加するpermissionはありません。
+
+#### Mintegral
+```xml
+<!--Required Permission-->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<!-- Required for the Mintegral SDK in China -->
+<uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+
+<!--Optional Permission-->
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+```xml
+<activity
+	android:name="com.mintegral.msdk.activity.MTGCommonActivity"
+	android:configChanges="keyboard|orientation"
+	android:screenOrientation="portrait"
+	android:exported="true"
+	android:theme="@android:style/Theme.Translucent.NoTitleBar"
+	>
+</activity>
+<receiver android:name="com.mintegral.msdk.click.AppReceiver" >
+	<intent-filter>
+		<action android:name="android.intent.action.PACKAGE_ADDED" />
+		<data android:scheme="package" />
+	</intent-filter>
+</receiver>
+<activity
+	android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
+	android:configChanges="orientation|keyboardHidden|screenSize"
+	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
+<service android:name="com.mintegral.msdk.shell.MTGService" >
+	<intent-filter>
+		<action android:name="com.mintegral.msdk.download.action" />
+	</intent-filter>
+</service>
+<provider
+	android:name="com.mintegral.msdk.base.utils.MTGFileProvider"
+	android:authorities="${applicationId}.mtgFileProvider"
+	android:exported="false"
+	android:grantUriPermissions="true">
+	<meta-data
+		android:name="android.support.FILE_PROVIDER_PATHS"
+		android:resource="@xml/mtg_provider_paths"/>
+</provider>
+```
+
+mtg_provider_paths.xml
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+	<external-path name="external_files" path="."/>
+</paths>
+```
+
+*revised on 2019-02-05 v3.1.0*
 
 #### MoPub
 ```xml
@@ -552,6 +642,24 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 *revised on 2018-08-06 v3.0.4*
 
+#### Mintegral
+
+```
+#-keepattributes Signature
+#-keepattributes *Annotation*
+-keep class com.mintegral.msdk.**{ *; }
+-keep class com.mintegral.** {*; }
+-keep interface com.mintegral.** {*; }
+-keep class android.support.v4.** { *; }
+-dontwarn com.mintegral.**
+-keep class **.R$* { public static final int mintegral*; }
+-keep class com.alphab.** {*; }
+-keep interface com.alphab.** {*; }
+-dontnote com.mintegral.**
+-keeppackagenames com.mintegral.msdk
+```
+
+*revised on 2019-02-05 v3.1.0*
 #### MoPub
 
 ```
@@ -615,6 +723,11 @@ VAMP.setDebugMode(true);
 - 通信状況や動画広告によってはロードに時間がかかる場合があります。特に各アドネットワークの初回のロードは時間がかかる傾向にありますのでご注意ください。
 
 ## 10. 既知の不具合
+- Mintegral SDKではtargetSdkVersionを28にするとAndroid 9においてクラッシュする不具合が確認されております。  
+Mintegral SDKを使用する場合にはtargetSdkVersionを28未満でビルドするか以下をAndroidManifestに追加してください。
+```xml
+<uses-library android:name="org.apache.http.legacy" android:required="false"/>
+```
 
 ## 11. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
