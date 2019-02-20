@@ -747,7 +747,7 @@ public static VAMPConfiguration getInstance()
 public boolean isPlayerCancelable()
 ~~~
 動画再生中にキャンセルが可能かを確認します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はAdMob、Vungle、RTB/APCのみ有効
 
 ##### 戻り値
 動画再生中にキャンセルが可能なら**true**、そうでないなら**false**
@@ -758,7 +758,7 @@ public boolean isPlayerCancelable()
 public void setPlayerCancelable(boolean playerCancelable)
 ~~~
 動画再生中にキャンセルを可能にするかどうかを設定します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
@@ -771,7 +771,7 @@ public void setPlayerCancelable(boolean playerCancelable)
 public String getPlayerAlertTitleText()
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログのタイトルを返却します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 
 ##### 戻り値
 キャンセル機能が有効の時に表示するアラートダイアログのタイトル
@@ -782,7 +782,7 @@ public String getPlayerAlertTitleText()
 public void setPlayerAlertTitleText(String title)
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログのタイトルを設定します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
@@ -795,7 +795,7 @@ public void setPlayerAlertTitleText(String title)
 public String getPlayerAlertBodyText()
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの本文を返却します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 
 ##### 戻り値
 キャンセル機能が有効の時に表示するアラートダイアログの本文
@@ -806,7 +806,7 @@ public String getPlayerAlertBodyText()
 public void setPlayerAlertBodyText(String body)
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの本文を設定します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
@@ -819,7 +819,7 @@ public void setPlayerAlertBodyText(String body)
 public String getPlayerAlertCloseButtonText()
 ~~~
 キャンセル機能が有効の時に表示する終了ボタンのテキストを返却します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 
 ##### 戻り値
 キャンセル機能が有効の時に表示する終了ボタンのテキスト
@@ -830,7 +830,7 @@ public String getPlayerAlertCloseButtonText()
 public void setPlayerAlertCloseButtonText(String buttonText)
 ~~~
 キャンセル機能が有効の時に表示する終了ボタンのテキストを設定します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
@@ -843,7 +843,7 @@ public void setPlayerAlertCloseButtonText(String buttonText)
 public String getPlayerAlertContinueButtonText()
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを返却します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 
 ##### 戻り値
 キャンセル機能が有効の時に表示する継続視聴ボタンのテキスト
@@ -853,8 +853,8 @@ public String getPlayerAlertContinueButtonText()
 ~~~java
 public void setPlayerAlertContinueButtonText(String buttonText)
 ~~~
-キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを設定します。
-※この機能は一部のアドネットワークのみ有効
+キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを設定します。  
+※この機能はVungle、RTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
