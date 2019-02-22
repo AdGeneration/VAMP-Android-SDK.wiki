@@ -1,4 +1,4 @@
-Version： v3.1.1
+Version： v3.1.2
 
 対応OS： Android4.4以降
 
@@ -747,7 +747,7 @@ public static VAMPConfiguration getInstance()
 public boolean isPlayerCancelable()
 ~~~
 動画再生中にキャンセルが可能かを確認します。  
-※この機能はAdMob、Vungle、RTB/APCのみ有効
+※この機能はVungle、RTB/APCのみ有効
 
 ##### 戻り値
 動画再生中にキャンセルが可能なら**true**、そうでないなら**false**
@@ -853,7 +853,7 @@ public String getPlayerAlertContinueButtonText()
 ~~~java
 public void setPlayerAlertContinueButtonText(String buttonText)
 ~~~
-キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを設定します。  
+キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを設定します。
 ※この機能はVungle、RTB/APCのみ有効
 
 ##### パラメーター

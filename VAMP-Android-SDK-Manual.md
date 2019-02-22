@@ -13,31 +13,29 @@ Android 4.4以降
 
 
 ## 1. AdGeneration(VAMP) SDKのインストール
-https://github.com/AdGeneration/VAMP-Android-SDK/releases
+build.gradle(project-level)に以下を追記します。
 
-メニューより"File" > "New" > "New Module" を選択し、
-New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
+```gradle
+allprojects {
+    repositories {
+        ・・・(省略)・・・
+        maven {
+            url 'https://AdGeneration.github.io/VAMP-Android-SDK/repository'
+        }
+    }
+}
+```
 
-File nameから、VAMP-[Version].aarを選択し、Finishを押してください。
-
-次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
-
-左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
-"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
-
-先ほど追加した"VAMP-[Version]"のモジュールを選択し、OKボタンを押します。
-
-build.gradleに以下が追加されます。
+build.gradle(app-level)に以下を追記します。
 
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    implementation project(':VAMP-[Version]')
-}
-
+   implementation 'jp.supership.vamp:vamp-sdk:[Version]'
 ```
 
-*revised on 2017-11-09 v2.0*
+
+*revised on 2019-2-22 v3.1.2*
 
 ## 2. 接続先アドネットワークSDKのインストール
 
@@ -84,6 +82,7 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
+    implementation 'com.android.support:recyclerview-v7:[Version]'
     implementation 'com.facebook.android:audience-network-sdk:[Version]’
 }
 ```
