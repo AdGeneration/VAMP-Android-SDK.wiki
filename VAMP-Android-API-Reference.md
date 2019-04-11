@@ -1,4 +1,4 @@
-Version： v3.1.2
+Version： v3.1.3
 
 対応OS： Android4.4以降
 
@@ -13,13 +13,15 @@ Version： v3.1.2
         - [VAMP.SDKVersion](#vampsdkversion)
         - [VAMP.SupportedOSVersion](#vampsupportedosversion)
         - [VAMP.isSupportedOSVersion](#vampissupportedosversion)
-        - [VAMP.initializeAdnwSDK (deprecated)](#vampinitializeadnwsdkdeprecated)
         - [VAMP.getVampInstance](#vampgetvampinstance)
         - [VAMP.setMediationTimeout](#vampsetmediationtimeout)
         - [VAMP.setTargeting](#vampsettargeting)
         - [VAMP.setUserConsent](#vampsetuserconsent)
-        - [VAMP.setCoppaChildDirected](#vampsetcoppachilddirected)
-        - [VAMP.isCoppaChildDirected](#vampiscoppachilddirected)
+        - [VAMP.setCoppaChildDirected (deprecated)](#vampsetcoppachilddirecteddeprecated)
+        - [VAMP.isCoppaChildDirected (deprecated)](#vampiscoppachilddirecteddeprecated)
+        - [VAMP.setChildDirected](#vampsetchilddirected)
+        - [VAMP.isChildDirected](#vampischilddirected)
+        - [VAMP.setUnderAgeOfConsent](#vampsetunderageofconsent)
         - [VAMP.setFrequencyCap](#vampsetfrequencycap)
         - [VAMP.clearFrequencyCap](#vampclearfrequencycap)
         - [VAMP.resetFrequencyCap](#vampresetfrequencycap)
@@ -33,16 +35,12 @@ Version： v3.1.2
         - [preload](#preload)
         - [isReady](#isready)
         - [show](#show)
-        - [clearLoaded (deprecated)](#clearloadeddeprecated)
-    - Enumerations
-        - [VAMP.VAMPInitializeState](#vampvampinitializestate)
 - Enumerations
     - [VAMPError](#vamperror)
 - [VAMPListener Interface](#vamplistener-interface)
     - Callback Methods
         - [onComplete](#oncomplete)
         - [onClose](#onclose)
-        - [onFail (deprecated)](#onfaildeprecated)
         - [onFailedToLoad](#onfailedtoload)
         - [onFailedToShow](#onfailedtoshow)
         - [onExpired](#onexpired)
@@ -68,6 +66,7 @@ Version： v3.1.2
             - [onRequired](#onrequired)
         - Enumerations
             - [ConsentStatus](#consentstatus)
+            - [UnderAgeOfConsent](#underageofconsent)
 - [VAMPConfiguration Class](#vampconfiguration-class)
     - Methods
         - [VAMPConfiguration.getInstance](#vampconfigurationgetinstance)
@@ -145,7 +144,7 @@ public static boolean isDebugMode()
 
 #### VAMP.isEUAccess
 ~~~java
-public static void isEUAccess(VAMPPrivacySettings.UserConsentListener listener)
+public static void isEUAccess(Contenxt context, VAMPPrivacySettings.UserConsentListener listener)
 ~~~
 EU圏アクセス判定をします（trueならEU圏からのアクセス）。  
 IPを元に以下の国からのアクセスかを判定します。  
@@ -155,7 +154,13 @@ IPを元に以下の国からのアクセスかを判定します。
 ##### パラメーター
 |名前|説明|
 |---|---|
+|context|Context|
 |listener|[UserConsentListener](#userconsentlistener-interface)リスナー|
+
+~~~java
+public static void isEUAccess(VAMPPrivacySettings.UserConsentListener listener)
+~~~
+v3.1.3から非推奨です。代わりにisEUAccess(Contenxt context, VAMPPrivacySettings.UserConsentListener listener)を使用してください。
 ***
 
 #### VAMP.SDKVersion
@@ -187,28 +192,6 @@ public static boolean isSupportedOSVersion()
 
 ##### 戻り値
 サポート対象OSなら**true**、そうでなければ**false**
-***
-
-#### VAMP.initializeAdnwSDK(deprecated)
-~~~java
-public static void initializeAdnwSDK(Activity activity, String placementId);
-~~~
-~~~java
-public static void initializeAdnwSDK(Activity activity, String placementId
-　　, VAMPInitializeState state, int duration);
-~~~
-アプリ起動時にアドネットワークのSDKを初期化します。  
-（対象:AppLovin、maio、UnityAds、Vungle、Tapjoy、MoPub、nend）  
-1アプリに複数の広告枠を利用中の場合でも、1回のみ実行してください。  
-※ v3.0.6から非推奨です。事前に広告を読み込みたい場合は[preload](#preload)を実行してください。
-
-##### パラメーター
-|名前|説明|
-|---|---|
-|activity|アクティビティ|
-|placementId|アドネットワークのSDKの初期化を行う広告枠ID|
-|state|[VAMPInitializeState](#vampvampinitializestate)|
-|duration|アドネットワークのSDKの初期化を行う時間(秒)。 最小4秒、最大60秒。デフォルトは10秒|
 ***
 　　
 #### VAMP.getVampInstance
@@ -272,7 +255,7 @@ public static void setUserConsent(VAMPPrivacySettings.ConsentStatus consentStatu
 |consentStatus|同意ステータス([ConsentStatus](#consentstatus) 参照)|
 ***
 
-#### VAMP.setCoppaChildDirected
+#### VAMP.setCoppaChildDirected(deprecated)
 ~~~java
 public static void setCoppaChildDirected(boolean childDirected)
 ~~~
@@ -282,24 +265,67 @@ COPPA対象ユーザであるかどうかを設定します。
 **true**に設定した場合はadvertisingIdを送りません。  
 以下のアドネットワークの特定の年齢未満のアクセスかどうかを設定する機能と連動します。  
 (AdMob、FAN、AppLovin、Tapjoy)  
-  
+※ v3.1.3からは非推奨です。代わりに[setChildDirected](#vampsetchilddirected)を使用してください。
+  
 #### パラメーター
 |名前|説明|
 |---|---|
 |childDirected|特定の年齢未満のユーザかどうか|
 ***
 
-#### VAMP.isCoppaChildDirected
+#### VAMP.isCoppaChildDirected(deprecated)
 ~~~java
 public static boolean isCoppaChildDirected()
 ~~~
 
 [setCoppaChildDirected](#vampsetcoppachilddirected)で設定した値を取得します。  
+※ v3.1.3からは[setChildDirected](#vampsetchilddirected)が追加されたので非推奨です。
 
 #### 戻り値
 [setCoppaChildDirected](#vampsetcoppachilddirected)で設定した値。
 
 ***
+
+#### VAMP.setChildDirected
+~~~java
+public static void setChildDirected(boolean childDirected)
+~~~
+特定の年齢未満のユーザからのアクセスかどうかを設定します。  
+(COPPAならば米国のユーザで13歳未満かどうか)  
+trueに設定した場合はADIDを送りません。  
+以下のアドネットワークの特定の年齢未満のアクセスかどうかを設定する機能と連動します。  
+(AdMob、FAN、AppLovin、Tapjoy)  
+
+#### パラメーター
+|名前|説明|
+|---|---|
+|childDirected|特定の年齢未満のユーザかどうか|
+***
+
+#### VAMP.isChildDirected
+~~~java
+public static boolean isChildDirected()
+~~~
+[setChildDirected](#vampsetchilddirected)で設定した値を取得します。
+
+#### 戻り値
+[setChildDirected](#vampsetchilddirected)で設定した値。
+***
+
+#### VAMP.setUnderAgeOfConsent
+~~~java
+public static void setUnderAgeOfConsent(VAMPPrivacySettings.UnderAgeOfConsent underAgeOfConsent)
+~~~
+GDPR対象ユーザで特定の年齢未満であるかどうかを設定します。  
+以下のアドネットワークと連動します。  
+(AdMob、AppLovin、Tapjoy)  
+
+#### パラメーター
+|名前|説明|
+|---|---|
+|underAgeOfConsent|特定の年齢未満であるかどうか　([UnderAgeOfConsent](#underageofconsent) 参照)|
+***
+
 #### VAMP.setFrequencyCap
 ~~~java
 public static void setFrequencyCap(String placementId, int impressions, int minutes)
@@ -473,26 +499,6 @@ public boolean show()
 広告の表示に成功すれば**true**、失敗すれば**false**
 ***
 
-#### clearLoaded(deprecated)
-~~~java
-public void clearLoaded()
-~~~
-準備済みの広告をクリアし、再度loadを実行することが可能になります。  
-~~clearLoadedを実行した後、再度loadをしなければshowはできません。~~  
-※~~onFail()、onClose()、onExpired()を受け取ると、loadが可能になります。~~  
-※ v3.0以降では、クリアせずに再load可能になったので廃止（deprecated）。
-***
-### Enumerations
-#### VAMP.VAMPInitializeState
-|コード|説明|
-|---|---|
-|AUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替える<br>（Wi-Fi:ALL、キャリア回線:WEIGHT）|
-|WEIGHT|配信比率が高いものをひとつ初期化する|
-|ALL|全アドネットワークを初期化する|
-|WIFIONLY|Wi-Fi接続時のみ全アドネットワークを初期化する<br>added on 2017-07-28 v1.2.1|
-※デフォルトはAUTO。
-***
-
 ## Enumerations
 #### VAMPError
 [[エラーコード一覧|VAMP-Android-API-Errors]]
@@ -529,20 +535,6 @@ void onClose(String placementId, String adnwName);
 |---|---|
 |placementId|広告枠ID|
 |adnwName|アドネットワーク名|
-***
-
-#### onFail(deprecated)
-~~~java
-void onFail(String placementId, VAMPError error);
-~~~
-広告の表示に失敗すると通知されます（全てのアドネットワークの在庫がない、フリクエンシーキャップにかかるなど）。  
-v3.0で[onFailedToLoad](#onfailedtoload)と[onFailedToShow](#onfailedtoshow)に変更されたので廃止予定。
-
-##### パラメーター
-|名前|説明|
-|---|---|
-|placementId|広告枠ID|
-|error|[VAMPError](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-API-Errors)|
 ***
 
 #### onFailedToLoad
@@ -721,11 +713,24 @@ EU圏からのアクセスかどうかを通知します
 
 #### ConsentStatus
 ユーザの同意ステータスを定義します
+#####
 |名前|説明|
 |---|---|
 |UNKNOWN|不明|
 |ACCEPTED|ユーザの同意がある場合|
 |DENIED|ユーザが拒否した場合|
+
+***
+
+#### UnderAgeOfConsent
+ユーザが特定の年齢未満であるかどうかを定義します
+#####
+|名前|説明|
+|---|---|
+|UNKNOWN|不明|
+|TRUE|特定の年齢未満の場合|
+|FALSE|特定の年齢未満ではない場合|
+
 ***
 
 ## VAMPConfiguration Class

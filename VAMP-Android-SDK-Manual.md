@@ -32,6 +32,8 @@ build.gradle(app-level)に以下を追記します。
 dependencies {
     ・・・(省略)・・・
    implementation 'jp.supership.vamp:vamp-sdk:[Version]'
+   implementation 'com.google.android.gms:play-services-ads-identifier:[Version]'
+}
 ```
 
 
@@ -131,8 +133,15 @@ build.gradle(app-level)に以下を追記します。
 dependencies {
     ・・・(省略)・・・
     implementation 'net.nend.android:nend-sdk:[Version]'
-    implementation 'com.android.support:recyclerview-v7:[Version]'
+
+    implementation ('com.google.android.gms:play-services-ads-identifier:[Version]') {
+        exclude module: 'support-v4'
+    }
+    implementation 'com.android.support:support-v4:[Version]' //appcompat-v7が定義済みの場合は不要
     implementation 'com.android.support.constraint:constraint-layout:[Version]'
+
+    // 広告配信に位置情報を使う場合以下を追加
+    implementation 'com.google.android.gms:play-services-location:[Version]'
 }
 ```
 *revised on 2018-09-19 v3.0.5*
@@ -375,45 +384,9 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 ```
 ```xml
 <activity
-	android:name="com.mintegral.msdk.activity.MTGCommonActivity"
-	android:configChanges="keyboard|orientation"
-	android:screenOrientation="portrait"
-	android:exported="true"
-	android:theme="@android:style/Theme.Translucent.NoTitleBar"
-	>
-</activity>
-<receiver android:name="com.mintegral.msdk.click.AppReceiver" >
-	<intent-filter>
-		<action android:name="android.intent.action.PACKAGE_ADDED" />
-		<data android:scheme="package" />
-	</intent-filter>
-</receiver>
-<activity
 	android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
 	android:configChanges="orientation|keyboardHidden|screenSize"
 	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
-<service android:name="com.mintegral.msdk.shell.MTGService" >
-	<intent-filter>
-		<action android:name="com.mintegral.msdk.download.action" />
-	</intent-filter>
-</service>
-<provider
-	android:name="com.mintegral.msdk.base.utils.MTGFileProvider"
-	android:authorities="${applicationId}.mtgFileProvider"
-	android:exported="false"
-	android:grantUriPermissions="true">
-	<meta-data
-		android:name="android.support.FILE_PROVIDER_PATHS"
-		android:resource="@xml/mtg_provider_paths"/>
-</provider>
-```
-
-mtg_provider_paths.xml
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<paths xmlns:android="http://schemas.android.com/apk/res/android">
-	<external-path name="external_files" path="."/>
-</paths>
 ```
 
 *revised on 2019-02-05 v3.1.0*
@@ -470,13 +443,6 @@ public class MainActivity extends AppCompatActivity {
             Log.d(TAG, "onReceive(" + adnwName + ")");
             // 広告表示
             vamp.show();
-        }
-
-        @Override
-        public void onFail(String placementId, VAMPError error) {
-            // 広告準備 or 表示失敗
-            // このメソッドは廃止予定です.
-            // 代わりにonFailedToLoadおよびonFailedToShowメソッドを使用してください
         }
 
         @Override
