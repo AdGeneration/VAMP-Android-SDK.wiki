@@ -687,7 +687,33 @@ VAMP.setDebugMode(true);
 
 ## 9. 注意事項
 - 通信状況や動画広告によってはロードに時間がかかる場合があります。特に各アドネットワークの初回のロードは時間がかかる傾向にありますのでご注意ください。
+- FANは、127.0.0.1 (localhost)をキャッシュプロキシとして使用してメディアファイルをキャッシュします。  
+  Android P以降平文トラフィックはデフォルトでブロックされるようになります。  
+  これを回避するには127.0.0.1への平文トラフィックをホワイトリストに登録する必要があります。  
+  以下の手順でホワイトリストに登録することできます。
 
+  res/xml/network_security_config.xmlファイルに以下を追加します。
+  ```xml
+  <?xml version="1.0" encoding="utf-8"?>
+  <network-security-config>
+  	<domain-config cleartextTrafficPermitted="true">
+  		<domain includeSubdomains="true">127.0.0.1</domain>
+  	</domain-config>
+  </network-security-config>
+  ```
+
+  AndroidManifest.xmlで、次のようにアプリケーション属性に設定を追加します。
+  ```xml
+  <?xml version="1.0" encoding="utf-8"?>
+  <manifest ... >
+  	<application android:networkSecurityConfig="@xml/network_security_config"
+        ...>
+			...
+  	</application>
+  </manifest>
+  ```
+
+  詳しくはこちらを参照してください。(https://developers.facebook.com/docs/audience-network/android-network-security-config)
 ## 10. 既知の不具合
 - Mintegral SDKではtargetSdkVersionを28にするとAndroid 9においてクラッシュする不具合が確認されております。  
 Mintegral SDKを使用する場合にはtargetSdkVersionを28未満でビルドするか以下をAndroidManifestに追加してください。
