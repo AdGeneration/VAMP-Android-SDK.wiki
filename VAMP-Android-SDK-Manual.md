@@ -3,7 +3,7 @@
 開発環境としてAndroid Studioを利用し、インストール後の各種設定は準備されていることを前提とした手順となります。
 
 ### 対応バージョン
-Android 4.4以降（4.4未満の対応が必要な場合は営業に連絡ください）
+Android 4.1以降
 
 ### 動作確認環境
 
@@ -720,6 +720,8 @@ Mintegral SDKを使用する場合にはtargetSdkVersionを28未満でビルド�
 ```xml
 <uses-library android:name="org.apache.http.legacy" android:required="false"/>
 ```
+
+- Mintegral SDKで動画再生中に表示される「インストール」ボタンを押下し、動画を最後まで視聴してエンドカードを閉じると「ADNETWORK_ERROR」が通知されてCompleteを受け取れない不具合を確認しております。
 
 ## 11. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
