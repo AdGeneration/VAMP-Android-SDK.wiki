@@ -264,7 +264,7 @@ COPPA対象ユーザであるかどうかを設定します。
 (COPPAならば米国のユーザで13歳未満かどうか)  
 **true**に設定した場合はadvertisingIdを送りません。  
 以下のアドネットワークの特定の年齢未満のアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、AppLovin、Tapjoy)  
+(AdMob、FAN、Tapjoy)  
 ※ v3.1.3からは非推奨です。代わりに[setChildDirected](#vampsetchilddirected)を使用してください。
   
 #### パラメーター
@@ -294,7 +294,7 @@ public static void setChildDirected(boolean childDirected)
 (COPPAならば米国のユーザで13歳未満かどうか)  
 trueに設定した場合はADIDを送りません。  
 以下のアドネットワークの特定の年齢未満のアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、AppLovin、Tapjoy)  
+(AdMob、FAN、Tapjoy)  
 
 #### パラメーター
 |名前|説明|
