@@ -84,10 +84,11 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    implementation 'com.android.support:recyclerview-v7:[Version]'
     implementation 'com.facebook.android:audience-network-sdk:[Version]’
+    implementation 'androidx.annotation:annotation:[Version]'
 }
 ```
+*revised on 2019-08-22 v3.1.5*
 
 #### maio
 build.gradle(project-level)に以下のmaven URLを追記します。
@@ -137,14 +138,15 @@ dependencies {
     implementation ('com.google.android.gms:play-services-ads-identifier:[Version]') {
         exclude module: 'support-v4'
     }
-    implementation 'com.android.support:support-v4:[Version]' //appcompat-v7が定義済みの場合は不要
+    implementation 'androidx.legacy:legacy-support-v4:[Version]' //androidx.appcompatが定義済みの場合は不要
     implementation 'com.android.support.constraint:constraint-layout:[Version]'
+    implementation 'androidx.constraintlayout:constraintlayout:[Version]'
 
     // 広告配信に位置情報を使う場合以下を追加
     implementation 'com.google.android.gms:play-services-location:[Version]'
 }
 ```
-*revised on 2018-09-19 v3.0.5*
+*revised on 2019-08-22 v3.1.5*
 
 #### Tapjoy
 build.gradle(project-level)に以下のmaven URLを追記します。
@@ -172,30 +174,39 @@ dependencies {
 ```
 
 #### UnityAds
-
-メニューより"File" > "New" > "New Module" を選択し、
-New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
-
-File nameから、unity-ads.aarを選択し、Finishを押してください。
-
-次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
-
-
-左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
-"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
-
-先ほど追加した"unity-ads"のモジュールを選択し、OKボタンを押します。
-
-build.gradleに以下が追加されます。
+build.gradle(app-level)に以下を追記します。
 
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    implementation project(':unity-ads')
+    implementation 'com.unity3d.ads:unity-ads:[Version]'
 }
-
 ```
 
+##### UnityAdsAdapter
+build.gradle(project-level)に以下を追記します。
+
+```gradle
+allprojects {
+    repositories {
+        ・・・(省略)・・・
+        maven {
+            url 'https://AdGeneration.github.io/VAMP-Android-SDK/repository'
+        }
+    }
+}
+```
+
+build.gradle(app-level)に以下を追記します。
+
+```gradle
+dependencies {
+    ・・・(省略)・・・
+    implementation 'jp.supership.vamp:vamp-unityads-adapter:[Version]'
+}
+```
+
+*revised on 2019-08-23 v3.1.5*
 #### Vungle  
 build.gradle(project-level)に以下のmaven URLを追記します。
 
@@ -229,34 +240,19 @@ dependencies {
 *revised on 2018-08-06 v3.0.4*
 
 #### Mintegral
-メニューより"File" > "New" > "New Module" を選択し、
-New Moduleダイアログから"Import .JAR/.AAR Package"を選択してください。
-
-File nameから、mintegral_alphab.aarを選択し、Finishを押してください。
-
-次に、プロジェクトツールウィンドウ（Projectビュー）で、右クリックをし、"Open Module Settings"を選択します。
-
-
-左側のペインの、"Modules"にあるアプリケーションのモジュール（デフォルトのプロジェクトでは"app"）を選択し、
-"Dependencies"タブを開き、＋ボタンから"Module dependency"を選択してください。
-
-先ほど追加した"mintegral_alphab"のモジュールを選択し、OKボタンを押します。
-
-同様にmintegral_common.aar、mintegral_reward.aar、 mintegral_videocommon.aar、mintegral_videojs.aar、 mintegral_playercommon.aar、 mintegral_mtgjscommon.aar、mintegral_mtgdownloads.aarを追加します。
-
-build.gradleに以下が追加されます。
+build.gradle(app-level)に以下を追記します。
 
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    implementation project(':mintegral_alphab')
-    implementation project(':mintegral_common')
-    implementation project(':mintegral_mtgdownloads')
-    implementation project(':mintegral_mtgjscommon')
-    implementation project(':mintegral_playercommon')
-    implementation project(':mintegral_reward')
-    implementation project(':mintegral_videocommon')
-    implementation project(':mintegral_videojs')
+    // For Gradle integration(Currently only supports Non-China Mainland)
+    implementation 'com.mintegral.msdk:videojs:[Version]'
+    implementation 'com.mintegral.msdk:common:[Version]'
+    implementation 'com.mintegral.msdk:mtgjscommon:[Version]'
+    implementation 'com.mintegral.msdk:playercommon:[Version]'
+    implementation 'com.mintegral.msdk:reward:[Version]'
+    implementation 'com.mintegral.msdk:videocommon:[Version]'
+    implementation 'com.mintegral.msdk:mtgdownloads:[Version]'
 }
 ```
 #### MoPub
@@ -336,7 +332,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 	android:configChanges="orientation|screenSize" />
 ```
 
-*revised on 2017-11-09 v2.0*
+*revised on 2019-11-09 v2.0*
 
 #### FAN
 
@@ -393,6 +389,15 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 #### MoPub
 ```xml
+<!-- Required permissions -->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+<!-- Optional permissions. Will pass Lat/Lon values when available. Choose either Coarse or Fine -->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+```
+```xml
 <activity
 	android:name="com.mopub.common.MoPubBrowser"
 	android:configChanges="keyboardHidden|orientation|screenSize"/>
@@ -404,6 +409,7 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 	android:configChanges="keyboardHidden|orientation|screenSize"/>
 
 ```
+*revised on 2019-08-23 v3.1.5*
 
 ## 4. VAMPクラスの実装
 
@@ -580,6 +586,11 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -keep class com.unity3d.ads.android.** { *; }
 ```
 
+##### UnityAdsAdapter
+```
+-keep class jp.supership.vamp.unityadsadapter.** { *; }
+```
+
 #### Vungle
 
 ```
@@ -611,21 +622,18 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 #### Mintegral
 
 ```
-#-keepattributes Signature
-#-keepattributes *Annotation*
--keep class com.mintegral.msdk.**{ *; }
--keep class com.mintegral.** {*; }
--keep interface com.mintegral.** {*; }
--keep class android.support.v4.** { *; }
--dontwarn com.mintegral.**
+-keepattributes Signature   
+-keepattributes *Annotation*   
+-keep class com.mintegral.** {*; }  
+-keep interface com.mintegral.** {*; }  
+-keep class android.support.v4.** { *; }  
+-dontwarn com.mintegral.**   
 -keep class **.R$* { public static final int mintegral*; }
 -keep class com.alphab.** {*; }
 -keep interface com.alphab.** {*; }
--dontnote com.mintegral.**
--keeppackagenames com.mintegral.msdk
 ```
 
-*revised on 2019-02-05 v3.1.0*
+*revised on 2019-08-23 v3.1.5*
 #### MoPub
 
 ```
@@ -713,7 +721,23 @@ VAMP.setDebugMode(true);
   </manifest>
   ```
 
-  詳しくはこちらを参照してください。(https://developers.facebook.com/docs/audience-network/android-network-security-config)
+  詳しくは[こちら](https://developers.facebook.com/docs/audience-network/android-network-security-config)を参照してください。
+- MoPubも同様にnetwork_security_config.xmlファイルに追記が必要です。  
+`base-config`を追加して`cleartextTrafficPermitted`を**true**に設定してください。  
+```xml
+ <?xml version="1.0" encoding="utf-8"?>
+  <network-security-config>
+     ...
+     <base-config cleartextTrafficPermitted="true">
+         <trust-anchors>
+             <certificates src="system"/>
+         </trust-anchors>
+     </base-config>
+ </network-security-config>
+```
+
+詳しくは[こちら](https://developers.mopub.com/publishers/android/get-started/#step-4-add-a-network-security-configuration-file)を参照してください。
+
 ## 10. 既知の不具合
 - Mintegral SDKではtargetSdkVersionを28にするとAndroid 9においてクラッシュする不具合が確認されております。  
 Mintegral SDKを使用する場合にはtargetSdkVersionを28未満でビルドするか以下をAndroidManifestに追加してください。
