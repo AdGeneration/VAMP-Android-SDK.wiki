@@ -9,7 +9,7 @@ Android 4.1以降
 
 |             |ver.          |
 |:-----------:|:------------:|
-|AndroidStudio|3.1.4         |
+|AndroidStudio|3.4.2         |
 
 
 ## 1. AdGeneration(VAMP) SDKのインストール
