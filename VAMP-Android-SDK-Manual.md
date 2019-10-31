@@ -518,7 +518,14 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 ### AdGeneration(VAMP)
 
 ```
--keepclasseswithmembers class jp.supership.vamp.** { *; }
+-keep class jp.supership.vamp.** { *; }
+```
+
+### Adapter
+#### VAMPUnityAdsAdapter
+
+```
+-keep class jp.supership.vamp.unityadsadapter.** { *; }
 ```
 
 ### 連携先アドネットワーク
