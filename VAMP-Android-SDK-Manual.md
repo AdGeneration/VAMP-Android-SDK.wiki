@@ -69,6 +69,33 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:[Version]'
 ```
 
+##### AdMobAdapter
+AdMobの新APIを使用するためのAdapterです。  
+AdMobAdapterを使用しない場合は旧APIを使用します。  
+
+build.gradle(project-level)に以下を追記します。
+
+```gradle
+allprojects {
+    repositories {
+        ・・・(省略)・・・
+        maven {
+            url 'https://AdGeneration.github.io/VAMP-Android-SDK/repository'
+        }
+    }
+}
+```
+
+build.gradle(app-level)に以下を追記します。
+
+```gradle
+dependencies {
+    ・・・(省略)・・・
+    implementation 'jp.supership.vamp:vamp-admob-adapter:1.0.0'
+}
+```
+
+*revised on 2019-11-29 v3.1.6*
 #### AppLovin
 build.gradle(app-level)に以下を追記します。
 
@@ -202,7 +229,7 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    implementation 'jp.supership.vamp:vamp-unityads-adapter:[Version]'
+    implementation 'jp.supership.vamp:vamp-unityads-adapter:1.0.0'
 }
 ```
 
@@ -323,16 +350,9 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 ```xml
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-```
+``
 
-```xml
-<activity android:name="com.applovin.adview.AppLovinInterstitialActivity"
-	android:configChanges="orientation|screenSize" />
-<activity android:name="com.applovin.adview.AppLovinConfirmationActivity"
-	android:configChanges="orientation|screenSize" />
-```
-
-*revised on 2019-11-09 v2.0*
+*revised on 2019-11-29 v3.1.6*
 
 #### FAN
 
@@ -353,8 +373,6 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 #### Tapjoy
 新たに追加するpermissionはありません。
-
-*revised on 2018-09-19 v3.0.5*
 
 #### UnityAds
 
@@ -464,16 +482,22 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @Override
+        public void onOpen(String placementId, String adnwName) {
+            // 広告表示開始
+            Log.d(TAG, "onOpen(" + adnwName + ")");
+        }
+
+        @Override
         public void onComplete(String placementId, String adnwName) {
             // 動画再生正常終了（インセンティブ付与可能）
             Log.d(TAG, "onComplete(" + adnwName + ")");
         }
 
         @Override
-        public void onClose(String placementId, String adnwName) {
+        public void onClose(String placementId, String adnwName, boolean adClicked) {
             // 動画プレーヤーやエンドカードが表示終了
             // ＜注意：ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること＞
-            Log.d(TAG, "onClose(" + adnwName + ")");
+            Log.d(TAG, "onClose(" + adnwName + ", Click:" + adClicked + ")");
         }
 
         @Override
@@ -539,6 +563,16 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 
 *revised on 2018-01-17 v2.0.3*
 
+#### AdMobAdapter
+```
+-keepclasseswithmembers class jp.supership.vamp.** { *; }
+-keep class jp.supership.vamp.admobadapter.** { *; }
+```
+または
+```
+-keep class jp.supership.vamp.** { *; }
+```
+
 #### AppLovin
 
 ```
@@ -570,18 +604,19 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 -keep class com.tapjoy.** { *; }
 -keep class com.moat.** { *; }
 -keepattributes JavascriptInterface
+-keepattributes *Annotation*
 -keep class * extends java.util.ListResourceBundle {
-   protected Object[][] getContents();
+protected Object[][] getContents();
 }
 -keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
-   public static final *** NULL;
+public static final *** NULL;
 }
 -keepnames @com.google.android.gms.common.annotation.KeepName class *
 -keepclassmembernames class * {
-   @com.google.android.gms.common.annotation.KeepName *;
+@com.google.android.gms.common.annotation.KeepName *;
 }
 -keepnames class * implements android.os.Parcelable {
-   public static final ** CREATOR;
+public static final ** CREATOR;
 }
 -keep class com.google.android.gms.ads.identifier.** { *; }
 -dontwarn com.tapjoy.**
@@ -594,37 +629,54 @@ SDKを導入したアプリを難読化する際は以下の設定値をproguard
 ```
 
 ##### UnityAdsAdapter
+
 ```
+-keepclasseswithmembers class jp.supership.vamp.** { *; }
 -keep class jp.supership.vamp.unityadsadapter.** { *; }
+```
+または
+
+```
+-keep class jp.supership.vamp.** { *; }
 ```
 
 #### Vungle
 
 ```
+# Vungle
 -keep class com.vungle.warren.** { *; }
+-keep class com.vungle.warren.downloader.DownloadRequest
 -dontwarn com.vungle.warren.error.VungleError$ErrorCode
+-dontwarn com.vungle.warren.downloader.DownloadRequest$Status
 
+# Google
+-keep class com.google.android.gms.internal.** { *; }
+-dontwarn com.google.android.gms.ads.identifier.**
+
+# Moat SDK
 -keep class com.moat.** { *; }
 -dontwarn com.moat.**
 
--dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+# OkHttp
+-keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
+-dontwarn okhttp3.internal.platform.ConscryptPlatform
 
+# Retrofit
 -dontwarn okio.**
 -dontwarn retrofit2.Platform$Java8
 
--keepattributes Signature
--keepattributes *Annotation*
--dontwarn sun.misc.**
--keep class com.google.gson.examples.android.model.** { *; }
--keep class * implements com.google.gson.TypeAdapterFactory
--keep class * implements com.google.gson.JsonSerializer
--keep class * implements com.google.gson.JsonDeserializer
-
--keep class com.google.android.gms.internal.** { *; }
--dontwarn com.google.android.gms.ads.identifier.**
+## Retrofit2
+-keepattributes Signature, InnerClasses, EnclosingMethod
+-keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations
+-keepclassmembers,allowshrinking,allowobfuscation interface * {
+    @retrofit2.http.* <methods>;
+}
+-dontwarn retrofit2.KotlinExtensions
+-if interface * { @retrofit2.http.* <methods>; }
+-keep,allowobfuscation interface <1>
 ```
 
-*revised on 2018-08-06 v3.0.4*
+*revised on 2019-11-29 v3.1.6*
 
 #### Mintegral
 

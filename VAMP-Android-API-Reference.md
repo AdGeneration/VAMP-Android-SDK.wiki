@@ -1,4 +1,4 @@
-Version： v3.1.5
+Version： v3.1.6
 
 対応OS： Android4.1以降
 
@@ -28,7 +28,8 @@ Version： v3.1.5
         - [VAMP.resetFrequencyCapAll](#vampresetfrequencycapall)
         - [VAMP.isFrequencyCapped](#vampisfrequencycapped)
         - [VAMP.getFrequencyCappedStatus](#vampgetfrequencycappedstatus)
-        - [VAMP.getCountryCode](#vampgetcountrycode)
+        - [VAMP.getCountryCode (deprecated)](#vampgetcountrycodedeprecated)
+        - [VAMP.getLocation](#vampgetlocation)
         - [setVAMPListener](#setvamplistener)
         - [setAdvancedListener](#setadvancedlistener)
         - [load](#load)
@@ -45,6 +46,7 @@ Version： v3.1.5
         - [onFailedToShow](#onfailedtoshow)
         - [onExpired](#onexpired)
         - [onReceive](#onreceive)
+        - [onOpen](#onopen)
 - [AdvancedListener Interface](#advancedlistener-interface)
     - Callback Methods
         - [onLoadStart](#onloadstart)
@@ -52,6 +54,9 @@ Version： v3.1.5
 - [VAMPGetCountryCodeListener Interface](#vampgetcountrycodelistener-interface)
     - Methods
         - [onCountryCode](#oncountrycode)
+- [VAMPGetLocationListener Interface](#vampgetlocationlistener-interface)
+    - Methods
+        - [onLocation](#onlocation)
 - [VAMPTargeting Class](#vamptargeting-class)
     -  Methods
         - [setGender](#setgender)
@@ -87,6 +92,10 @@ Version： v3.1.5
         - [getImpressionLimit](#getimpressionlimit)
         - [getTimeLimit](#gettimelimit)
         - [getRemainingTime](#getremainingtime)
+- [VAMPLocation Class](#vamplocation-class)
+    - Methods
+        - [getCountryCode](#getcountrycode)
+        - [getRegion](#getregion)
 
 ## VAMP Class
 ### VAMP Methods
@@ -97,7 +106,7 @@ public static void setTestMode(boolean testMode)
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**false**に設定してください。  
 各アドネットワークのテストモードと連動します。  
-対象: AdMob,、AppLovin、maio、nend（manifestに記載が必要）、UnityAds、Mintegral、MoPub, FAN  
+対象: AdMob、maio、nend（manifestに記載が必要）、UnityAds、Mintegral、MoPub, FAN  
 デフォルト（設定していない場合）は**false**。RTB案件は配信されません。  
 
 ##### パラメーター
@@ -415,7 +424,7 @@ public static VAMPFrequencyCappedStatus getFrequencyCappedStatus(String placemen
 [VAMPFrequencyCappedStatus](#vampfrequencycappedstatus-class)インスタンス
 ***
 
-#### VAMP.getCountryCode
+#### VAMP.getCountryCode(deprecated)
 ~~~java
 public static void getCountryCode(Activity activity, VAMPGetCountryCodeListener listener)
 ~~~
@@ -423,13 +432,29 @@ public static void getCountryCode(Activity activity, VAMPGetCountryCodeListener 
 IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却します。  
 一度取得した国コードは端末内で12時間キャッシュします。  
 [UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)  
-※add on v1.2.3
+※ add on v1.2.3  
+※ v3.1.6からは非推奨です
 
 ##### パラメーター
 |名前|説明|
 |---|---|
 |activity|アクティビティ|
 |listener|[VAMPGetCountryCodeListener](#vampgetcountrycodelistener-interface)リスナー|
+***
+
+#### VAMP.getLocation
+~~~java
+public static void getLocation(Activity activity, final VAMPGetLocationListener listener)
+~~~
+２文字の国コード（JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1）や地域コードを取得します。)  
+取得できる情報の詳細については[VAMPLocation](#vamplocation-class)を参照してください。  
+
+※ add on v3.1.6
+#### パラメーター
+|名前|説明|
+|---|---|
+|activity|アクティビティ|
+|listener|[VAMPGetLocationListener](#vampgetlocationlistener-interface)リスナー|
 ***
 
 #### setVAMPListener
@@ -506,6 +531,23 @@ public boolean show()
 ***
 ## VAMPListener Interface
 ### Callback Methods
+#### onOpen
+~~~java
+void onOpen(String placementId, String adnwName);
+~~~
+広告が表示されると通知されます。  
+アドネットワークから表示開始時 (表示開始の通知がなければ、表示開始直前)の通知を受け取ったタイミングで通知されます。  
+アドネットワークによって発生タイミングが異なります。  
+※ added on v3.1.6
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|adnwName|アドネットワーク名|
+
+***
+
 #### onComplete
 ~~~java
 void onComplete(String placementId, String adnwName);
@@ -525,7 +567,7 @@ AppLovin、UnityAds、Vungle、Mintegralのみエンドカードを閉じたタ�
 
 #### onClose
 ~~~java
-void onClose(String placementId, String adnwName);
+void onClose(String placementId, String adnwName, boolean adClicked);
 ~~~
 広告（動画プレーヤー、またはエンドカード）が閉じられと通知します。  
 ※ユーザキャンセルも含むので、インセンティブ付与は[onComplete](#oncomplete)で判定すること
@@ -535,6 +577,7 @@ void onClose(String placementId, String adnwName);
 |---|---|
 |placementId|広告枠ID|
 |adnwName|アドネットワーク名|
+|adClicked|広告がクリックされたかどうか(発生条件はアドネットワークにより異なります)|
 ***
 
 #### onFailedToLoad
@@ -542,7 +585,7 @@ void onClose(String placementId, String adnwName);
 void onFailedToLoad(String placementId, VAMPError error);
 ~~~
 広告の取得に失敗すると通知されます。  
-広告取得時のタイムアウトや、全てのアドネットワークの在庫がない(フリクエンシーキャップ含む)場合など。     
+広告取得時のタイムアウトや、全てのアドネットワークの在庫がない(フリクエンシーキャップ含む)場合など。   
 EU圏からのアクセスの場合（NO_ADNETWORK）が発生します。2018-05-23現在 ※将来変更するかもしれません
 
 ##### パラメーター
@@ -647,6 +690,21 @@ void onCountryCode(String isoCode)
 |isoCode|２文字の国コード（JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)）|
 ***
 
+## VAMPGetLocationListener Interface
+
+### Methods
+
+#### onLocation
+~~~java
+void onLocation(VAMPLocation location)
+~~~
+[getLocation](#vampgetlocation)の実行時に、国コードを取得した時に通知します。  
+
+##### パラメータ
+|名前|説明|
+|---|---|
+|location|[VAMPLocation](#vamplocation-class) オブジェクト|
+***
 ## VAMPTargeting Class
 
 ### Methods
@@ -919,4 +977,40 @@ public int getRemainingTime()
 
 ##### 戻り値
 次に視聴回数がリセットされるまでの残り時間
+***
+
+
+## VAMPLocation Class
+
+### VAMPFrequencyCappedStatus Methods
+
+#### getCountryCode
+~~~java
+public String getCountryCode() 
+~~~
+国コード  
+2文字の国コード(JP,USなど)を取得します。  
+
+IPから国を判別できなかった、リクエストがタイムアウトしたなど、
+正常に値が返せない場合は"99"が返却されます。  
+
+[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)
+
+##### 戻り値
+国コード
+***
+
+#### getRegion
+~~~java
+public String getRegion()
+~~~
+地域コード  
+  
+地域コードはISO_3166-2に準拠したコードを返します。  
+[ISO_3166-2(JP)](https://en.wikipedia.org/wiki/ISO_3166-2:JP)  
+[ISO_3166-2(US)](https://en.wikipedia.org/wiki/ISO_3166-2:US)  
+
+リクエストがタイムアウトしたり、地域コードが取得できなかった場合は、空文字が返却されます。
+#### 戻り値
+地域コード
 ***
