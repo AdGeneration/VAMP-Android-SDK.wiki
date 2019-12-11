@@ -32,6 +32,7 @@ build.gradle(app-level)に以下を追記します。
 dependencies {
     ・・・(省略)・・・
    implementation 'jp.supership.vamp:vamp-sdk:[Version]'
+   implementation 'com.google.android.gms:play-services-base:[Version]'
    implementation 'com.google.android.gms:play-services-ads-identifier:[Version]'
 }
 ```
@@ -44,7 +45,9 @@ dependencies {
 接続先アドネットワークSDKについては、下記ページよりダウンロード可能です。  
 https://github.com/AdGeneration/VAMP-Android-SDK/releases
 
-以下の手順でAndroid Studioに追加してください。
+以下の手順でAndroid Studioに追加してください。  
+
+※ 各ライブラリのバージョンについては[サンプル](https://github.com/AdGeneration/VAMP-Android-SDK/blob/master/VAMPSample/app/build.gradle)を参考にしてください。  
 
 #### AdMob
 build.gradle(project-level)に以下を追記します。
