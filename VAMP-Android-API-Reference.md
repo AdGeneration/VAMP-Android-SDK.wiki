@@ -413,7 +413,7 @@ public boolean isFrequencyCapped(String placementId)
 ~~~java
 public static VAMPFrequencyCappedStatus getFrequencyCappedStatus(String placementId)
 ~~~
-特定の広告枠IDの現在のフリークエンシーキャップの状態([VAMPFrequencyCappedStatus](#vampfrequencycappedstatus-class))を取得します。
+特定の広告枠IDの現在のフリークエンシーキャップの状態([VAMPFrequencyCappedStatus](#vampfrequencycappedstatus-class)) を取得します。
 
 ##### パラメーター
 |名前|説明|
@@ -421,14 +421,14 @@ public static VAMPFrequencyCappedStatus getFrequencyCappedStatus(String placemen
 |placementId|フリークエンシーキャップの状態を取得する広告枠ID|
 
 ##### 戻り値
-[VAMPFrequencyCappedStatus](#vampfrequencycappedstatus-class)インスタンス
+[VAMPFrequencyCappedStatus](#vampfrequencycappedstatus-class) インスタンス
 ***
 
 #### VAMP.getCountryCode(deprecated)
 ~~~java
 public static void getCountryCode(Activity activity, VAMPGetCountryCodeListener listener)
 ~~~
-２文字の国コード（JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)）を取得します。  
+２文字の国コード (JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)) を取得します。  
 IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"を返却します。  
 一度取得した国コードは端末内で12時間キャッシュします。  
 [UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)  
@@ -446,7 +446,7 @@ IPから国を判別できなかった、リクエストがタイムアウトし
 ~~~java
 public static void getLocation(Activity activity, final VAMPGetLocationListener listener)
 ~~~
-２文字の国コード（JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1）や地域コードを取得します。)  
+２文字の国コード (JP、USなど[ISO3166-1](https://ja.wikipedia.org/wiki/ISO_3166-1)) や地域コードを取得します。   
 取得できる情報の詳細については[VAMPLocation](#vamplocation-class)を参照してください。  
 
 ※ add on v3.1.6
