@@ -256,13 +256,14 @@ build.gradle(app-level)に以下を追記します。
 ```gradle
 dependencies {
     ・・・(省略)・・・
-    implementation 'com.github.vungle:vungle-android-sdk:[Version]'
+    implementation 'com.vungle:publisher-sdk-android:[Version]'
+
+    implementation 'androidx.appcompat:appcompat:[Version]'
 
     // Recommended Google Play Services
     implementation 'com.google.android.gms:play-services-basement:[Version]'
 
     // Optional Google Play Services
-    implementation 'com.google.android.gms:play-services-location:[Version]'
     implementation 'com.google.android.gms:play-services-ads-identifier:[Version]'
 }
 ```
