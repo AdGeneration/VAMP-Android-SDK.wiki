@@ -34,6 +34,7 @@ dependencies {
    implementation 'jp.supership.vamp:vamp-sdk:[Version]'
    implementation 'com.google.android.gms:play-services-base:[Version]'
    implementation 'com.google.android.gms:play-services-ads-identifier:[Version]'
+   implementation 'androidx.legacy:legacy-support-v4:[Version]'
 }
 ```
 
