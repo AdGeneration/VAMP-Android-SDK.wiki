@@ -1,4 +1,4 @@
-Version： v3.1.7
+Version： v3.2.0
 
 対応OS： Android4.1以降
 
@@ -17,8 +17,6 @@ Version： v3.1.7
         - [VAMP.setMediationTimeout](#vampsetmediationtimeout)
         - [VAMP.setTargeting](#vampsettargeting)
         - [VAMP.setUserConsent](#vampsetuserconsent)
-        - [VAMP.setCoppaChildDirected (deprecated)](#vampsetcoppachilddirecteddeprecated)
-        - [VAMP.isCoppaChildDirected (deprecated)](#vampiscoppachilddirecteddeprecated)
         - [VAMP.setChildDirected](#vampsetchilddirected)
         - [VAMP.isChildDirected](#vampischilddirected)
         - [VAMP.setUnderAgeOfConsent](#vampsetunderageofconsent)
@@ -30,6 +28,7 @@ Version： v3.1.7
         - [VAMP.getFrequencyCappedStatus](#vampgetfrequencycappedstatus)
         - [VAMP.getCountryCode (deprecated)](#vampgetcountrycodedeprecated)
         - [VAMP.getLocation](#vampgetlocation)
+        - [VAMP.setRewardKey](#vampsetrewardkey)
         - [setVAMPListener](#setvamplistener)
         - [setAdvancedListener](#setadvancedlistener)
         - [load](#load)
@@ -96,6 +95,11 @@ Version： v3.1.7
     - Methods
         - [getCountryCode](#getcountrycode)
         - [getRegion](#getregion)
+- [VAMPAd Class](#vampad-class)
+    - Methods
+        - [getAdnwName](#getadnwname)
+        - [getPlaementId](#getplacementid)
+        - [getSeqId](#getseqid)
 
 ## VAMP Class
 ### VAMP Methods
@@ -106,7 +110,7 @@ public static void setTestMode(boolean testMode)
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**false**に設定してください。  
 各アドネットワークのテストモードと連動します。  
-対象: AdMob、maio、nend（manifestに記載が必要）、UnityAds、Mintegral、MoPub, FAN  
+対象: AdMob、maio、nend（manifestに記載が必要）、UnityAds、FAN、FIVE  
 デフォルト（設定していない場合）は**false**。RTB案件は配信されません。  
 
 ##### パラメーター
@@ -132,7 +136,7 @@ public static void setDebugMode(boolean debugMode)
 ~~~
 ログを詳細に出力するデバッグモードを設定します。  
 各アドネットワークのデバッグモードと連動します。  
-対象: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds、Mintegral、MoPub, FAN  
+対象: RTB、AppLovin、nend（manifestに追記が必要）、Tapjoy、UnityAds、FAN  
 デフォルト（設定していない場合）はfalse。
 
 ##### パラメーター
@@ -236,7 +240,7 @@ public static void setMediationTimeout(int timeout)
 public static void setTargeting(VAMPTargeting targeting)
 ~~~
 アドネットワークSDKのユーザ属性ターゲティングを設定します。  
-対応アドネットワーク：AdMob、nend（v4.0.3以降）、Mintegral
+対応アドネットワーク：AdMob、nend（v4.0.3以降）
 
 ##### パラメーター
 |名前|説明|
@@ -264,37 +268,6 @@ public static void setUserConsent(VAMPPrivacySettings.ConsentStatus consentStatu
 |consentStatus|同意ステータス([ConsentStatus](#consentstatus) 参照)|
 ***
 
-#### VAMP.setCoppaChildDirected(deprecated)
-~~~java
-public static void setCoppaChildDirected(boolean childDirected)
-~~~
-
-COPPA対象ユーザであるかどうかを設定します。  
-(COPPAならば米国のユーザで13歳未満かどうか)  
-**true**に設定した場合はadvertisingIdを送りません。  
-以下のアドネットワークの特定の年齢未満のアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、Tapjoy、AppLovin)  
-※ v3.1.3からは非推奨です。代わりに[setChildDirected](#vampsetchilddirected)を使用してください。
-  
-#### パラメーター
-|名前|説明|
-|---|---|
-|childDirected|特定の年齢未満のユーザかどうか|
-***
-
-#### VAMP.isCoppaChildDirected(deprecated)
-~~~java
-public static boolean isCoppaChildDirected()
-~~~
-
-[setCoppaChildDirected](#vampsetcoppachilddirected)で設定した値を取得します。  
-※ v3.1.3からは[setChildDirected](#vampsetchilddirected)が追加されたので非推奨です。
-
-#### 戻り値
-[setCoppaChildDirected](#vampsetcoppachilddirected)で設定した値。
-
-***
-
 #### VAMP.setChildDirected
 ~~~java
 public static void setChildDirected(boolean childDirected)
@@ -303,7 +276,7 @@ public static void setChildDirected(boolean childDirected)
 (COPPAならば米国のユーザで13歳未満かどうか)  
 trueに設定した場合はADIDを送りません。  
 以下のアドネットワークの特定の年齢未満のアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、Tapjoy、AppLovin)  
+(AdMob、FAN、Tapjoy、AppLovin、FIVE)  
 
 #### パラメーター
 |名前|説明|
@@ -327,7 +300,7 @@ public static void setUnderAgeOfConsent(VAMPPrivacySettings.UnderAgeOfConsent un
 ~~~
 GDPR対象ユーザで特定の年齢未満であるかどうかを設定します。  
 以下のアドネットワークと連動します。  
-(AdMob、AppLovin、Tapjoy)  
+(AdMob、AppLovin、Tapjoy、FIVE)  
 
 #### パラメーター
 |名前|説明|
@@ -457,6 +430,19 @@ public static void getLocation(Activity activity, final VAMPGetLocationListener 
 |listener|[VAMPGetLocationListener](#vampgetlocationlistener-interface)リスナー|
 ***
 
+#### VAMP.setRewardKey
+~~~java
+public static void setRewardKey(String rewardKey)
+~~~
+
+※ add on v3.2.0
+
+#### パラメーター
+|名前|説明|
+|---|---|
+|rewardKey|リワードキー|
+***
+
 #### setVAMPListener
 ~~~java
 public void setVAMPListener(VAMPListener listener)
@@ -533,41 +519,39 @@ public boolean show()
 ### Callback Methods
 #### onOpen
 ~~~java
-void onOpen(String placementId, String adnwName);
+void onOpen(VAMPAd ad);
 ~~~
 広告が表示されると通知されます。  
 アドネットワークから表示開始時 (表示開始の通知がなければ、表示開始直前)の通知を受け取ったタイミングで通知されます。  
 アドネットワークによって発生タイミングが異なります。  
-※ added on v3.1.6
+※ added on v3.2.0
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 
 ***
 
 #### onComplete
 ~~~java
-void onComplete(String placementId, String adnwName);
+void onComplete(VAMPAd ad);
 ~~~
 インセンティブ付与が可能になると通知されます。  
 ※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。    
 ※アドネットワークによって発生タイミングが異なります。  
 通常は動画再生が完了したタイミングで発生しますが、  
-AppLovin、UnityAds、Vungle、Mintegralのみエンドカードを閉じたタイミングで発生します。  
+AppLovin、UnityAdsのみエンドカードを閉じたタイミングで発生します。  
 
 ##### パラメーター
 |名前|説明|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 ***
 
 #### onClose
 ~~~java
-void onClose(String placementId, String adnwName, boolean adClicked);
+void onClose(VAMPAd ad, boolean adClicked);
 ~~~
 広告（動画プレーヤー、またはエンドカード）が閉じられと通知します。  
 ※ユーザキャンセルも含むので、インセンティブ付与は[onComplete](#oncomplete)で判定すること
@@ -575,14 +559,13 @@ void onClose(String placementId, String adnwName, boolean adClicked);
 ##### パラメーター
 |名前|説明|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 |adClicked|広告がクリックされたかどうか(発生条件はアドネットワークにより異なります)|
 ***
 
 #### onFailedToLoad
 ~~~java
-void onFailedToLoad(String placementId, VAMPError error);
+void onFailedToLoad(VAMPAd ad, VAMPError error);
 ~~~
 広告の取得に失敗すると通知されます。  
 広告取得時のタイムアウトや、全てのアドネットワークの在庫がない(フリクエンシーキャップ含む)場合など。   
@@ -591,13 +574,13 @@ EU圏からのアクセスの場合（NO_ADNETWORK）が発生します。2018-0
 ##### パラメーター
 |名前|説明|
 |---|---|
-|placementId|広告枠ID|
+|ad|VAMPAdオブジェクト|
 |error|[VAMPError](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-API-Errors)|
 ***
 
 #### onFailedToShow
 ~~~java
-void onFailedToShow(String placementId, VAMPError error);
+void onFailedToShow(VAMPAd ad, VAMPError error);
 ~~~
 広告の表示に失敗すると通知されます。  
 視聴完了する前にユーザーがキャンセルするなど。  
@@ -605,7 +588,7 @@ void onFailedToShow(String placementId, VAMPError error);
 ##### パラメーター
 |名前|説明|
 |---|---|
-|placementId|広告枠ID|
+|ad|VAMPAdオブジェクト|
 |error|[VAMPError](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-API-Errors)|
 ***
 
@@ -626,7 +609,7 @@ RTBはload完了してから１時間経過すると、広告表示ができて�
 
 #### onReceive
 ~~~java
-void onReceive(String placementId, String adnwName);
+void onReceive(VAMPAd ad);
 ~~~
 広告表示が可能になると通知されます。  
 onReceiveは収益性より配信準備が早いものが優先されるので、  
@@ -635,29 +618,27 @@ onReceiveは収益性より配信準備が早いものが優先されるので�
 ##### パラメーター
 |名前|説明|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 ***
 
 ## AdvancedListener Interface
 ### Callback Methods
 #### onLoadStart
 ~~~java
-void onLoadStart(String placementId, String adnwName);
+void onLoadStart(VAMPAd ad);
 ~~~
 アドネットワークごとの広告取得が開始されたときに通知されます。
 
 ##### パラメーター
 |名前|説明|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|ad|VAMPAdオブジェクト|
 ***
 
 #### onLoadResult
 ~~~java
-void onLoadResult(String placementId, boolean success
-　　　　, String adnwName, String message);
+void onLoadResult(VAMPAd ad, boolean success
+　　　　, String message);
 ~~~
 アドネットワークごとの広告取得結果を通知します。（success,failedどちらも通知）  
 ~~この通知をもとにshowしないようご注意ください。~~  
@@ -667,9 +648,8 @@ void onLoadResult(String placementId, boolean success
 ##### パラメーター
 |名前|説明|
 |---|---|
-|placementId|広告枠ID|
+|ad|VAMPAdオブジェクト|
 |success|loadに成功したかどうか|
-|adnwName|アドネットワーク名|
 |message|メッセージ|
 
 ***
@@ -810,7 +790,7 @@ public static VAMPConfiguration getInstance()
 public boolean isPlayerCancelable()
 ~~~
 動画再生中にキャンセルが可能かを確認します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能は、RTB/APCのみ有効
 
 ##### 戻り値
 動画再生中にキャンセルが可能なら**true**、そうでないなら**false**
@@ -821,7 +801,7 @@ public boolean isPlayerCancelable()
 public void setPlayerCancelable(boolean playerCancelable)
 ~~~
 動画再生中にキャンセルを可能にするかどうかを設定します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
@@ -834,7 +814,7 @@ public void setPlayerCancelable(boolean playerCancelable)
 public String getPlayerAlertTitleText()
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログのタイトルを返却します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### 戻り値
 キャンセル機能が有効の時に表示するアラートダイアログのタイトル
@@ -845,7 +825,7 @@ public String getPlayerAlertTitleText()
 public void setPlayerAlertTitleText(String title)
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログのタイトルを設定します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
@@ -858,7 +838,7 @@ public void setPlayerAlertTitleText(String title)
 public String getPlayerAlertBodyText()
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの本文を返却します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### 戻り値
 キャンセル機能が有効の時に表示するアラートダイアログの本文
@@ -869,7 +849,7 @@ public String getPlayerAlertBodyText()
 public void setPlayerAlertBodyText(String body)
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの本文を設定します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
@@ -882,7 +862,7 @@ public void setPlayerAlertBodyText(String body)
 public String getPlayerAlertCloseButtonText()
 ~~~
 キャンセル機能が有効の時に表示する終了ボタンのテキストを返却します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### 戻り値
 キャンセル機能が有効の時に表示する終了ボタンのテキスト
@@ -893,7 +873,7 @@ public String getPlayerAlertCloseButtonText()
 public void setPlayerAlertCloseButtonText(String buttonText)
 ~~~
 キャンセル機能が有効の時に表示する終了ボタンのテキストを設定します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
@@ -906,7 +886,7 @@ public void setPlayerAlertCloseButtonText(String buttonText)
 public String getPlayerAlertContinueButtonText()
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを返却します。  
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### 戻り値
 キャンセル機能が有効の時に表示する継続視聴ボタンのテキスト
@@ -917,7 +897,7 @@ public String getPlayerAlertContinueButtonText()
 public void setPlayerAlertContinueButtonText(String buttonText)
 ~~~
 キャンセル機能が有効の時に表示するアラートダイアログの継続視聴ボタンのテキストを設定します。
-※この機能はVungle、RTB/APCのみ有効
+※この機能はRTB/APCのみ有効
 
 ##### パラメーター
 |名前|説明|
@@ -1011,6 +991,42 @@ public String getRegion()
 [ISO_3166-2(US)](https://en.wikipedia.org/wiki/ISO_3166-2:US)  
 
 リクエストがタイムアウトしたり、地域コードが取得できなかった場合は、空文字が返却されます。
-#### 戻り値
+##### 戻り値
 地域コード
+***
+
+## VAMPAd Class
+
+### VAMPAd Methods
+
+#### getAdnwName
+~~~java
+public String getAdnwName()
+~~~
+アドネットワーク名を取得します
+
+##### 戻り値
+アドネットワーク名
+***
+
+#### getPlacementId
+~~~java
+public String getPlacementId()
+~~~
+
+広告枠IDを取得します
+
+##### 戻り値
+広告枠ID
+***
+
+#### getSeqId
+~~~java
+public String getSeqId()
+~~~
+
+リクエスト毎にユニークなIDを取得します
+
+##### 戻り値
+リクエスト毎にユニークなID
 ***

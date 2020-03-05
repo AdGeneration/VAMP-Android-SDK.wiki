@@ -238,81 +238,9 @@ dependencies {
 ```
 
 *revised on 2019-08-23 v3.1.5*
-#### Vungle  
-build.gradle(project-level)に以下のmaven URLを追記します。
 
-```gradle
-allprojects {
-    repositories {
-    ・・・(省略)・・・
-        maven {
-            url 'https://jitpack.io'
-        }
-    }
-}
-```
-
-build.gradle(app-level)に以下を追記します。
-
-```gradle
-dependencies {
-    ・・・(省略)・・・
-    implementation 'com.vungle:publisher-sdk-android:[Version]'
-
-    implementation 'androidx.appcompat:appcompat:[Version]'
-
-    // Recommended Google Play Services
-    implementation 'com.google.android.gms:play-services-basement:[Version]'
-
-    // Optional Google Play Services
-    implementation 'com.google.android.gms:play-services-ads-identifier:[Version]'
-}
-```
-
-*revised on 2018-08-06 v3.0.4*
-
-#### Mintegral
-build.gradle(app-level)に以下を追記します。
-
-```gradle
-dependencies {
-    ・・・(省略)・・・
-    // For Gradle integration(Currently only supports Non-China Mainland)
-    implementation 'com.mintegral.msdk:videojs:[Version]'
-    implementation 'com.mintegral.msdk:common:[Version]'
-    implementation 'com.mintegral.msdk:mtgjscommon:[Version]'
-    implementation 'com.mintegral.msdk:playercommon:[Version]'
-    implementation 'com.mintegral.msdk:reward:[Version]'
-    implementation 'com.mintegral.msdk:videocommon:[Version]'
-    implementation 'com.mintegral.msdk:mtgdownloads:[Version]'
-}
-```
-#### MoPub
-build.gradle(project-level)に以下のmaven URLを追記します。
-```gradle
-allprojects {
-    repositories {
-    ・・・(省略)・・・
-        maven {
-            url "https://s3.amazonaws.com/moat-sdk-builds"
-        }
-    }
-}
-```
-
-build.gradle(app-level)に以下を追記します。
-
-```gradle
-dependencies {
-    ・・・(省略)・・・
-    implementation('com.mopub:mopub-sdk-rewardedvideo:[Version]@aar') {
-         transitive = true
-         exclude module: 'libAvid-mopub' // To exclude AVID
-         exclude module: 'moat-mobile-app-kit' // To exclude Moat
-    }
-}
-```
-
+##### FIVE
+FiveAd-[VERSION].jarをapp/libs以下に追加します。
 
 #### ~~RTB (ADGPlayer)~~
 
@@ -383,56 +311,6 @@ AndroidManifest.xmlに、以下のようにActivityとpermissionの設定を追�
 
 新たに追加するpermissionはありません。
 
-#### Vungle
-新たに追加するpermissionはありません。
-
-#### Mintegral
-```xml
-<!--Required Permission-->
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
-<!-- Required for the Mintegral SDK in China -->
-<uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-
-<!--Optional Permission-->
-<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-```
-```xml
-<activity
-	android:name="com.mintegral.msdk.reward.player.MTGRewardVideoActivity"
-	android:configChanges="orientation|keyboardHidden|screenSize"
-	android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
-```
-
-*revised on 2019-02-05 v3.1.0*
-
-#### MoPub
-```xml
-<!-- Required permissions -->
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
-<!-- Optional permissions. Will pass Lat/Lon values when available. Choose either Coarse or Fine -->
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-```
-```xml
-<activity
-	android:name="com.mopub.common.MoPubBrowser"
-	android:configChanges="keyboardHidden|orientation|screenSize"/>
-<activity
-	android:name="com.mopub.mobileads.RewardedMraidActivity"
-	android:configChanges="keyboardHidden|orientation|screenSize"/>
-<activity
-	android:name="com.mopub.mobileads.MraidVideoPlayerActivity"
-	android:configChanges="keyboardHidden|orientation|screenSize"/>
-
-```
-*revised on 2019-08-23 v3.1.5*
 
 ## 4. VAMPクラスの実装
 
@@ -467,42 +345,42 @@ public class MainActivity extends AppCompatActivity {
 
     private class AdListener implements VAMPListener {
         @Override
-        public void onReceive(String placementId, String adnwName) {
+        public void onReceive(VAMPAd ad) {
             // 広告表示の準備完了
-            Log.d(TAG, "onReceive(" + adnwName + ")");
+            Log.d(TAG, "onReceive(" + ad.getAdnwName() + ")");
             // 広告表示
             vamp.show();
         }
 
         @Override
-        public void onFailedToLoad(VAMPError error, String placementId) {
+        public void onFailedToLoad(VAMPError error, VAMPAd ad) {
             // 広告準備に失敗
             Log.e(TAG, "onFailedToLoad() " + error);
         }
 
         @Override
-        public void onFailedToShow(VAMPError error, String placementId) {
+        public onFailedToShow(VAMPError error, VAMPAd ad) {
             // 動画の表示に失敗
             Log.e(TAG, "onFailedToShow() " + error);
         }
 
         @Override
-        public void onOpen(String placementId, String adnwName) {
+        public void onOpen(VAMPAd ad) {
             // 広告表示開始
-            Log.d(TAG, "onOpen(" + adnwName + ")");
+            Log.d(TAG, "onOpen(" + ad.getAdnwName() + ")");
         }
 
         @Override
-        public void onComplete(String placementId, String adnwName) {
+        public onComplete(VAMPAd ad) {
             // 動画再生正常終了（インセンティブ付与可能）
-            Log.d(TAG, "onComplete(" + adnwName + ")");
+            Log.d(TAG, "onComplete(" + ad.getAdnwName() + ")");
         }
 
         @Override
-        public void onClose(String placementId, String adnwName, boolean adClicked) {
+        public onClose(VAMPAd ad, boolean adClicked) {
             // 動画プレーヤーやエンドカードが表示終了
             // ＜注意：ユーザキャンセルなども含むので、インセンティブ付与はonCompleteで判定すること＞
-            Log.d(TAG, "onClose(" + adnwName + ", Click:" + adClicked + ")");
+            Log.d(TAG, "onClose(" + ad.getAdnwName() + ", Click:" + adClicked + ")");
         }
 
         @Override
@@ -521,7 +399,7 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @Override
-        public void onLoadResult(String placementId, boolean success, String adnwName, String message) {
+        public vvoid onLoadResult(VAMPAd ad, boolean success, String message) {
             // アドネットワークごとの広告取得結果
             Log.d(TAG, "onLoadResult(" + adnwName + ") " + message);
         }
@@ -645,99 +523,9 @@ public static final ** CREATOR;
 -keep class jp.supership.vamp.** { *; }
 ```
 
-#### Vungle
-
+#### FIVE
 ```
-# Vungle
--keep class com.vungle.warren.** { *; }
--keep class com.vungle.warren.downloader.DownloadRequest
--dontwarn com.vungle.warren.error.VungleError$ErrorCode
--dontwarn com.vungle.warren.downloader.DownloadRequest$Status
-
-# Google
--keep class com.google.android.gms.internal.** { *; }
--dontwarn com.google.android.gms.ads.identifier.**
-
-# Moat SDK
--keep class com.moat.** { *; }
--dontwarn com.moat.**
-
-# OkHttp
--keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
--dontwarn okhttp3.internal.platform.ConscryptPlatform
-
-# Retrofit
--dontwarn okio.**
--dontwarn retrofit2.Platform$Java8
-
-## Retrofit2
--keepattributes Signature, InnerClasses, EnclosingMethod
--keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations
--keepclassmembers,allowshrinking,allowobfuscation interface * {
-    @retrofit2.http.* <methods>;
-}
--dontwarn retrofit2.KotlinExtensions
--if interface * { @retrofit2.http.* <methods>; }
--keep,allowobfuscation interface <1>
-```
-
-*revised on 2019-11-29 v3.1.6*
-
-#### Mintegral
-
-```
--keepattributes Signature   
--keepattributes *Annotation*   
--keep class com.mintegral.** {*; }  
--keep interface com.mintegral.** {*; }  
--keep class android.support.v4.** { *; }  
--dontwarn com.mintegral.**   
--keep class **.R$* { public static final int mintegral*; }
--keep class com.alphab.** {*; }
--keep interface com.alphab.** {*; }
-```
-
-*revised on 2019-08-23 v3.1.5*
-#### MoPub
-
-```
-# Keep public classes and methods.
--keepclassmembers class com.mopub.** { public *; }
--keep public class com.mopub.**
--keep public class android.webkit.JavascriptInterface {}
-
-# Explicitly keep any custom event classes in any package.
--keep class * extends com.mopub.mobileads.CustomEventBanner {}
--keep class * extends com.mopub.mobileads.CustomEventInterstitial {}
--keep class * extends com.mopub.nativeads.CustomEventNative {}
--keep class * extends com.mopub.nativeads.CustomEventRewardedAd {}
-
-# Keep methods that are accessed via reflection
--keepclassmembers class ** { @com.mopub.common.util.ReflectionTarget *; }
-
-# Support for Android Advertiser ID.
--keep class com.google.android.gms.common.GooglePlayServicesUtil {*;}
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient {*;}
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info {*;}
-
-# Support for Google Play Services
-# http://developer.android.com/google/play-services/setup.html
--keep class * extends java.util.ListResourceBundle {
-    protected Object[][] getContents();
-}
-
--keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
-    public static final *** NULL;
-}
-
--keepnames @com.google.android.gms.common.annotation.KeepName class *
--keepclassmembernames class * {
-    @com.google.android.gms.common.annotation.KeepName *;
-}
-
--keepnames class * implements android.os.Parcelable {
-    public static final ** CREATOR;
-}
+-keep class com.five_corp.ad.** { *; }
 ```
 
 ## 7. テストモード
@@ -786,31 +574,6 @@ VAMP.setDebugMode(true);
   ```
 
   詳しくは[こちら](https://developers.facebook.com/docs/audience-network/android-network-security-config)を参照してください。
-- MoPubも同様にnetwork_security_config.xmlファイルに追記が必要です。  
-`base-config`を追加して`cleartextTrafficPermitted`を**true**に設定してください。  
-```xml
- <?xml version="1.0" encoding="utf-8"?>
-  <network-security-config>
-     ...
-     <base-config cleartextTrafficPermitted="true">
-         <trust-anchors>
-             <certificates src="system"/>
-         </trust-anchors>
-     </base-config>
- </network-security-config>
-```
-
-詳しくは[こちら](https://developers.mopub.com/publishers/android/get-started/#step-4-add-a-network-security-configuration-file)を参照してください。
-
-## 10. 既知の不具合
-- Mintegral SDKではtargetSdkVersionを28にするとAndroid 9においてクラッシュする不具合が確認されております。  
-Mintegral SDKを使用する場合にはtargetSdkVersionを28未満でビルドするか以下をAndroidManifestに追加してください。
-```xml
-<uses-library android:name="org.apache.http.legacy" android:required="false"/>
-```
-
-- Mintegral SDKで動画再生中に表示される「インストール」ボタンを押下し、動画を最後まで視聴してエンドカードを閉じると「ADNETWORK_ERROR」が通知されてCompleteを受け取れない不具合を確認しております。
-
-## 11. FAQ
+## 10. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
 https://ad-generation.jp/support/help/faqs/rewardedvideoad
