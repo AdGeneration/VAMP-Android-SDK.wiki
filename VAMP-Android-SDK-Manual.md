@@ -393,22 +393,21 @@ public class MainActivity extends AppCompatActivity {
 
     private class AdvListener implements AdvancedListener {
         @Override
-        public void onLoadStart(String placementId, String adnwName) {
+        public void onLoadStart(VAMPAd ad) {
             // 優先順位順にアドネットワークごとの広告取得を開始
-            Log.d(TAG, "onLoadStart(" + adnwName + ")");
+            Log.d(TAG, "onLoadStart(" + ad.getAdnwName() + ")");
         }
 
         @Override
         public vvoid onLoadResult(VAMPAd ad, boolean success, String message) {
             // アドネットワークごとの広告取得結果
-            Log.d(TAG, "onLoadResult(" + adnwName + ") " + message);
+            Log.d(TAG, "onLoadResult(" + ad.getAdnwName() + ") " + message);
         }
     }
 }
 
 
 ```
-
 ## 5. Google Play Serivicesの設定
 
 Google Advertising IDを利用することにより収益の向上が見込まれます。  
