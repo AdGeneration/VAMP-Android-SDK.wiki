@@ -1,6 +1,6 @@
-Version： v3.2.0
+Version： v3.2.7
 
-対応OS： Android4.1以降
+対応OS： Android4.4以降
 
 # API Reference
 - [VAMP Class](#vamp-class)
