@@ -667,4 +667,4 @@ VAMP.setDebugMode(true);
 <a id="markdown-10-faq" name="10-faq"></a>
 ## 10. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
-https://ad-generation.jp/support/help/faqs/rewardedvideoad
+https://ad-generation.jp/support/adg-help/ad-type/rewarded-video-ad

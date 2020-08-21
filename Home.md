@@ -16,4 +16,4 @@ https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-API-Reference
 https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-API-Errors
 
 ### 動画リワードFAQ
-https://ad-generation.jp/support/help/faqs/rewardedvideoad
+https://ad-generation.jp/support/adg-help/ad-type/rewarded-video-ad
