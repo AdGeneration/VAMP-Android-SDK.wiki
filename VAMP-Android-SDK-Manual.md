@@ -662,8 +662,19 @@ VAMP.setDebugMode(true);
   	</application>
   </manifest>
   ```
-
   詳しくは[こちら](https://developers.facebook.com/docs/audience-network/android-network-security-config)を参照してください。
+
+- targetSdkVersionを30にして実行する場合は下記をAndroidManifestに追記する必要があります。
+```xml
+<queries>
+    <intent>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="https" />
+    </intent>
+</queries>
+```
+
 <a id="markdown-10-faq" name="10-faq"></a>
 ## 10. FAQ
 その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
